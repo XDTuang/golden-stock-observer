@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-11-30 07:36",
+  "session": "close",
+  "data_date": "2026-11-27",
+  "for_date": "2026-11-30",
+  "data_date_note": "基准层行情仅到 2026-11-27（收盘补抓未完成）→ 基准日由 2026-11-30 回退为 2026-11-27",
+  "warnings": [
+    "基准层行情仅到 2026-11-27（收盘补抓未完成）→ 基准日由 2026-11-30 回退为 2026-11-27"
+  ],
+  "span": [
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30"
+  ],
+  "span_days": 3,
+  "display_days": [
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30"
+  ],
+  "display_text": "11/27–11/30",
+  "span_is_weekend_cross": true,
+  "span_text": "11/28–11/30",
+  "carry": {
+    "from_data_date": "2026-11-27",
+    "ref": "output/feed_review_2026-11-27.json",
+    "exists": true,
+    "gap_days": 3,
+    "stale": false,
+    "bias": "中性",
+    "bias_score": 1,
+    "t1_focus": [
+      "跟踪金钻起涨 10 只回踩确认"
+    ],
+    "risks": [],
+    "headline": ""
+  },
+  "layers": {
+    "base": "2026-11-27 A股收盘（基准层）",
+    "overnight": "美东 2026-11-27 收盘（北京 2026-11-28 早间到达）",
+    "premarket": "2026-11-30 今早日韩实时 + 盘前新闻/投喂增量"
+  },
+  "market_state": {
+    "date": "2026-11-27",
+    "run_date": "2026-11-29",
+    "preopen_partial": null,
+    "us_kline": true,
+    "asia": true
+  },
+  "covered": [
+    {
+      "date": "2026-11-27",
+      "weekday": "周五",
+      "is_trading_day": true,
+      "news": 0,
+      "feeds": 0,
+      "reports": 0,
+      "macro": true
+    },
+    {
+      "date": "2026-11-28",
+      "weekday": "周六",
+      "is_trading_day": false,
+      "news": 0,
+      "feeds": 0,
+      "reports": 0,
+      "macro": true
+    },
+    {
+      "date": "2026-11-29",
+      "weekday": "周日",
+      "is_trading_day": false,
+      "news": 289,
+      "feeds": 0,
+      "reports": 0,
+      "macro": true
+    },
+    {
+      "date": "2026-11-30",
+      "weekday": "周一",
+      "is_trading_day": true,
+      "news": 285,
+      "feeds": 0,
+      "reports": 0,
+      "macro": false
+    }
+  ],
+  "totals": {
+    "news": 574,
+    "feeds": 0,
+    "reports": 0,
+    "covered_days": 4
+  },
+  "missing": [
+    "2026-11-27（周五·交易日）新闻池 0 条"
+  ]
+}
