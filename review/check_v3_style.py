@@ -267,10 +267,19 @@ for _fn in ['obsKey', 'obsTrigger', 'obsKl', 'obsL2', 'obsL1', 'obsSum', 'loadOb
 # 数据源纪律（2026-09-11 增）：主源必须是**配对载荷 obs_panel.json**（第 5 段映射分析 + 第 6 段观测股 = 2 处），
 #   回退才是 obs_deduce_latest + obs_scenarios。旧「直读 latest 当唯一源」必须清零 ——
 #   否则盘后 latest 被刷成当日、而页面口径还是上一交易日 → 卡片上的收盘价与情景里的价位不是同一套数据。
+# 2026-11-29 更新：第 5 段的「A 股映射分析」已按审计②移除（与第 6 段同源重复）→
+#   主源 obs_panel.json 现在只有第 6 段 1 处引用；若将来恢复 5 段映射，应把阈值改回 2。
 _n_panel = s.count("tryJ('../output/obs_panel.json')")
-if _n_panel < 2:
-    note8.append(f'⚠️ 主源 obs_panel.json 仅引用 {_n_panel} 处（期望 2：第 5 段映射分析 + 第 6 段观测股）')
+if _n_panel < 1:
+    note8.append(f'⚠️ 主源 obs_panel.json 引用 {_n_panel} 处（期望 ≥1：第 6 段观测股）')
     note8.append('   → 修法：python3 build_obs_section.py --data-date <上一交易日> --panel-only 产出载荷后重跑生成器')
+    ok8 = False
+# 反向防回退：5 段不得再出现 A 股映射 chips（与第 6 段重复）；美股映射必须保留（6 段不含该项）
+if '<b style="color:var(--red)">主线契合</b>' in s:
+    note8.append('⚠️ 第 5 段 A 股映射（主线契合）已按审计②移除，检出回退 → 会与第 6 段重复')
+    ok8 = False
+if 'holding_map.us）：' not in s:
+    note8.append('⚠️ 第 5 段「美股映射（v3_reasoning.holding_map.us）」丢失（第 6 段不含该项，删了即丢信息）')
     ok8 = False
 if s.count("const od = await tryJ('../output/obs_deduce_latest.json')"):
     note8.append('⚠️ 第 5 段映射分析仍直读 obs_deduce_latest.json（未走配对载荷）→ 数据日会与页面口径错位')

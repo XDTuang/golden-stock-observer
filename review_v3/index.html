@@ -1226,36 +1226,14 @@ function loadSynth() {
             (t.related_stocks && t.related_stocks.length ? '<br><span style="color:var(--text-muted)">映射：</span>' + chips(t.related_stocks, 'var(--blue)') : '') + '</div>';
         });
       }
-      // 2026-09-08 改：持仓映射 → 重点观测股的映射分析（数据源 obs_deduce 32 只池；美股映射保留 v3_reasoning.holding_map.us）
-      // 2026-09-11 治本（与第 6 段同源）：① 改读配对载荷 obs_panel.json → 数据日与第 6 段/页面口径一致，
-      //   不再受「obs_deduce_latest 被盘后任务刷成当日」影响；② 原先 chips 与标题里**硬编码「9-8」**
-      //   已写死 3 天（数据早滚到 9/10 却仍显示 9-8）→ 改为取实际数据日。回退：panel 缺失时读 obs_deduce_latest。
-      const odPanel = await tryJ('../output/obs_panel.json');
-      const od = (odPanel && (odPanel.items || []).length)
-        ? odPanel
-        : await tryJ('../output/obs_deduce_latest.json');
-      const odItems = (od && od.items) || [];
-      const odTag = (od && (od.data_date || od.date)) ? String(od.data_date || od.date).slice(5) : '—';
-      // 主线契合 = dev_ma5>0 & chg_last>0；按 dev_ma5 降序取前 8
-      const aligned = [...odItems]
-        .filter(x => (x.dev_ma5 != null ? x.dev_ma5 : -1e9) > 0 && (x.chg_last != null ? x.chg_last : -1e9) > 0)
-        .sort((a, b) => (b.dev_ma5 || 0) - (a.dev_ma5 || 0))
-        .slice(0, 8)
-        .map(x => x.name + '(' + odTag + ' ' + (x.chg_last >= 0 ? '+' : '') + (x.chg_last || 0).toFixed(2) + '%,' + (x.pattern || x.trend || '—') + ')');
-      // 需谨慎 = chg_last<0；按 chg_last 升序取前 6
-      const caution = [...odItems]
-        .filter(x => (x.chg_last != null ? x.chg_last : 1e9) < 0)
-        .sort((a, b) => (a.chg_last || 0) - (b.chg_last || 0))
-        .slice(0, 6)
-        .map(x => x.name + '(' + odTag + ' ' + (x.chg_last || 0).toFixed(2) + '%,' + (x.pattern || x.trend || '—') + ')');
-      // 美股映射：保留 v3_reasoning.holding_map.us（不变）
+      // 2026-11-29 用户拍板（审计②）：A 股「主线契合 / 需谨慎」与第 6 段同源 obs_panel（6 段是完整分层卡，更全）
+      //   → 本段不再重复，同时省掉一次 obs_panel 请求；
+      //   🔴 仅保留 v3_reasoning.holding_map.us 的「美股映射」——第 6 段不含该项，删了会丢信息。
       const hm = syn.holding_map || {};
       const usMap = asArr(hm.us);
-      if (aligned.length || caution.length || usMap.length) {
-        h += '<div class="dr-note" style="margin-top:8px"><b>重点观测股的映射分析（obs_deduce 32 只池 · ' + esc(odTag) + ' 数据 · 美股映射以 v3_reasoning.holding_map.us 为准）：</b></div>';
-        if (aligned.length) h += '<div class="dr-note"><b style="color:var(--red)">主线契合</b> ' + chips(aligned, 'var(--red)') + '</div>';
-        if (caution.length) h += '<div class="dr-note"><b style="color:var(--orange)">需谨慎</b> ' + chips(caution, 'var(--orange)') + '</div>';
-        if (usMap.length) h += '<div class="dr-note"><b style="color:var(--green)">美股映射</b> ' + chips(usMap, 'var(--green)') + '</div>';
+      if (usMap.length) {
+        h += '<div class="dr-note" style="margin-top:8px"><b>美股映射（v3_reasoning.holding_map.us）：</b> ' +
+             chips(usMap, 'var(--green)') + '</div>';
       }
       let radar = [];
       Object.keys(syn).forEach(k => { if (/^t1_radar/.test(k)) radar = radar.concat(asArr(syn[k])); });
