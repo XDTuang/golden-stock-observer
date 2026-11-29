@@ -569,7 +569,7 @@ DDB.patchFetch();
 
 <!-- ═══ L2 推演层 ═══ -->
 <div class="sec-label" data-page-node-id="AfJipyppwsOjn1DQU1eyrX">L2 · 推演（ai_synthesis · 本机 agent 每日生成）</div>
-<div class="dr-h" data-page-node-id="WaAsiDoSxpCTpe0nkWc4P6">5 · AI 综合推演<span class="layer">v3_reasoning_latest.json · 五要素（feed_review 回退）</span></div>
+<div class="dr-h" data-page-node-id="WaAsiDoSxpCTpe0nkWc4P6">5 · AI 综合推演<span class="layer">v3_reasoning_latest.json · 四要素（结论并入 0 段 · feed_review 回退）</span></div>
 <div class="dr-card" id="v3Synth" data-page-node-id="av8ymnTtflNu4BTzAi0XVV"><div class="dr-note" data-page-node-id="CaCTbx8FPSNTsIaDw58oE7">加载中…</div></div>
 
 <div class="dr-h">6 · 重点观测股推演<span class="layer">obs_panel.json（配对载荷）· 分层折叠卡 · 引擎自动</span></div>
@@ -767,6 +767,11 @@ async function renderL0(mkt) {
     '<div class="mini"><div class="t">风险等级</div><div class="v" style="color:' + risk[1] + '">' + risk[0] + '</div><div class="s">' + (vix !== null ? 'VIX ' + vix + ' · ' : '') + '格雷厄姆 ' + (snap.graham != null ? snap.graham : '—') + '</div></div>' +
     '<div class="mini"><div class="t">事件雷达</div><div class="v" style="font-size:12px" id="v3Ev">加载中…</div><div class="s">event_calendar（可选源）</div></div>' +
     '</div>';
+  // 若 loadSynth 早于本段完成（理论上不会，main 里已 await），把暂存的结论回填进 0 段
+  if (window.__v3ConclPending) {
+    const _c = $('v3Concl');
+    if (_c) { _c.innerHTML = window.__v3ConclPending; window.__v3ConclPending = null; }
+  }
   // 事件雷达：2026-09-08 修复——按"复盘日 + 未来 2 天"取，不再用字典序前 3 个（错把 9-1/9-2 旧事件拉进来）
   const evUrl = '../output/event_calendar_' + REVIEW_DATE.slice(0, 7) + '.json';
   tryJ(evUrl).then(ec => {
@@ -1154,8 +1159,18 @@ function loadSynth() {
       if (syn.conclusion_first) {
         const genStr = (d.generated || '').slice(5);
         const conclHtml = renderConclusion(syn.conclusion_first, d.data_date || '', genStr);
-        h += conclHtml;
-        const c0 = $('v3Concl'); if (c0) c0.innerHTML = conclHtml;
+        // 2026-11-29 用户拍板：5 段不再重复渲染「agent 结论先行」（与 0 段 #v3Concl 完全同源）
+        //   → 只注入 0 段；5 段保留 主题共振 / 观测股映射 / T+1 雷达 / 风险 四要素。
+        const c0 = $('v3Concl');
+        if (c0) c0.innerHTML = conclHtml;
+        else {
+          // 兜底：renderL0 若抛错则 #v3Concl 不存在 → 暂存，等 renderL0 建好容器后回填（0 段信息零丢失）
+          window.__v3ConclPending = conclHtml;
+          setTimeout(() => {
+            const c = $('v3Concl');
+            if (c && window.__v3ConclPending) { c.innerHTML = window.__v3ConclPending; window.__v3ConclPending = null; }
+          }, 600);
+        }
         // 推演开盘格：从 conclusion_first 提取开盘论断（老站 agent 手写卡同口径）
         // 2026-09-08 修复：必须标题含「开盘预判/方向/倾向/指引/高开/低开」等强信号词，
         //   且排除「T+1/事件排序/雷达/风险/预案/主题/新增/催化」等事件/风险类标题。
@@ -1269,6 +1284,10 @@ function loadSynth() {
         });
       }
       if (syn.disclaimer) h += '<div class="dr-tag" style="margin-top:8px">' + rich(syn.disclaimer) + '</div>';
+    }
+    if (!h.trim()) {
+      // 极端情况：本轮 ai_synthesis 只有 conclusion_first（已并入 0 段）→ 避免留下空白卡
+      h = '<div class="dr-note" style="color:var(--text-muted)">本段无独立内容（结论先行已并入 0 段；其余要素本期未生成）。</div>';
     }
     $('v3Synth').innerHTML = h;
   })().catch(e => { $('v3Synth').innerHTML = '<div class="dr-note">ai_synthesis 加载失败：' + e + '</div>'; });
