@@ -401,6 +401,8 @@ def fetch_kline_one(code, code6, count=250):
     这才是“对接腾讯 gtimg”的正确入口）。新浪偶有脏 bar，仅作绝对兜底。
     """
     sources = [
+        # 🔴 2026-11-29：web.ifzq 实测 200（主）；proxy 稳定 501（次）；新浪脏 bar 仅绝对兜底
+        (f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={code},day,,,{count},qfq", "tencent"),
         (f"https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get?param={code},day,,,{count},qfq", "tencent"),
         (f"https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/"
          f"CN_MarketData.getKLineData?symbol={code}&scale=240&ma=no&datalen={count}", "sina"),
@@ -413,6 +415,10 @@ def fetch_kline_one(code, code6, count=250):
                 time.sleep(1); continue
             if not txt or not txt.strip():
                 time.sleep(1); continue
+            # 🔴 2026-11-29：腾讯 WAF 会对高频 IP 整域返回 501 拦截页（两域名同 WAF），
+            # 识别到即跳出该源的全部重试，直接进入下一源（否则每只股票多打 6 次空请求）
+            if "waf.tencent.com" in txt or txt.lstrip()[:15].lower().startswith("<!doctype"):
+                break
             try:
                 if src == "tencent":
                     j = json.loads(txt)

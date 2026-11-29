@@ -26,8 +26,9 @@ OUTPUT_DIR = os.path.join(SCRIPT_DIR, "output")
 # 🔴 2026-11-02 修：单域名 proxy 从 10-20 起对云端 runner 间歇失败，且被 update_data.sh 的
 #    2>/dev/null 静默吞掉 ⇒ 指数K线停在 10-19 两周无人察觉。改为双域名轮换 + 失败显式告警。
 KLINE_URLS = [
-    "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get",
+    # 🔴 2026-11-29 主备对调：proxy.finance.qq.com 稳定 501，web.ifzq.gtimg.cn 实测 200（含 11-27）
     "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+    "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get",
 ]
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; GoldenStockObserver/1.0)"}
 
@@ -84,9 +85,40 @@ def fetch_index_kline(code: str) -> list:
             return bars
         except Exception as e:
             if attempt == 2:
-                print(f"  ⚠️ 拉取失败(双域名均已试): {type(e).__name__}: {str(e)[:100]}", file=sys.stderr)
-                return []
+                print(f"  ⚠️ 腾讯双域名均失败({type(e).__name__}: {str(e)[:80]})，改走新浪源", file=sys.stderr)
+                return _fetch_index_kline_sina(code)
             time.sleep(1 + attempt)
+
+
+def _fetch_index_kline_sina(code: str) -> list:
+    """新浪指数日K兜底（2026-11-29 加：腾讯 WAF 会整域返回 501 拦截页，双域名同源无一幸免）"""
+    if requests is None:
+        return []
+    url = ("https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/"
+           f"CN_MarketData.getKLineData?symbol={code}&scale=240&ma=no&datalen={KLINE_COUNT}")
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=15)
+        r.raise_for_status()
+        arr = r.json()
+    except Exception as e:
+        print(f"  ⚠️ 新浪兜底失败: {type(e).__name__}: {str(e)[:80]}", file=sys.stderr)
+        return []
+    bars = []
+    for x in arr or []:
+        try:
+            bars.append({
+                "date": str(x["day"]),
+                "open": float(x["open"]),
+                "last": float(x["close"]),
+                "high": float(x["high"]),
+                "low": float(x["low"]),
+                "volume": float(x["volume"]),
+            })
+        except (KeyError, ValueError, TypeError):
+            continue
+    bars = [b for b in bars if b["date"] >= START_DATE]
+    bars.sort(key=lambda x: x["date"])
+    return bars
 
 
 def main():

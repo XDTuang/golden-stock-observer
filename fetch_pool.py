@@ -61,6 +61,11 @@ CODES_CACHE_DAYS = 7
 # ── 参数 ──
 KLINE_DAYS = 250          # 需要获取的 K 线天数（前复权）
 RETRY_LIMIT = 3           # 单只股票 / 单次请求最大重试次数
+# 🔴 2026-11-29：腾讯 WAF 会对高频 IP 直接返回 501 拦截页（waf.tencent.com），
+#   且 web.ifzq / proxy.finance 共用同一 WAF ⇒ 双域名无法互相绕开。
+#   识别到一次拦截即熔断，本批改走新浪源，避免「3 次重试 × 2 域名 × 800 只」的重试风暴
+#   把整档拖到 90 分钟硬超时（这正是 11-25~11-28 复盘停更的直接原因）。
+_WAF = {"tencent": False}
 CONCURRENCY = 12          # K线并发拉取的工作线程数（实测 12 为接口吞吐甜点，0 失败；>12 不再增益）
 HTTP_TIMEOUT = 12         # 单次请求总超时（秒，curl --max-time）
 CONNECT_TIMEOUT = 5       # 连接阶段超时（秒，curl --connect-timeout）
@@ -76,13 +81,15 @@ HEADERS = [
 
 # 腾讯接口
 QT_URL = "https://qt.gtimg.cn/q"                       # 实时快照（成交额排行）
-# K线主源：腾讯官方 finance 代理（proxy.finance.qq.com）—— 数据正确、带 CORS、结构与原
-#   web.ifzq.gtimg.cn 完全一致（同 qfqday 数组）。原 web.ifzq.gtimg.cn 自 2026-07 起被 WAF
-#   拦成 501，故改走此代理域名；web.ifzq 仍作二级兜底（加 _var 参数亦可返回 200+CORS）。
+# K线主源：web.ifzq.gtimg.cn（qfqday 数组）。
+#   🔴 2026-11-29 实测：域名地位反转 —— proxy.finance.qq.com 对 fqkline 稳定返回 HTTP 501
+#   （秒回、多只股票复现），web.ifzq.gtimg.cn 返回 200 且数据到最新交易日（含 11-27）。
+#   历史注释「web 自 2026-07 被 WAF 拦成 501」已不成立，故主备对调：web 为主、proxy 为兜底。
+#   新浪 money.finance.sina.com.cn 实测存在偶发脏 bar，仅作绝对最后的兜底。
 #   新浪 money.finance.sina.com.cn 实测存在偶发脏 bar（如 603538 在 7-06~08 出现 37~45 价位的
 #   错乱 K线，污染金钻趋势未来函数线导致假信号），仅作绝对最后的兜底。
-KLINE_URL = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get"  # 前复权日线（官方代理）
-KLINE_URL_FALLBACK = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"       # 原域名（二级兜底）
+KLINE_URL = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"                       # 前复权日线（主源·2026-11-29 实测 200）
+KLINE_URL_FALLBACK = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/fqkline/get"  # 官方代理（2026-11-29 起 501，降为兜底）
 
 # ── 兜底触发可观测性 ──
 # 记录「主源失败 → 切兜底源」事件，运行结束汇总打印（此前静默切换、无告警）。
@@ -322,7 +329,7 @@ def _fetch_kline_sina(stock: dict) -> dict | None:
                 "date": x["day"], "open": float(x["open"]), "last": float(x["close"]),
                 "high": float(x["high"]), "low": float(x["low"]), "volume": float(x["volume"]),
             } for x in arr]
-            return {"code": code, "name": stock["name"], "market": stock["market"], "kline": bars}
+            return {"code": code, "name": stock.get("name", code), "market": stock.get("market", ""), "kline": bars}
         except Exception:
             _backoff(_)
     return None
@@ -377,6 +384,8 @@ def _fetch_kline_raw(stock: dict, start_date: str | None = None,
     params = {"param": param}
 
     for idx, turl in enumerate((KLINE_URL, KLINE_URL_FALLBACK)):
+        if _WAF["tencent"]:
+            break
         if idx > 0:
             # 主源(KLINE_URL)重试耗尽仍失败 → 进入二级兜底源，记录可观测事件
             with _FALLBACK_LOCK:
@@ -389,6 +398,10 @@ def _fetch_kline_raw(stock: dict, start_date: str | None = None,
                 out = _curl_text(full)
                 if not out.strip():
                     _backoff(_); continue
+                if ("waf.tencent.com" in out) or out.lstrip()[:15].lower().startswith("<!doctype"):
+                    _WAF["tencent"] = True
+                    print("  🚫 腾讯 WAF 拦截（501）→ 本批熔断，改走新浪源")
+                    break
                 bars = _parse_tencent(out, code, code6)
                 if bars:
                     return bars
@@ -398,14 +411,17 @@ def _fetch_kline_raw(stock: dict, start_date: str | None = None,
             except Exception:
                 _backoff(_)
 
-    # 新浪兜底仅用于全量模式（其返回固定 250 日，无法按 start_date 切片）
-    if not start_date:
-        try:
-            sina = _fetch_kline_sina(stock)
-            if sina:
-                return sina["kline"]
-        except Exception as e:
-            print(f"  ⚠️  {stock['name']} ({code}) 新浪兜底也失败: {e}")
+    # 新浪兜底：全量与增量都可用（增量按 start_date 切片；WAF 熔断后这是唯一可用源）
+    try:
+        sina = _fetch_kline_sina(stock)
+        if sina:
+            bars = sina["kline"]
+            if start_date:
+                bars = [b for b in bars if str(b.get("date", "")) >= str(start_date)]
+            if bars:
+                return bars
+    except Exception as e:
+        print(f"  ⚠️  {stock['name']} ({code}) 新浪兜底也失败: {e}")
     return None
 
 

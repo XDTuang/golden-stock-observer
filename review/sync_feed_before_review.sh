@@ -47,6 +47,12 @@ echo "─── 2.6 mahoro 私有库体检（digest 预算 / 三方条数）─�
 # 2026-11-13：正文入本机私有库后，归档入口顺带体检；红灯只告警，不阻断投喂归档。
 "$PY" review/check_mahoro_store.py --quick 2>&1 | tail -6 || echo "  ⚠️ mahoro 守卫红灯（不阻断归档，需人工看一眼）"
 
+echo "─── 2.7 数据源健康（主源域名 501 会拖垮整条取数链）───"
+# 2026-11-29 立：proxy.finance.qq.com 对 fqkline 稳定 501 时，取数并不报错、
+# 只是每只股票多吃一次失败再兜底 → 全市场抓取被拉到 90 分钟硬超时 → 复盘停更。
+# 此处只告警、不阻断（推演仍可用已有产物），但红灯必须让 agent 看见。
+"$PY" review/check_datasource_health.py 2>&1 | tail -6 || echo "  ⚠️ 数据源健康红灯（先修主源域名，否则取数会被拖到超时）"
+
 echo "─── 3/3 读取推演请求 ───"
 shopt -s nullglob
 PENDING=(commands/pending/*.md)
