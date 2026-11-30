@@ -1,36 +1,36 @@
 {
- "data_date": "2026-11-20",
- "generated_at": "2026-11-20 19:11:28",
+ "data_date": "2026-11-30",
+ "generated_at": "2026-11-30 19:19:23",
  "source": "golden_diamond.json + review_price_pool.json(tencent_qfq) + review_index_pool.json",
- "total_hits": 8,
- "total_hits_raw": 57,
+ "total_hits": 1,
+ "total_hits_raw": 9,
  "excluded_signals": {
   "signals": [
    "买入"
   ],
   "reason": "用户 2026-10-26 授权出参考池（8/8 数据日胜率低于全池、外部基准 3 日全负）",
   "excluded_hits": {
-   "买入": 36
+   "买入": 1
   }
  },
  "state_tag_hits": {
-  "红区黄柱连续3天": 13
+  "红区黄柱连续3天": 7
  },
- "state_tag_hits_total": 13,
- "valid_samples": 5,
- "state_tag_samples": 13,
- "excluded_samples": 3,
- "baseline_mean_pct": -4.1852,
- "baseline_median_pct": -6.2448,
- "baseline_win_rate_pct": 20.0,
+ "state_tag_hits_total": 7,
+ "valid_samples": 1,
+ "state_tag_samples": 7,
+ "excluded_samples": 0,
+ "baseline_mean_pct": 10.0128,
+ "baseline_median_pct": 10.0128,
+ "baseline_win_rate_pct": 100.0,
  "baseline_scope": "活跃池（已排除买入与状态标记）",
  "cohort_baseline": {
   "method": "同日期 × 同前20日涨幅分桶（-999~-18/-18~-12/-12~-6/-6~0/0~999）的池内其它标的超额均值",
   "min_n": 20,
-  "cells": 11921,
-  "baseline_mean_pct": null,
-  "baseline_median_pct": null,
-  "n": 0,
+  "cells": 12441,
+  "baseline_mean_pct": 1.9643,
+  "baseline_median_pct": 1.9643,
+  "n": 1,
   "rationale": "R-20：沪深300 会混入风格/市值 beta，同类配对才是主判据"
  },
  "external_baseline": {
@@ -38,31 +38,31 @@
   "source": "review_index_pool.json",
   "rationale": "参考口径（非主判据）：R-20 后降为对照",
   "pool_baseline": {
-   "n": 5,
-   "mean_pct": -4.3538,
-   "median_pct": -6.4556,
-   "win_rate_pct": 20.0
+   "n": 1,
+   "mean_pct": 8.7512,
+   "median_pct": 8.7512,
+   "win_rate_pct": 100.0
   }
  },
  "by_signal": {
-  "红区黄柱连续4天": {
-   "n": 5,
-   "win_rate_pct": 20.0,
-   "mean_pct": -4.1852,
-   "median_pct": -6.2448,
+  "金钻起涨": {
+   "n": 1,
+   "win_rate_pct": 100.0,
+   "mean_pct": 10.0128,
+   "median_pct": 10.0128,
    "excess_vs_baseline_pct": 0.0,
    "excess_vs_baseline_median_pct": 0.0,
-   "excess_vs_hs300_mean_pct": -4.3538,
-   "excess_vs_hs300_median_pct": -6.4556,
-   "excess_vs_hs300_win_rate_pct": 20.0,
-   "verdict_vs_hs300": "跑输",
-   "sample_sufficiency": "样本不足以下结论(n=5)",
+   "excess_vs_hs300_mean_pct": 8.7512,
+   "excess_vs_hs300_median_pct": 8.7512,
+   "excess_vs_hs300_win_rate_pct": 100.0,
+   "verdict_vs_hs300": "跑赢",
+   "sample_sufficiency": "样本不足以下结论(n=1)",
    "role": "entry_signal",
-   "excess_vs_cohort_mean_pct": null,
-   "excess_vs_cohort_median_pct": null,
+   "excess_vs_cohort_mean_pct": 1.9643,
+   "excess_vs_cohort_median_pct": 1.9643,
    "excess_vs_cohort_t_stat": null,
    "excess_vs_cohort_significant": null,
-   "cohort_n": 0,
+   "cohort_n": 1,
    "primary_verdict_basis": "excess_vs_cohort_mean_pct"
   }
  },
@@ -71,12 +71,12 @@
    "role": "state_descriptor",
    "display_name": "趋势线下方状态（原「红区黄柱连续3天」）",
    "semantics": "中期趋势仍多头（金钻趋势 > 金牛2），但价格已连续 ≥3 个交易日收于趋势线下方 2.5% 以上 ⇒ **破位 / 超跌状态**，不是蓄势。机制上「黄柱」判的是趋势线高于当日最低价，属滞后指标在下跌中被动翻亮。",
-   "hits_today": 13,
-   "n": 13,
-   "win_rate_pct": 0.0,
-   "mean_pct": -8.6,
-   "median_pct": -9.254,
-   "excess_vs_hs300_mean_pct": -7.9818,
+   "hits_today": 7,
+   "n": 7,
+   "win_rate_pct": 71.4286,
+   "mean_pct": 4.3019,
+   "median_pct": 4.1714,
+   "excess_vs_hs300_mean_pct": 1.5926,
    "excess_vs_cohort_mean_pct": null,
    "excess_vs_cohort_median_pct": null,
    "excess_vs_cohort_t_stat": null,
@@ -160,7 +160,7 @@
   "threshold_pp": 0.5,
   "signal_mean_spread_pp": null,
   "signal_means": {
-   "红区黄柱连续4天": -4.1852
+   "金钻起涨": 10.0128
   },
   "verdict": "单类型，不适用"
  },
@@ -174,193 +174,76 @@
   ],
   "detail": [
    {
-    "code": "sh603466",
-    "name": "风语筑",
+    "code": "sh601595",
+    "name": "上海电影",
     "primary": "金钻起涨",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-20",
+    "report_date": "2026-11-27",
+    "signal_date": "2026-11-27",
     "streak": null,
     "derived_by": "signals[0].date"
    },
    {
-    "code": "sz300426",
-    "name": "华智数媒",
-    "primary": "金钻起涨",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-20",
+    "code": "sh600261",
+    "name": "阳光照明",
+    "primary": "红区黄柱连续3天",
+    "report_date": "2026-11-30",
+    "signal_date": "2026-11-26",
+    "streak": 3,
+    "derived_by": "streak=3 反推"
+   },
+   {
+    "code": "sh600582",
+    "name": "天地科技",
+    "primary": "红区黄柱连续3天",
+    "report_date": "2026-11-27",
+    "signal_date": "2026-11-27",
     "streak": null,
     "derived_by": "signals[0].date"
    },
    {
-    "code": "sz300556",
-    "name": "丝路视觉",
-    "primary": "金钻起涨",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-20",
-    "streak": null,
-    "derived_by": "signals[0].date"
-   },
-   {
-    "code": "sh600760",
-    "name": "中航沈飞",
+    "code": "sh601599",
+    "name": "浙文影业",
     "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
+    "report_date": "2026-11-30",
+    "signal_date": "2026-11-26",
     "streak": 3,
     "derived_by": "streak=3 反推"
-   },
-   {
-    "code": "sh600802",
-    "name": "福建水泥",
-    "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
-    "streak": 3,
-    "derived_by": "streak=3 反推"
-   },
-   {
-    "code": "sh600825",
-    "name": "新华传媒",
-    "primary": "红区黄柱连续4天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-17",
-    "streak": 4,
-    "derived_by": "streak=4 反推"
-   },
-   {
-    "code": "sh600838",
-    "name": "XD上海九",
-    "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
-    "streak": 3,
-    "derived_by": "streak=3 反推"
-   },
-   {
-    "code": "sh603278",
-    "name": "大业股份",
-    "primary": "红区黄柱连续4天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-17",
-    "streak": 4,
-    "derived_by": "streak=4 反推"
    },
    {
     "code": "sh603337",
     "name": "杰克科技",
     "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
-    "streak": 3,
-    "derived_by": "streak=3 反推"
+    "report_date": "2026-11-27",
+    "signal_date": "2026-11-27",
+    "streak": null,
+    "derived_by": "signals[0].date"
    },
    {
-    "code": "sh603683",
-    "name": "晶华新材",
+    "code": "sz002181",
+    "name": "粤 传 媒",
     "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
-    "streak": 3,
-    "derived_by": "streak=3 反推"
+    "report_date": "2026-11-27",
+    "signal_date": "2026-11-27",
+    "streak": null,
+    "derived_by": "signals[0].date"
    },
    {
-    "code": "sh603728",
-    "name": "鸣志电器",
+    "code": "sz002578",
+    "name": "闽发铝业",
     "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
+    "report_date": "2026-11-30",
+    "signal_date": "2026-11-26",
     "streak": 3,
     "derived_by": "streak=3 反推"
    },
    {
-    "code": "sh605287",
-    "name": "德才股份",
+    "code": "sz300461",
+    "name": "田中精机",
     "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
-    "streak": 3,
-    "derived_by": "streak=3 反推"
-   },
-   {
-    "code": "sz000559",
-    "name": "万向钱潮",
-    "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
-    "streak": 3,
-    "derived_by": "streak=3 反推"
-   },
-   {
-    "code": "sz002249",
-    "name": "大洋电机",
-    "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
-    "streak": 3,
-    "derived_by": "streak=3 反推"
-   },
-   {
-    "code": "sz002696",
-    "name": "百洋股份",
-    "primary": "红区黄柱连续4天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-17",
-    "streak": 4,
-    "derived_by": "streak=4 反推"
-   },
-   {
-    "code": "sz003021",
-    "name": "兆威机电",
-    "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
-    "streak": 3,
-    "derived_by": "streak=3 反推"
-   },
-   {
-    "code": "sz300006",
-    "name": "莱美药业",
-    "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
-    "streak": 3,
-    "derived_by": "streak=3 反推"
-   },
-   {
-    "code": "sz300115",
-    "name": "长盈精密",
-    "primary": "红区黄柱连续4天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-17",
-    "streak": 4,
-    "derived_by": "streak=4 反推"
-   },
-   {
-    "code": "sz300296",
-    "name": "利亚德",
-    "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
-    "streak": 3,
-    "derived_by": "streak=3 反推"
-   },
-   {
-    "code": "sz300315",
-    "name": "掌趣科技",
-    "primary": "红区黄柱连续4天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-17",
-    "streak": 4,
-    "derived_by": "streak=4 反推"
-   },
-   {
-    "code": "sz302132",
-    "name": "中航成飞",
-    "primary": "红区黄柱连续3天",
-    "report_date": "2026-11-20",
-    "signal_date": "2026-11-18",
-    "streak": 3,
-    "derived_by": "streak=3 反推"
+    "report_date": "2026-11-27",
+    "signal_date": "2026-11-27",
+    "streak": null,
+    "derived_by": "signals[0].date"
    }
   ]
  },
@@ -369,7 +252,7 @@
   "derivation": "见 external_baseline"
  },
  "anomalies": [
-  "红区黄柱连续4天：有效样本 n=5 < 20，禁定论"
+  "金钻起涨：有效样本 n=1 < 20，禁定论"
  ],
  "note": "口径改造版 v2（2026-10-26）：① 买入出参考池（用户授权）；② 「红区黄柱连续3天」重定义为状态标记，不计入命中、不判有效性（signal_roles.py）；③ 主判据改为**同类配对基准**（同日×同前期涨幅分桶），沪深300 降为参考；④ 累计台账 T+1/3/5/10 同步输出同类超额。未调整任何信号阈值，未改动信号计算链路（golden_diamond.json 未变）。"
 }
