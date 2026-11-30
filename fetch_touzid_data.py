@@ -609,22 +609,61 @@ def build_vix():
         print(f"  ⚠️  数据日锚定失败（保留生成日 {obj['date']}）: {e}")
 
 
+def _recent_report_periods(n=4):
+    """最近 n 个「已结束」的报告期（季末年结，近→远）。报告期一律从日历推，禁写死（铁律 9）。"""
+    today = _dt.date.today()
+    ends = []
+    for y in (today.year, today.year - 1, today.year - 2):
+        for m, d in ((12, 31), (9, 30), (6, 30), (3, 31)):
+            dt = _dt.date(y, m, d)
+            if dt < today:
+                ends.append(dt)
+    ends.sort(reverse=True)
+    return [x.strftime("%Y%m%d") for x in ends[:n]]
+
+
+def _mode_str(series):
+    """取众数（报告期截止日几乎全表一致，个别公司补披露会错开）"""
+    vals = [str(v) for v in series if v is not None and str(v) not in ("", "nan", "None")]
+    if not vals:
+        return None
+    return max(set(vals), key=vals.count)
+
+
 def build_institutional_flow():
     print("\n📊 块③ 股东户数趋势（全市场报告期对比）")
     import akshare as ak
 
-    # 取最近两个报告期
-    gdhs_all = {}
-    for rep in ("20260331", "20251231"):
-        df = _safe(lambda rep=rep: ak.stock_zh_a_gdhs(rep), retries=1)
+    # 🔴 2026-11-30 修（铁律 9/9b 家族 · 有值但永远旧 + 不报错不空白）：
+    #   原实现把报告期写死成 ("20260331","20251231") —— 到 11 月时页面仍在展示
+    #   「Q1 vs 去年年报」两个季度前的户数；且旧报告期接口一旦空返回，
+    #   gdhs_all 为空 → 逐股 skip → 静默写 count=0 空壳（线上即此状态：119B 密文）。
+    #   ⇒ 改为「动态探测最近已披露报告期」+「全失败不覆盖旧版」+「0 命中大声告警」。
+    cands = _recent_report_periods(4)
+    df, rep_used = None, None
+    for rep in cands:
+        df = _safe(lambda rep=rep: ak.stock_zh_a_gdhs(rep), retries=2)
         if df is not None and len(df):
-            for _, r in df.iterrows():
-                code = str(r.get("代码", "")).zfill(6)
-                gdhs_all.setdefault(code, {})[rep] = {
-                    "num": _num(r.get("股东户数-本次")), "prev": _num(r.get("股东户数-上次")),
-                    "chg_pct": _num(r.get("股东户数-增减比例")), "mv": _num(r.get("总市值")),
-                    "asof": r.get("股东户数统计截止日-本次")}
-        time.sleep(1.0)
+            rep_used = rep
+            break
+        print(f"  · 报告期 {rep} 暂无披露数据，回退上一期")
+        time.sleep(0.8)
+    if df is None or not len(df):
+        print(f"  ❌ 候选报告期 {cands} 全部取数失败 → 本次不写盘（保留上一版），请检查 akshare/网络")
+        return
+    if rep_used != cands[0]:
+        print(f"  ⚠️  最新报告期 {cands[0]} 无数据，已回退到 {rep_used}")
+
+    gdhs_all = {}
+    for _, r in df.iterrows():
+        code = str(r.get("代码", "")).zfill(6)
+        gdhs_all[code] = {
+            "num": _num(r.get("股东户数-本次")), "prev": _num(r.get("股东户数-上次")),
+            "chg_pct": _num(r.get("股东户数-增减比例")), "mv": _num(r.get("总市值")),
+            "asof": r.get("股东户数统计截止日-本次"),
+            "prev_asof": r.get("股东户数统计截止日-上次")}
+    asof = _mode_str(df.get("股东户数统计截止日-本次"))
+    prev_asof = _mode_str(df.get("股东户数统计截止日-上次"))
 
     # 命中股 + 池内 Top30
     targets = {}
@@ -649,20 +688,24 @@ def build_institutional_flow():
         g = gdhs_all.get(code6)
         if not g:
             continue
-        latest = g.get("20260331") or {}
-        prev = g.get("20251231") or {}
         items.append({
             "code": code, "name": meta["name"], "tag": meta["tag"],
-            "holders_latest": latest.get("num"), "holders_prev": prev.get("num"),
-            "holders_chg_pct": latest.get("chg_pct"),
-            "asof": latest.get("asof"), "mv_yi": round(latest["mv"] / 1e8, 1) if latest.get("mv") else None,
+            "holders_latest": g.get("num"), "holders_prev": g.get("prev"),
+            "holders_chg_pct": g.get("chg_pct"),
+            "asof": g.get("asof"), "mv_yi": round(g["mv"] / 1e8, 1) if g.get("mv") else None,
         })
     items.sort(key=lambda x: (x["holders_chg_pct"] or 0))
 
-    obj = {"date": _dt.date.today().isoformat(), "report": "2026-03-31 vs 2025-12-31",
-           "count": len(items), "items": items}
+    if not items:
+        print(f"  ⚠️  报告期 {rep_used} 有 {len(df)} 只数据，但目标股 0 命中"
+              f"（targets={len(targets)}）→ 检查 golden_diamond/signals 代码口径")
+
+    obj = {"date": _data_date_str(), "generated_at": _dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
+           "report_period": rep_used, "report": f"{asof} vs {prev_asof}",
+           "report_asof": asof, "prev_asof": prev_asof,
+           "universe": len(df), "count": len(items), "items": items}
     _write_both("institutional_flow.json", obj)
-    print(f"  完成，{len(items)} 只命中股有户数数据")
+    print(f"  完成，报告期 {rep_used}（{obj['report']}）· {len(items)} 只命中股有户数数据")
 
 def _num(v):
     try:
