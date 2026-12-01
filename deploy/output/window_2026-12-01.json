@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-30 22:06",
-  "session": "close",
+  "generated_at": "2026-12-01 08:50",
+  "session": "preopen",
   "data_date": "2026-11-30",
   "for_date": "2026-12-01",
   "data_date_note": "",
@@ -22,13 +22,21 @@
     "exists": true,
     "gap_days": 1,
     "stale": false,
-    "bias": "中性",
-    "bias_score": 0,
+    "bias": "偏多",
+    "bias_score": 2,
     "t1_focus": [
-      "跟踪金钻起涨 1 只回踩确认"
+      "10:00 前沪市成交 ≥4,500 亿",
+      "电子资金是否连续第二日净流入",
+      "上证能否站稳 3,664",
+      "通信一级资金能否回到 30 亿以上（11/30 仅 +10.52 亿）",
+      "NVDA 今夜是否守住 148"
     ],
     "risks": [
-      "金钻命中多为红区黄柱（蓄势非启动），大盘转弱易集体哑火"
+      "国家队撤出后无自动买盘：涨势中的减持 −61.87 亿",
+      "光模块「价涨钱撤话少」三重背离：通信资金 −93% 而 4 只涨停",
+      "位置优势耗尽：金钻池 92→9（−90%），无低位标的可配",
+      "外部锚脱钩：NVDA 盘前 −2.4%，A股 已转为内部定价",
+      "拥挤度极值：情绪分连续两日 100、涨停腰斩"
     ],
     "headline": ""
   },
@@ -39,8 +47,8 @@
   },
   "market_state": {
     "date": "2026-11-30",
-    "run_date": "2026-11-30",
-    "preopen_partial": null,
+    "run_date": "2026-12-01",
+    "preopen_partial": true,
     "us_kline": true,
     "asia": true
   },
@@ -51,26 +59,24 @@
       "is_trading_day": true,
       "news": 302,
       "feeds": 0,
-      "reports": 1078,
+      "reports": 1303,
       "macro": true
     },
     {
       "date": "2026-12-01",
       "weekday": "周二",
       "is_trading_day": true,
-      "news": 0,
+      "news": 281,
       "feeds": 0,
-      "reports": 0,
-      "macro": false
+      "reports": 129,
+      "macro": true
     }
   ],
   "totals": {
-    "news": 302,
+    "news": 583,
     "feeds": 0,
-    "reports": 1078,
+    "reports": 1432,
     "covered_days": 2
   },
-  "missing": [
-    "market_thermometer.json 数据日 2026-11-27 落后于基准日 2026-11-30"
-  ]
+  "missing": []
 }
