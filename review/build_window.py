@@ -68,9 +68,23 @@ BASE_SNAPSHOTS = [
 
 
 # ── 基础工具 ────────────────────────────────────────────────
+_SECURE_LOAD = None
+
+
 def load(p, default=None):
     if not os.path.exists(p):
-        return default
+        # 密文化兜底（2026-12-01）：受保护产物仓内只剩 *.enc，明文被 purge
+        # → 直 open() 会把「已加密」误判成「缺失」，window.missing 出现假红项。
+        global _SECURE_LOAD
+        try:
+            if _SECURE_LOAD is None:
+                if BASE not in sys.path:
+                    sys.path.insert(0, BASE)
+                from tool.secure_io import load_json_any as _sj  # noqa: PLC0415
+                _SECURE_LOAD = _sj
+            return _SECURE_LOAD(os.path.relpath(p, BASE), default)
+        except Exception:
+            return default
     try:
         with open(p, encoding="utf-8") as f:
             return json.load(f)

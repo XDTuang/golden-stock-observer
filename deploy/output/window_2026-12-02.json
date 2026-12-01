@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-12-01 22:05",
+  "session": "close",
+  "data_date": "2026-12-01",
+  "for_date": "2026-12-02",
+  "data_date_note": "",
+  "warnings": [],
+  "span": [
+    "2026-12-02"
+  ],
+  "span_days": 1,
+  "display_days": [
+    "2026-12-01",
+    "2026-12-02"
+  ],
+  "display_text": "12/01 + 12/02",
+  "span_is_weekend_cross": false,
+  "span_text": "12/02",
+  "carry": {
+    "from_data_date": "2026-12-01",
+    "ref": "output/feed_review_2026-12-01.json",
+    "exists": true,
+    "gap_days": 1,
+    "stale": false,
+    "bias": "中性",
+    "bias_score": 0,
+    "t1_focus": [
+      "跟踪金钻起涨 2 只回踩确认"
+    ],
+    "risks": [
+      "金钻命中多为红区黄柱（蓄势非启动），大盘转弱易集体哑火"
+    ],
+    "headline": ""
+  },
+  "layers": {
+    "base": "2026-12-01 A股收盘（基准层）",
+    "overnight": "美东 2026-12-01 收盘（北京 2026-12-02 早间到达）",
+    "premarket": "2026-12-02 今早日韩实时 + 盘前新闻/投喂增量"
+  },
+  "market_state": {
+    "date": "2026-12-01",
+    "run_date": "2026-12-01",
+    "preopen_partial": null,
+    "us_kline": true,
+    "asia": true
+  },
+  "covered": [
+    {
+      "date": "2026-12-01",
+      "weekday": "周二",
+      "is_trading_day": true,
+      "news": 307,
+      "feeds": 0,
+      "reports": 723,
+      "macro": true
+    },
+    {
+      "date": "2026-12-02",
+      "weekday": "周三",
+      "is_trading_day": true,
+      "news": 0,
+      "feeds": 0,
+      "reports": 0,
+      "macro": false
+    }
+  ],
+  "totals": {
+    "news": 307,
+    "feeds": 0,
+    "reports": 723,
+    "covered_days": 2
+  },
+  "missing": [
+    "market_thermometer.json 数据日 2026-11-30 落后于基准日 2026-12-01"
+  ]
+}
