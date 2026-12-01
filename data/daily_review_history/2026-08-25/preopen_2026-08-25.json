@@ -1,0 +1,35 @@
+{
+  "date": "2026-08-25",
+  "generated": "2026-08-25 08:35",
+  "source": "开盘前综合判断 v3.2",
+  "scenario": {
+    "name": "辛未日转折向上·低开高走",
+    "paths": {
+      "A": {"name": "低开高走（剧本兑现）", "prob": 55, "trigger": "剑桥低开≤4%且5分钟止跌；德明利不跌停"},
+      "B": {"name": "低开震荡（剧本打折）", "prob": 30, "trigger": "承接弱但无恐慌放量；尾盘勉强收平"},
+      "C": {"name": "低开低走（剧本失效）", "prob": 15, "trigger": "剑桥/德明利跌停；收盘跌破3860"}
+    },
+    "falsify_line": {"index": "sh000001", "level": 3860, "basis": "收盘有效跌破=投降线"}
+  },
+  "kando": [
+    {"metric": "剑桥低开≤4%且5分钟内止跌", "target": "jq_low_gap_5m", "expected": "≤-4%内企稳"},
+    {"metric": "德明利不跌停", "target": "dml_low", "expected": "非跌停"},
+    {"metric": "指数低开≥1.5%", "target": "sh_gap", "expected": "≥1.5%"},
+    {"metric": "恒生科技期货+0.3%以上", "target": "hti", "expected": "+0.3%"},
+    {"metric": "VIX<18", "target": "vix", "expected": "<18"},
+    {"metric": "收盘vs3860", "target": "sh_close", "expected": ">3860"}
+  ],
+  "stocks": [
+    {"code": "sh603083", "name": "剑桥科技", "gap_expected": [-4, -2], "key_level": 185, "key_level_basis": "收盘有效跌破=移动止盈/减仓", "action": "持仓不动·等周三壬申主升"},
+    {"code": "sh603399", "name": "永杉锂业", "gap_expected": [-2, -1], "key_level": 14.3, "key_level_basis": "有效跌破14.30减仓", "action": "持有不动·钼属性"},
+    {"code": "sz000922", "name": "德明利", "gap_expected": [-3, -2], "key_level": null, "action": "观察不操作·模组逻辑"},
+    {"code": "GC", "name": "黄金期货", "gap_expected": null, "key_level": 4700, "key_level_basis": "回踩4700以下=加仓机会", "action": "持仓不动·等回踩"}
+  ],
+  "env": {
+    "us30y": 5.228, "dxy": 98.982, "vix": 17.55, "gold": 4725.8,
+    "nq": 29119.75, "hti": 4597, "kospi": 6520.74, "skhynix": 1584000,
+    "note": "30Y回落+DXY弱势+黄金新高=利好；KOSPI-2.63%恐慌盘=利空出尽定价"
+  },
+  "holdings_covered": ["剑桥科技", "永杉锂业", "德明利", "黄金", "ST万邦"],
+  "holdings_missing": ["华工科技", "永鼎股份", "昊华科技", "长鑫科技"]
+}

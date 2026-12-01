@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金融复盘 · 每日策略系统 — 2026-08-21 实跑复盘</title>
+<style>
+  :root{
+    --bg:#0d1117; --card:#161b22; --card2:#1c2430; --line:#30363d;
+    --txt:#e6edf3; --mut:#8b949e; --red:#f85149; --grn:#3fb950;
+    --blue:#58a6ff; --orange:#f0883e; --purple:#bc8cff; --yellow:#d29922; --cyan:#39c5cf;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,sans-serif;line-height:1.65;padding:24px 16px 60px}
+  .wrap{max-width:1120px;margin:0 auto}
+  .banner{background:linear-gradient(135deg,#3fb95022,#58a6ff22);border:1px solid var(--grn);color:#c9f2d0;font-size:13px;padding:10px 16px;border-radius:10px;margin-bottom:18px}
+  .banner b{color:#7ee787}
+  .tplnote{background:#161b22;border:1px dashed var(--yellow);color:#ffd9a8;font-size:12.5px;padding:8px 14px;border-radius:8px;margin-bottom:14px}
+  header{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:20px}
+  h1{font-size:24px;font-weight:700;letter-spacing:.5px}
+  .sub{color:var(--mut);font-size:13px;margin-top:6px}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .meta span{font-size:12px;background:var(--card2);border:1px solid var(--line);padding:3px 10px;border-radius:20px;color:var(--mut)}
+  h2{font-size:18px;margin:26px 0 12px;padding-left:11px;border-left:4px solid var(--blue)}
+  h2 .tag{font-size:11px;font-weight:400;color:var(--yellow);margin-left:8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--mut);font-weight:600;background:var(--card2)}
+  .up{color:var(--red)} .dn{color:var(--grn)} .flat{color:var(--mut)}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:800px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .kpi{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .kpi .l{font-size:12px;color:var(--mut)}
+  .kpi .v{font-size:19px;font-weight:700;margin-top:3px}
+  .pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700}
+  .pill-hold{background:rgba(210,153,34,.15);color:var(--yellow);border:1px solid rgba(210,153,34,.45)}
+  .pill-risk{background:rgba(248,81,73,.15);color:var(--red);border:1px solid rgba(248,81,73,.45)}
+  .src{display:inline-block;font-size:11px;padding:1px 8px;border-radius:5px;margin-right:6px;font-weight:600}
+  .src-st{background:rgba(88,166,255,.14);color:var(--blue);border:1px solid rgba(88,166,255,.4)}
+  .src-netease{background:rgba(240,136,62,.14);color:var(--orange);border:1px solid rgba(240,136,62,.4)}
+  .src-qq{background:rgba(63,185,80,.14);color:var(--grn);border:1px solid rgba(63,185,80,.4)}
+  .src-cs{background:rgba(188,140,255,.14);color:var(--purple);border:1px solid rgba(188,140,255,.4)}
+  .src-cls{background:rgba(210,153,34,.14);color:var(--yellow);border:1px solid rgba(210,153,34,.4)}
+  .src-api{background:rgba(57,197,207,.14);color:var(--cyan);border:1px solid rgba(57,197,207,.4)}
+  .src-wsj{background:rgba(88,166,255,.14);color:var(--blue);border:1px solid rgba(88,166,255,.4)}
+  .src-tk{background:rgba(240,136,62,.14);color:var(--orange);border:1px solid rgba(240,136,62,.4)}
+  .src-xhs{background:rgba(63,185,80,.14);color:var(--grn);border:1px solid rgba(63,185,80,.4)}
+  .flag{border-left:3px solid var(--yellow);background:rgba(210,153,34,.08);padding:9px 13px;border-radius:6px;margin:10px 0;font-size:13.5px}
+  .flag.warn{border-left-color:var(--red);background:rgba(248,81,73,.08)}
+  .flag.ok{border-left-color:var(--grn);background:rgba(63,185,80,.08)}
+  .flag.blue{border-left-color:var(--blue);background:rgba(88,166,255,.08)}
+  /* 堵点样式 */
+  .gap{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:10px 0;padding:12px 16px}
+  .gap .gh{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+  .gap .gd{font-size:13px;color:#d4dde6;margin-top:5px}
+  .gap .gs{font-size:12px;color:var(--mut);margin-top:4px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+  .d-red{background:var(--red)} .d-yellow{background:var(--yellow)} .d-org{background:var(--orange)} .d-cyan{background:var(--cyan)}
+  details{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:10px 0}
+  summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:14px;color:var(--blue);list-style:none;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"▸";position:absolute;right:16px;color:var(--mut)}
+  details[open] summary::after{content:"▾"}
+  .dbody{padding:4px 16px 14px}
+  ul{padding-left:20px}
+  li{font-size:13.5px;color:#d4dde6;margin:4px 0}
+  .note{font-size:12px;color:var(--mut);margin-top:6px;font-style:italic}
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="banner"><b>2026-08-21（周五）实跑复盘</b> —— 覆盖 8/21 A股 + 8/21 日韩 + 8/21（美东）隔夜美股。全部数据来自公开网络检索（来源逐项标注），<b>堵点/漏缺见文末「实跑堵点清单」</b>。</div>
+<div class="tplnote">⚙ 本次为模板实跑验证：数据尽量真实、来源可溯；验证目标是暴露"模板字段 vs 公开源可得性"的真实缺口。知识星球来源本次未抓取（需权限+低频），已在堵点清单标注。</div>
+
+<header>
+  <h1>📊 金融复盘 · 每日策略系统 — 8/21 复盘</h1>
+  <div class="sub">Daily Market Review ｜ 复盘 → 提炼 → 指引 ｜ 本地静态 · 未发布</div>
+  <div class="meta">
+    <span>📅 复盘日：2026-08-21（周五）</span>
+    <span>🕐 覆盖：8/21 A股 · 8/21 日韩 · 8/21 美股（美东）</span>
+    <span>🎯 指引日：2026-08-24（周一）</span>
+    <span>🔍 模式：实跑演练</span>
+  </div>
+</header>
+
+<!-- ============ 0. 结论先行 ============ -->
+<section>
+  <h2>0 · 结论先行（速览卡）</h2>
+  <div class="grid g4">
+    <div class="kpi"><div class="l">次日开盘预判</div><div class="v"><span class="pill pill-hold">震荡 · 不追高</span></div></div>
+    <div class="kpi"><div class="l">关注板块</div><div class="v" style="font-size:14px">锂矿/碳酸锂 · 贵金属 · CPO</div></div>
+    <div class="kpi"><div class="l">风险等级</div><div class="v"><span class="pill pill-risk">中高（美债长端）</span></div></div>
+    <div class="kpi"><div class="l">关键事件</div><div class="v" style="font-size:14px">8/24 贝森特对伊"经济战" · 8/26 NVDA 财报</div></div>
+  </div>
+  <div class="flag blue"><b>次日（8/24 周一）核心推演：</b>① A股 8/21 缩量反弹（沪深 1.88 万亿，&lt;2 万亿），有色/贵金属/锂矿/CPO 领涨、医药重挫 — 缩量状态反弹未获量能确认，<b>不追高、保留现金应对波动</b>；② 隔夜美股 8/21 全线反弹（道指 +0.98%）但<b>全周收跌</b>（标普 -1.4%、纳指 -2%），10Y 4.734% / 30Y 5.273% 长端仍高企 — 美债抛售是核心矛盾，贝森特"回购翻倍至 40 亿美元"短期压收益率、利多黄金（中金口径）；③ 碳酸锂广期所主连 +4% 站上 15.7 万、8 月累计 +15%、排产创高 → 锂矿链（融捷涨停、永杉 +7.04%）是当前最强产业逻辑；④ SK 海力士《自然·电子学》论文：CPO 是 HBM 规模化关键、光互连扩展至内存接口 → 光模块新催化（CPO +1.48%、新易盛 +7%）；⑤ <b>映射背离警示</b>：8/21 美股存储回调（SNDK -0.28%、MU -0.77%），而 A股 8/21 存储/CPO 上涨 = 在交易 8/20 美股存储暴涨（MU +3.97% 宣布 100 亿美元实验室）的滞后映射 → 周一防映射回落；⑥ 8/24 晚贝森特对伊朗"经济战"发布会 + 8/26 NVDA 财报 = 周中两大变量，仓位建议倒推：新开仓是否计划持有过 NVDA 8/26？</div>
+</section>
+
+<!-- ============ 1. 昨日 A 股 ============ -->
+<section>
+  <h2>1 · 昨日 A 股走势总结（8/21）</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">主要指数 <span class="src src-api">行情接口</span><span class="src src-st">证券时报</span></h3>
+      <table>
+        <thead><tr><th>指数</th><th>收盘</th><th>涨跌幅</th><th>成交额</th></tr></thead>
+        <tbody>
+          <tr><td>上证指数</td><td>3905.20</td><td class="up">+0.04%</td><td>8834 亿</td></tr>
+          <tr><td>深证成指</td><td>14094.17</td><td class="up">+0.87%</td><td>9958 亿</td></tr>
+          <tr><td>创业板指</td><td>3545.58</td><td class="up">+1.43%</td><td>4913 亿</td></tr>
+          <tr><td>科创50</td><td>—</td><td class="up">+0.04%</td><td>—</td></tr>
+          <tr><td>北证50</td><td>—</td><td class="dn">-0.57%</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="note">科创50 口径：腾讯新闻 +0.04% / 中国证券网"科创综指 -0.05%"（指数选择差异，见堵点#8）。</div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">市场广度与资金 <span class="src src-st">证券时报</span><span class="src src-netease">澎湃/网易</span></h3>
+      <ul style="padding-left:18px">
+        <li>两市成交：<b>1.88 万亿（沪深）</b>，较前日 20794 亿缩量约 2002 亿（跌破 2 万亿）</li>
+        <li>广度：约 2505 家上涨（涨停 57）｜ 2862 家下跌（跌停 14）｜ 平盘 182</li>
+        <li>主力资金：中际旭创净流入 <b>35.95 亿</b> 居首（新易盛/士兰微/湖南白银/生益科技/歌尔/紫金/沪电/白银有色/星网锐捷 前十）<span class="src src-cs">Choice</span></li>
+        <li>两融余额（截至 8/20）：约 2.67 万亿，近两日回落</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">领涨板块 <span class="src src-cls">财联社</span><span class="src src-qq">腾讯新闻</span></h3>
+      <table>
+        <thead><tr><th>板块</th><th>表现</th><th>代表个股/催化</th></tr></thead>
+        <tbody>
+          <tr><td>有色金属</td><td class="up">领涨两市</td><td>湖南白银/盛达资源/白银有色涨停</td></tr>
+          <tr><td>贵金属</td><td class="up">全天活跃</td><td>赤峰黄金/招金黄金/四川黄金；美债回购翻倍→黄金受益</td></tr>
+          <tr><td>锂矿</td><td class="up">+3.77%（板块）</td><td>融捷涨停；碳酸锂主连 +4% 站上 15.7 万</td></tr>
+          <tr><td>CPO/光模块</td><td class="up">+1.48%（板块）</td><td>国瓷材料+8%、新易盛+7% 报 442 元</td></tr>
+          <tr><td>通信</td><td class="up">涨超 2%</td><td>星网锐捷/瑞斯康达/中瓷电子涨停</td></tr>
+          <tr><td>液冷服务器</td><td class="up">活跃</td><td>飞龙股份/金富科技涨停；NVDA 800HVDC CDU 泵</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">领跌板块与个股</h3>
+      <ul style="padding-left:18px">
+        <li><b>医药生物 -3%+</b>：华兰疫苗/安科生物/博腾股份/哈药股份 跌停或跌超 10%；CRO、创新药领跌</li>
+        <li>农林牧渔/美容护理/食品饮料/房地产/白酒/零售 跌超 1%</li>
+        <li>个股：中际旭创 +4.29% 报 943 元（267 亿）｜ 新易盛 +7% 报 442 元（208 亿）｜ 天孚通信 -1.15% 报 273.08｜ 宇树科技 -2.12% 报 672.41（换手 25.28%）</li>
+      </ul>
+      <div class="flag warn"><b>持仓股表现：</b>剑桥科技 <b class="up">+1.05%</b> 报 180.97（高 190.85 冲高回落，换手 9.54%）<span class="src src-api">行情接口</span>；永杉锂业 <b class="up">+7.04%</b> 报 15.06（高 15.29，换手 14.6%）。港股：中际旭创 +3.73% 报 1140 港元、剑桥 +1.37% 报 96.4 港元、天齐锂业H +11.74%、赣锋H +8.61% <span class="src src-netease">网易</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 日韩 ============ -->
+<section>
+  <h2>2 · 日韩股市数据情况（8/21） <span class="src src-cs">中国证券网/Choice</span><span class="src src-qq">腾讯要情</span></h2>
+  <div class="grid g2">
+    <div class="card">
+      <table>
+        <thead><tr><th>市场</th><th>指数</th><th>收盘</th><th>涨跌幅</th></tr></thead>
+        <tbody>
+          <tr><td>日本</td><td>日经 225</td><td>66016.36</td><td class="dn">-0.30%</td></tr>
+          <tr><td>韩国</td><td>KOSPI</td><td>6912.94</td><td class="up">+0.88%</td></tr>
+          <tr><td>中国香港</td><td>恒生指数</td><td>26009.46</td><td class="up">+1.21%</td></tr>
+          <tr><td>中国香港</td><td>恒生科技</td><td>4766.16</td><td class="up">+1.40%</td></tr>
+        </tbody>
+      </table>
+      <div class="note">日韩分化：日经收跌、KOSPI 收涨。港股补录（黄金/锂业/大模型概念强劲，恒指重返 26000）。</div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">跨资产尾部监测</h3>
+      <ul style="padding-left:18px">
+        <li>USD/JPY：<b>159.068</b>（+0.58%）<span class="src src-netease">陆家嘴早餐</span></li>
+        <li>距干预线 163：约 2.4%；距无序线 155：约 2.6%</li>
+        <li>COT 日元空头分位：<b>缺数据</b>（需行情源，见堵点#4）</li>
+        <li>韩股半导体：SK 海力士动向（8/20 +4.43%）作为存储链先导</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 隔夜美股 ============ -->
+<section>
+  <h2>3 · 隔夜美股市场复盘（8/21 美东收盘）</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">主要指数与情绪 <span class="src src-st">证券时报</span><span class="src src-api">行情接口</span></h3>
+      <table>
+        <thead><tr><th>指标</th><th>收盘</th><th>当日</th><th>全周</th></tr></thead>
+        <tbody>
+          <tr><td>道琼斯</td><td>53277.01</td><td class="up">+0.98%</td><td class="dn">-0.9%（两连阴）</td></tr>
+          <tr><td>标普 500</td><td>7674.37</td><td class="up">+0.43%</td><td class="dn">-1.4%</td></tr>
+          <tr><td>纳斯达克</td><td>26180.45</td><td class="up">+0.43%</td><td class="dn">-2.0%（终结三连涨）</td></tr>
+          <tr><td>费城半导体</td><td>—</td><td class="dn">-0.51%</td><td>—</td></tr>
+          <tr><td>VIX</td><td>—</td><td colspan="2" style="color:var(--yellow)">缺（8/14 为 14.84，见堵点#1）</td></tr>
+        </tbody>
+      </table>
+      <ul style="padding-left:18px">
+        <li>七巨头：TSLA +5%+（周约+5%，5 月以来最强周）｜ GOOGL +1%+ ｜ META +0.75% ｜ MSFT +0.43% ｜ AMZN -0.57% ｜ AAPL -0.63% ｜ NVDA -0.98%</li>
+        <li>金融领涨：高盛 +3%、VISA/美国运通 +1%+</li>
+        <li>加密：比特币周 +22%，Robinhood +13%、Coinbase +8%、Strategy +6%（超 19 万人爆仓）</li>
+        <li>医疗：莫德纳周 <b class="up">+129%</b>、默沙东 +12%（mRNA 三期成功）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">商品 · 汇率 · 利率 <span class="src src-st">证券时报</span><span class="src src-xhs">新华社/央行</span></h3>
+      <table>
+        <thead><tr><th>指标</th><th>数值</th><th>变化</th></tr></thead>
+        <tbody>
+          <tr><td>现货黄金</td><td>4604.53</td><td class="up">+1.89%（周+5%，重回 4600）</td></tr>
+          <tr><td>COMEX 黄金</td><td>4661.60</td><td class="up">+1.97%</td></tr>
+          <tr><td>WTI 原油</td><td>87.06</td><td class="up">+0.26%（六连阳，周+0.26%）</td></tr>
+          <tr><td>布伦特</td><td>94.39</td><td class="up">+0.65%</td></tr>
+          <tr><td>10Y 美债</td><td>4.734%</td><td class="up">+3bp（8/18 曾冲 5.337%）</td></tr>
+          <tr><td>30Y 美债</td><td>5.273%</td><td class="up">+3bp（拍卖利率 5.216%）</td></tr>
+          <tr><td>美元指数 DXY</td><td>98.87</td><td class="up">+0.07%（8/20 纽约尾盘口径）</td></tr>
+          <tr><td>人民币中间价</td><td>6.7817</td><td class="dn">-9bp（2023/2 以来高位）</td></tr>
+          <tr><td>伦铜</td><td>14185</td><td class="up">+1.02%</td></tr>
+          <tr><td>碳酸锂（广期所主连）</td><td>158680</td><td class="up">+4%（8 月累计 +15%）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">映射个股（存储 / 光模块） <span class="src src-api">行情接口</span><span class="src src-tk">TradingKey（8/20 背景）</span></h3>
+    <table>
+      <thead><tr><th>标的</th><th>8/21 收盘</th><th>8/21 涨跌</th><th>8/20 涨跌（背景）</th></tr></thead>
+      <tbody>
+        <tr><td>SNDK 闪迪</td><td>1596.08</td><td class="dn">-0.28%</td><td class="up">+2.02%</td></tr>
+        <tr><td>MU 美光</td><td>966.78</td><td class="dn">-0.77%</td><td class="up">+3.97%（宣布 100 亿美元实验室）</td></tr>
+        <tr><td>LITE</td><td>—</td><td colspan="2" style="color:var(--yellow)">8/21 缺；8/20 +6.24%</td></tr>
+        <tr><td>AAOI</td><td>—</td><td colspan="2" style="color:var(--yellow)">8/21 缺；8/20 +5.66%</td></tr>
+        <tr><td>COHR</td><td>—</td><td colspan="2" style="color:var(--yellow)">8/21 缺；8/20 +0.89%</td></tr>
+        <tr><td>MRVL 迈威尔</td><td>—</td><td colspan="2" style="color:var(--yellow)">8/21 缺；8/20 +5.79%</td></tr>
+      </tbody>
+    </table>
+    <div class="flag warn"><b>映射背离警示：</b>8/21 美股存储回调（SNDK -0.28% / MU -0.77%），而 A股 8/21 存储/CPO 逆势上涨（CPO 板块 +1.48%）—— A股在交易 <b>8/20</b> 美股存储暴涨的滞后映射。周一（8/24）防映射回落，存储链不追高。</div>
+  </div>
+</section>
+
+<!-- ============ 4. 重点宏观 ============ -->
+<section>
+  <h2>4 · 重点宏观信息（提取）</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">利率 · 美债 · 美元</h3>
+      <ul style="padding-left:18px">
+        <li><b>长端抛售仍是核心矛盾：</b>10Y 4.734% / 30Y 5.273%（8/18 30Y 一度 5.337%）；美债拍卖：30Y 5.216%、10Y 4.683%</li>
+        <li><b>财政部干预：</b>美债回购规模翻倍至 40 亿美元（中金：增加长端买盘改善流动性，但削弱美债与美元信誉 → 黄金最直接受益）；联邦债务突破 40 万亿美元</li>
+        <li>美联储 7 月纪要：多名官员称若通胀未回落或需进一步加息；克利夫兰联储哈马克重申"立即加息紧迫性" → <b>"不加息"叙事仍有鹰派残留</b></li>
+        <li>美国 7 月 CPI/核心 CPI 放缓、PPI 走弱；9 月加息概率边际下降</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">地缘 · 中国宏观 · 商品</h3>
+      <ul style="padding-left:18px">
+        <li><b>美伊博弈升级：</b>特朗普称已"完全控制霍尔木兹海峡"，伊朗否认、革命卫队重申未经许可船只无法通行；<b>贝森特 8/24（周一）发布会披露对伊"经济战"细节</b> — 周初地缘变量</li>
+        <li>中国 7 月官方制造业 PMI <b>49.2</b>（回落至收缩区间，新订单 48.5）；7 月出口 +23.9%、进口 +27.5%；美对华加征 12.5% 关税或致出口承压</li>
+        <li>碳酸锂：广期所主连 +4% 报 15.87 万/吨（8 月 +15%）；电池级中间价 151600（+500）；锂电排产 8 月环比 +7~9%、突破 300GWh；连续四周去库 → 供需偏紧</li>
+        <li>国内商品：集运欧线 +11%（地缘+厄尔尼诺）；沪银/铂 +4%+</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. 重点科技 ============ -->
+<section>
+  <h2>5 · 重点科技信息（产业链信号）</h2>
+  <div class="grid g3">
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">存储 / 半导体</h3>
+      <ul style="padding-left:18px">
+        <li>MU 宣布 100 亿美元研究实验室（8/20），8/20 +3.97% 后 8/21 回调 -0.77%</li>
+        <li>SNDK 8/21 -0.28%（连续大涨后休整）；铠侠 ADR 8/20 +1.08%</li>
+        <li>A股存储 8/21：存储器板块 +0.60%；映射节奏 = 滞后 1 日（防回落）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">光模块 / CPO</h3>
+      <ul style="padding-left:18px">
+        <li><b>SK 海力士《自然·电子学》论文：</b>CPO 是系统级 HBM 创新规模化关键，下一代 AI 基础设施将<b>光互连扩展到内存接口</b> — 光模块新逻辑（8/21 CPO 板块 +1.48%）</li>
+        <li>新易盛：拟推 648.12 万股股权激励（授予价 212 元），考核 2026 营收 ≥500 亿</li>
+        <li>中际旭创 +4.29% 报 943 元（净流入 35.95 亿居首）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">AI 算力 · 锂矿 · 医药</h3>
+      <ul style="padding-left:18px">
+        <li>液冷服务器：NVDA 800HVDC CDU 采用高压直流电子屏蔽泵（谷歌 2MW 方案确认，2027 单谷歌需求超 25 亿泵市场）</li>
+        <li>锂矿：融捷涨停、永杉 +7.04%（碳酸锂 15.87 万+排产创高+四周去库）；<b>超跌修复性质，持续性待验证</b>（财联社口径）</li>
+        <li>医药：<b class="dn">-3%+ 领跌</b>（CRO/创新药），疫苗 ETF 领跌 5%+</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. 新闻整合 ============ -->
+<section>
+  <h2>6 · 新闻整合（多来源 · 逐条标注）</h2>
+  <div class="card" style="padding:6px 18px">
+    <div class="flag blue" style="margin:6px 0"><b>说明：</b>本次实跑以公开网页检索替代模板 5 来源。华尔街要闻（华尔街见闻）、腾讯新闻已覆盖；同花顺/新浪/知识星球未逐条抓取 —— 见堵点#9/#10。</div>
+    <p style="font-size:13.5px;margin:8px 0"><span class="src src-st">证券时报</span><b>美股全线反攻，银行/贵金属大涨；特朗普称经济增长将自行化解国债问题，未指示贝森特干预债市</b> —— 8/21 道指 +0.98%，贵金属股创新高，加密概念爆发。</p>
+    <p style="font-size:13.5px;margin:8px 0"><span class="src src-st">证券时报</span><b>超 19 万人爆仓！比特币周涨 22%，加密股集体走高</b> —— Robinhood +14%、Coinbase +8%；莫德纳周涨 129% 带动医疗保健板块周 +4%。</p>
+    <p style="font-size:13.5px;margin:8px 0"><span class="src src-wsj">华尔街见闻</span><b>8/21 04:00 快讯：标普初步收跌 0.8%，存储逆势（美光 +4.1%、闪迪 +2.1%、Lumentum +6.2%）</b> —— 注意：此为 <b>8/20</b> 收盘快讯，8/21 当日美股已反转收涨。</p>
+    <p style="font-size:13.5px;margin:8px 0"><span class="src src-qq">腾讯新闻</span><b>A股收评：两市成交跌破 2 万亿！有色黄金扛大旗，CPO 卷土重来</b> —— 贝森特"财政部工具箱"口径；SK 海力士 CPO 论文；碳酸锂 +500 元/吨。</p>
+    <p style="font-size:13.5px;margin:8px 0"><span class="src src-cls">财联社（via 网易）</span><b>收评：创业板指涨 1.43%，贵金属、算力硬件走强，两市成交不足 2 万亿</b> —— 美债拍卖利率（30Y 5.216%/10Y 4.683%）与回购翻倍带动美元与长端回落、利多金银。</p>
+    <p style="font-size:13.5px;margin:8px 0"><span class="src src-cs">中国证券网</span><b>日韩股市收盘表现分化：日经 -0.30% vs KOSPI +0.88%；恒指重返 26000</b>。</p>
+    <p style="font-size:13.5px;margin:8px 0"><span class="src src-xhs">新华社/央行</span><b>8/21 人民币中间价 6.7817（-9bp），处 2023 年 2 月以来高位</b>；纽约尾盘 DXY 98.87、USDJPY 159.068。</p>
+  </div>
+</section>
+
+<!-- ============ 7. 次日开盘指引 ============ -->
+<section>
+  <h2>7 · 次日开盘指引（8/24 周一）</h2>
+  <div class="grid g3">
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">方向判断</h3>
+      <p style="font-size:14px"><b>震荡 · 不追高</b><br>缩量反弹（1.88 万亿 &lt; 2 万亿）未获量能确认；美股全周收跌（纳指 -2%）、长端美债仍高企。有色/黄金/锂矿/CPO 或有惯性，但医药重挫 + 存储映射背离（SNDK/MU 8/21 回调）压制情绪。</p>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">关注板块与操作</h3>
+      <ul style="padding-left:18px">
+        <li>锂矿/碳酸锂：碳酸锂站稳 15.7 万 + 排产创高 → 主线；永杉 +7% 后注意兑现节奏，回踩 5 日线再看</li>
+        <li>贵金属：美债回购翻倍→黄金受益逻辑（中金），沪金/黄金股 ETF 已领涨</li>
+        <li>CPO：SK 海力士"光互连扩展至内存接口"新逻辑；新易盛激励考核 2026 营收 500 亿</li>
+        <li>回避：医药（惯性下杀）、存储映射追高（防 8/21 美股回调传导）</li>
+        <li>不追高开；保留现金应对波动（受访机构口径）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:14px;color:var(--blue)">风险与事件雷达</h3>
+      <ul style="padding-left:18px">
+        <li><b>8/24（一）</b>：贝森特对伊"经济战"发布会（美债/油价变量）</li>
+        <li><b>8/26（三）</b>：NVDA 财报盘后（HBM 降配证伪点 + capex 指引）</li>
+        <li><b>8/28（五）</b>：沃什杰克逊霍尔演讲（定调 9 月路径）</li>
+        <li>7 月 PCE（约 8/28）：通胀再确认</li>
+        <li>倒推句：新开仓是否计划持有过 <b>NVDA 8/26 + JH 8/28</b>？是/否/减半</li>
+      </ul>
+    </div>
+  </div>
+  <div class="flag warn"><b>预案开关（盘前写死）：</b>① 若 8/24 早盘存储/CPO 高开而美股存储 8/21 已回调 → 不追高开，等回踩；② 碳酸锂若回落跌破 15 万 → 锂矿链减仓；③ 若美债 10Y 上破 4.8% → 黄金/微盘逻辑让位于流动性收紧，风险偏好再受压。</div>
+</section>
+
+<!-- ============ 8. 数据来源 ============ -->
+<section>
+  <h2>8 · 数据来源汇总（本次实跑）</h2>
+  <div class="card">
+    <ul style="padding-left:18px">
+      <li><b>证券时报</b>：stcn.com/article/detail/4099548（A股缩量收评）、4096187（贵金属收评）、4102408（美股周五收盘/加密）、4102324（美股反攻/特朗普发声）、4102431（黄金重回4600）</li>
+      <li><b>网易/澎湃</b>：163.com L4S7PTNU0514R9P4（三大股指收涨/18792亿）、L4SD3QJO05198CJN（财联社收评）、L4SCDU1R05198UNI（港股收盘）、L4R9TEFJ05198RSU（陆家嘴早餐）、L4RMEBB105346RC6（新华社汇价）</li>
+      <li><b>中国证券网/上证报</b>：cnstock.com/commonDetail/765979（日韩分化）、766054（四点半观市/Choice资金）、765444（人民币中间价）</li>
+      <li><b>腾讯新闻</b>：view.inews.qq.com/a/20260821A08MXK00（A股收评CPO）；腾讯要情（国际金融要情 8/22）</li>
+      <li><b>华尔街见闻</b>：wallstreetcn.com/livenews/3152576（8/21凌晨美股快讯=8/20收盘）</li>
+      <li><b>TradingKey</b>（8/20 美股收盘背景）、<b>瑞达期货晨会纪要</b>（rdqh.com，宏观/汇率）、<b>中国基金报</b>（chnfund.com，日韩）</li>
+      <li><b>行情数据接口</b>：上证/创业板/剑桥/永杉/SNDK/MU/CPO板块/锂矿板块 8/21 开盘收盘量额</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 9. 实跑堵点清单（本次核心交付） ============ -->
+<section>
+  <h2>9 · 实跑堵点 / 漏缺清单（模板验证结果）</h2>
+
+  <div class="gap"><div class="gh"><span class="dot d-red"></span>硬堵点：公开源无法稳定获取</div>
+    <div class="gd">① <b>VIX 当日值</b>：本次仅回溯到 8/14 的 14.84，8/21 无公开点位 → 建议接入行情源（东方财富/新浪美股接口）或每日从标普官网快照；② <b>DXY / USDJPY 当日收盘</b>：本次只拿到 8/20 纽约尾盘（98.87 / 159.068），8/21 收盘需美股收盘后（北京时间早 5-6 点）抓取；③ <b>COT 日元空头分位</b>：周度更新、需专业终端（iFinD/Bloomberg），公开源不可得；④ <b>北向资金</b>：2026 年 A股已取消盘中实时披露 → 模板"北向"字段需替换为盘后/季度口径。</div>
+    <div class="gs">结论：这 4 个字段建议从「每日输入数据清单」升级为「必须由行情源喂入」，模板标注为"外部源必填项"。</div></div>
+
+  <div class="gap"><div class="gh"><span class="dot d-yellow"></span>口径冲突：同一天多来源数值不一致，需定死口径</div>
+    <div class="gd">⑤ <b>两市成交额三口径</b>：Wind 口径 18792 亿（沪深，网易/澎湃）｜ 财联社口径 1.88 万亿（沪深）｜ 沪深北三市 18923 亿 / 1.89 万亿（证券时报、Choice）→ <b>模板必须固定"沪深两市"或"沪深北三市"一种口径并在标题标注</b>，否则复盘对比会失真；⑥ <b>KOSPI 尾数</b>：6912.94（中国证券网）vs 6912.95（腾讯要情）；⑦ <b>涨停数</b>：证券时报 57 只涨停 vs 网易(大智慧) 76 只"涨超9%"（涨停≠涨9%+，口径混用）；⑧ <b>科创50</b>：腾讯新闻 +0.04% vs 中国证券网"科创综指 -0.05%"（指数选择差异）。</div>
+    <div class="gs">结论：模板每个数值字段应内置"口径说明"，实跑生成时若多源冲突需标 ⚠ 并选权威源（建议：指数用行情接口、成交额用沪深两市 Wind 口径、涨停用交易所口径）。</div></div>
+
+  <div class="gap"><div class="gh"><span class="dot d-org"></span>漏缺字段：模板字段无公开数据或需补抓</div>
+    <div class="gd">⑨ <b>知识星球来源</b>：模板 B 类要求（调研纪要/投资有道/哆唻咪学习宝），需权限 + 低频抓取（每星球每天 ≤1 次 + sleep），本次未抓取 —— 属"权限内每日喂入"项，非公开源；⑩ <b>同花顺快讯 / 新浪财经</b>：本次用腾讯/证券时报/华尔街见闻代替，正式运行需补 2 个来源的当日快讯列表；⑪ <b>美股映射个股 8/21 收盘</b>（LITE/AAOI/COHR/MRVL/WDC/STX/SKHY）：本次仅拿到 8/20 数据，8/21 需逐只行情接口补；⑫ <b>持仓股明细</b>：本次只补到剑桥/永杉（行情接口），华工/昊华/永鼎/ST万邦/长鑫 8/21 未逐只查；⑬ <b>两融当日值</b>：仅有 8/20 的 2.67 万亿，8/21 两融 T+1 披露。</div>
+    <div class="gs">结论：⑪⑫⑬ 适合做批量行情接口脚本（同花顺/东方财富），一次喂入 10-20 只标的；⑨⑩ 走每日快讯清单。</div></div>
+
+  <div class="gap"><div class="gh"><span class="dot d-cyan"></span>时间线陷阱（本次实跑最大教训）</div>
+    <div class="gd">⑭ <b>"隔夜美股"日期错位</b>：华尔街见闻 8/21 凌晨的快讯其实是 <b>8/20</b> 美东收盘（道指 -1.32%、MU +3.97%），而 8/21 美东收盘已反转（道指 +0.98%、MU -0.77%）。若把 8/20 快讯当"隔夜美股"填入，会得出完全相反的指引 → <b>模板必须显式标注美股日期（美东）并与北京时间换算</b>；⑮ <b>映射滞后 1 日</b>：A股 8/21 存储/CPO 上涨实际交易的是 8/20 美股存储暴涨 → "隔夜美股 → A股映射"存在 T-1 滞后，指引需同时呈现美股两日（前一交易日 + 当日）才不致误判。</div>
+    <div class="gs">结论：模板美股模块建议拆为「前一交易日（映射源）」与「当日（隔夜）」两行，或加 T-1 滞后提示列。</div></div>
+
+  <div class="flag"><b>模板改进建议（基于本次实跑）：</b>① 新增「口径说明」列；② 美股模块双日展示；③ 硬堵点字段标记"外部源必填"；④ 成交额固定口径；⑤ 增加"数据自检"区（多源冲突 ⚠ 汇总）；⑥ 知识星球等权限源单独一节标注抓取计划。以上可直接并入模板 v2。</div>
+</section>
+
+<footer>
+  <p><b>本次实跑声明：</b>数据全部来自公开网络检索（来源见模块 8），已尽力真实、可溯；堵点清单（模块 9）为本次演练的核心交付，用于指导模板与每日喂料流程改进。本页为本地静态文件，未做线上发布。</p>
+  <p style="margin-top:6px"><b>免责声明：</b>本复盘为量化研究工具产物，不构成任何投资建议。股市有风险，决策需谨慎。</p>
+</footer>
+</div>
+</body>
+</html>

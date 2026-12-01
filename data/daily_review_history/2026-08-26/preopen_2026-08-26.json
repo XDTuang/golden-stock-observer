@@ -1,0 +1,149 @@
+{
+ "date": "2026-08-26",
+ "generated": "2026-08-25 22:43",
+ "source": "",
+ "scenario": {
+  "name": "",
+  "paths": {
+   "A": {
+    "name": "低开高走（剧本兑现）",
+    "prob": null,
+    "trigger": ""
+   },
+   "B": {
+    "name": "低开震荡（剧本打折）",
+    "prob": null,
+    "trigger": ""
+   },
+   "C": {
+    "name": "低开低走（剧本失效）",
+    "prob": null,
+    "trigger": ""
+   }
+  },
+  "falsify_line": {
+   "index": "sh000001",
+   "level": 3860,
+   "basis": "收盘有效跌破=投降线"
+  }
+ },
+ "kando": [
+  {
+   "metric": "剑桥低开≤4%且5分钟内止跌",
+   "target": "jq_low_gap_5m",
+   "expected": "≤-4%内企稳"
+  },
+  {
+   "metric": "德明利不跌停",
+   "target": "dml_low",
+   "expected": "非跌停"
+  },
+  {
+   "metric": "指数低开≥1.5%",
+   "target": "sh_gap",
+   "expected": "≥1.5%"
+  },
+  {
+   "metric": "恒生科技期货+0.3%以上",
+   "target": "hti",
+   "expected": "+0.3%"
+  },
+  {
+   "metric": "VIX<18",
+   "target": "vix",
+   "expected": "<18"
+  },
+  {
+   "metric": "收盘vs证伪线",
+   "target": "sh_close",
+   "expected": ">3860"
+  }
+ ],
+ "stocks": [
+  {
+   "code": "sh603083",
+   "name": "剑桥科技",
+   "gap_expected": null,
+   "key_level": null,
+   "key_level_basis": "",
+   "action": ""
+  },
+  {
+   "code": "sh603399",
+   "name": "永杉锂业",
+   "gap_expected": null,
+   "key_level": null,
+   "key_level_basis": "",
+   "action": ""
+  },
+  {
+   "code": "sz000988",
+   "name": "华工科技",
+   "gap_expected": null,
+   "key_level": null,
+   "key_level_basis": "",
+   "action": ""
+  },
+  {
+   "code": "sh600378",
+   "name": "昊华科技",
+   "gap_expected": null,
+   "key_level": null,
+   "key_level_basis": "",
+   "action": ""
+  },
+  {
+   "code": "sh600105",
+   "name": "永鼎股份",
+   "gap_expected": null,
+   "key_level": null,
+   "key_level_basis": "",
+   "action": ""
+  },
+  {
+   "code": "sz002082",
+   "name": "ST万邦",
+   "gap_expected": null,
+   "key_level": null,
+   "key_level_basis": "",
+   "action": ""
+  },
+  {
+   "code": "sh688825",
+   "name": "长鑫科技",
+   "gap_expected": null,
+   "key_level": null,
+   "key_level_basis": "",
+   "action": ""
+  },
+  {
+   "code": "sz000922",
+   "name": "德明利",
+   "gap_expected": null,
+   "key_level": null,
+   "key_level_basis": "",
+   "action": "观察不操作"
+  },
+  {
+   "code": "GC",
+   "name": "黄金期货",
+   "gap_expected": null,
+   "key_level": null,
+   "key_level_basis": "",
+   "action": "持仓不动·等回踩"
+  }
+ ],
+ "env": {
+  "us30y": null,
+  "dxy": null,
+  "vix": null,
+  "gold": null,
+  "nq": null,
+  "hti": null,
+  "kospi": null,
+  "skhynix": null,
+  "note": ""
+ },
+ "holdings_covered": [],
+ "holdings_missing": []
+}

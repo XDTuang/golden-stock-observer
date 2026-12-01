@@ -1,0 +1,211 @@
+{
+ "records": [
+  {
+   "date": "2026-08-25",
+   "scenario": "辛未日转折向上·低开高走",
+   "checks": [
+    {
+     "metric": "证伪线 sh000001 收盘 vs 3860",
+     "expected": "> 3860",
+     "actual": 3889.44,
+     "hit": true
+    },
+    {
+     "metric": "Kando·指数低开≥1.5%",
+     "expected": "≥1.5%",
+     "actual": "-0.48%",
+     "hit": false
+    },
+    {
+     "metric": "个股·剑桥科技",
+     "expected": "低开[-4, -2] 关键位185",
+     "actual": "低开-3.14% 收-0.85% 收价173.5",
+     "hit": false,
+     "detail": {
+      "gap": -3.14,
+      "close_chg": -0.85,
+      "close": 173.5,
+      "gap_hit": true,
+      "key_level_hit": false
+     }
+    },
+    {
+     "metric": "个股·永杉锂业",
+     "expected": "低开[-2, -1] 关键位14.3",
+     "actual": "低开-1.51% 收-4.47% 收价14.53",
+     "hit": true,
+     "detail": {
+      "gap": -1.51,
+      "close_chg": -4.47,
+      "close": 14.53,
+      "gap_hit": true,
+      "key_level_hit": true
+     }
+    },
+    {
+     "metric": "个股·德明利",
+     "expected": "低开[-3, -2] 关键位None",
+     "actual": "低开-0.76% 收+0.25% 收价11.83",
+     "hit": false,
+     "detail": {
+      "gap": -0.76,
+      "close_chg": 0.25,
+      "close": 11.83,
+      "gap_hit": false,
+      "key_level_hit": null
+     }
+    },
+    {
+     "metric": "个股·黄金期货",
+     "expected": "实际数据缺失",
+     "actual": "—",
+     "hit": null
+    },
+    {
+     "metric": "Kando·VIX<18",
+     "expected": "<18",
+     "actual": "17.55（盘前）",
+     "hit": true
+    }
+   ],
+   "index": {
+    "open_gap": -0.48,
+    "close_chg": 0.19,
+    "verdict": "低开高走"
+   }
+  },
+  {
+   "date": "2026-08-26",
+   "scenario": "",
+   "checks": [
+    {
+     "metric": "证伪线 sh000001 收盘 vs 3860",
+     "expected": "> 3860",
+     "actual": 3912.52,
+     "hit": true
+    },
+    {
+     "metric": "Kando·指数低开≥1.5%",
+     "expected": "≥1.5%",
+     "actual": "-0.20%",
+     "hit": false
+    },
+    {
+     "metric": "个股·剑桥科技",
+     "expected": "关键位None",
+     "actual": "低开+1.73% 收+10.00% 收价190.85",
+     "hit": true,
+     "detail": {
+      "gap": 1.73,
+      "close_chg": 10.0,
+      "close": 190.85,
+      "gap_hit": null,
+      "key_level_hit": null
+     }
+    },
+    {
+     "metric": "个股·永杉锂业",
+     "expected": "关键位None",
+     "actual": "低开-0.89% 收+1.86% 收价14.8",
+     "hit": true,
+     "detail": {
+      "gap": -0.89,
+      "close_chg": 1.86,
+      "close": 14.8,
+      "gap_hit": null,
+      "key_level_hit": null
+     }
+    },
+    {
+     "metric": "个股·华工科技",
+     "expected": "关键位None",
+     "actual": "低开+0.31% 收-1.40% 收价103.8",
+     "hit": true,
+     "detail": {
+      "gap": 0.31,
+      "close_chg": -1.4,
+      "close": 103.8,
+      "gap_hit": null,
+      "key_level_hit": null
+     }
+    },
+    {
+     "metric": "个股·昊华科技",
+     "expected": "关键位None",
+     "actual": "低开+0.39% 收+1.64% 收价44.05",
+     "hit": true,
+     "detail": {
+      "gap": 0.39,
+      "close_chg": 1.64,
+      "close": 44.05,
+      "gap_hit": null,
+      "key_level_hit": null
+     }
+    },
+    {
+     "metric": "个股·永鼎股份",
+     "expected": "关键位None",
+     "actual": "低开+2.00% 收+1.72% 收价39.14",
+     "hit": true,
+     "detail": {
+      "gap": 2.0,
+      "close_chg": 1.72,
+      "close": 39.14,
+      "gap_hit": null,
+      "key_level_hit": null
+     }
+    },
+    {
+     "metric": "个股·ST万邦",
+     "expected": "关键位None",
+     "actual": "低开-0.94% 收+4.37% 收价10.02",
+     "hit": true,
+     "detail": {
+      "gap": -0.94,
+      "close_chg": 4.37,
+      "close": 10.02,
+      "gap_hit": null,
+      "key_level_hit": null
+     }
+    },
+    {
+     "metric": "个股·长鑫科技",
+     "expected": "关键位None",
+     "actual": "低开+0.18% 收-0.71% 收价56.1",
+     "hit": true,
+     "detail": {
+      "gap": 0.18,
+      "close_chg": -0.71,
+      "close": 56.1,
+      "gap_hit": null,
+      "key_level_hit": null
+     }
+    },
+    {
+     "metric": "个股·德明利",
+     "expected": "关键位None",
+     "actual": "低开+0.42% 收+0.00% 收价11.83",
+     "hit": true,
+     "detail": {
+      "gap": 0.42,
+      "close_chg": 0.0,
+      "close": 11.83,
+      "gap_hit": null,
+      "key_level_hit": null
+     }
+    },
+    {
+     "metric": "个股·黄金期货",
+     "expected": "实际数据缺失",
+     "actual": "—",
+     "hit": null
+    }
+   ],
+   "index": {
+    "open_gap": -0.2,
+    "close_chg": 0.59,
+    "verdict": "低开高走"
+   }
+  }
+ ]
+}
