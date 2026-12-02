@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01 22:05",
-  "session": "close",
+  "generated_at": "2026-12-02 08:42",
+  "session": "preopen",
   "data_date": "2026-12-01",
   "for_date": "2026-12-02",
   "data_date_note": "",
@@ -22,13 +22,20 @@
     "exists": true,
     "gap_days": 1,
     "stale": false,
-    "bias": "中性",
-    "bias_score": 0,
+    "bias": "偏空",
+    "bias_score": -30,
     "t1_focus": [
-      "跟踪金钻起涨 2 只回踩确认"
+      "稀土能否二次涨停（≥3 只=主线，≤1 只=一日游）",
+      "电子一级资金能否止血（今日 −126.57 亿）",
+      "光迅科技能否守住 100（光模块二线接棒唯一证据）",
+      "跌停家数是否升至 30 家以上（退潮确认条件）"
     ],
     "risks": [
-      "金钻命中多为红区黄柱（蓄势非启动），大盘转弱易集体哑火"
+      "热度陷阱：电子 70 条语料 ↔ −126.57 亿、计算机 46 条 ↔ −60.98 亿",
+      "10Y 美债破 5% + 油价 +3.35%，成长股分母端压力新增",
+      "稀土 +13.35% 但语料 0 条，无催化的资金驱动行情，断板后回撤快",
+      "跌停 4→27 家，指数 −0.58% 严重低估个股伤害",
+      "外部锚传导失效（M33）：量能收缩 31.7% 时「看美股做 A 股」不可用"
     ],
     "headline": ""
   },
@@ -39,8 +46,8 @@
   },
   "market_state": {
     "date": "2026-12-01",
-    "run_date": "2026-12-01",
-    "preopen_partial": null,
+    "run_date": "2026-12-02",
+    "preopen_partial": true,
     "us_kline": true,
     "asia": true
   },
@@ -51,26 +58,24 @@
       "is_trading_day": true,
       "news": 307,
       "feeds": 0,
-      "reports": 723,
+      "reports": 913,
       "macro": true
     },
     {
       "date": "2026-12-02",
       "weekday": "周三",
       "is_trading_day": true,
-      "news": 0,
+      "news": 281,
       "feeds": 0,
-      "reports": 0,
-      "macro": false
+      "reports": 133,
+      "macro": true
     }
   ],
   "totals": {
-    "news": 307,
+    "news": 588,
     "feeds": 0,
-    "reports": 723,
+    "reports": 1046,
     "covered_days": 2
   },
-  "missing": [
-    "market_thermometer.json 数据日 2026-11-30 落后于基准日 2026-12-01"
-  ]
+  "missing": []
 }
