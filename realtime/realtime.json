@@ -1,107 +1,107 @@
 {
  "meta": {
-  "updated_at": "2026-12-02 22:16:35",
-  "data_date": "2026-12-02",
+  "updated_at": "2026-12-03 22:16:02",
+  "data_date": "2026-12-03",
   "market_status": "closed",
   "algorithm": "1.1.0",
-  "next_hint": "每 30 分钟自动刷新（交易日 9:30-15:00，GitHub Actions 驱动）"
+  "next_hint": "每 15 分钟自动刷新（交易日 9:15-15:00，GitHub Actions 守候模式驱动）"
  },
  "L0": {
   "indexes": [
    {
     "code": "000001",
     "name": "上证指数",
-    "price": 3667.76,
-    "chg_pct": 0.4,
-    "turnover_yi": 8354.4,
-    "high": 3682.58,
-    "low": 3649.23
+    "price": 3664.02,
+    "chg_pct": -0.1,
+    "turnover_yi": 7287.2,
+    "high": 3673.76,
+    "low": 3649.47
    },
    {
     "code": "399001",
     "name": "深证成指",
-    "price": 11062.43,
-    "chg_pct": 0.55,
-    "turnover_yi": 9828.4,
-    "high": 11140.06,
-    "low": 10946.99
+    "price": 11035.2,
+    "chg_pct": -0.25,
+    "turnover_yi": 8995.5,
+    "high": 11145.64,
+    "low": 10996.98
    },
    {
     "code": "399006",
     "name": "创业板指",
-    "price": 2484.3,
-    "chg_pct": 0.62,
-    "turnover_yi": 4846.5,
-    "high": 2513.28,
-    "low": 2448.14
+    "price": 2464.51,
+    "chg_pct": -0.8,
+    "turnover_yi": 4217.2,
+    "high": 2503.83,
+    "low": 2455.04
    },
    {
     "code": "000688",
     "name": "科创50",
-    "price": 1397.74,
-    "chg_pct": 1.9,
-    "turnover_yi": 1168.0,
-    "high": 1414.9,
-    "low": 1366.07
+    "price": 1383.2,
+    "chg_pct": -1.04,
+    "turnover_yi": 872.5,
+    "high": 1399.98,
+    "low": 1373.1
    },
    {
     "code": "000300",
     "name": "沪深300",
-    "price": 4076.09,
-    "chg_pct": -0.15,
-    "turnover_yi": 4824.3,
-    "high": 4093.55,
-    "low": 4053.87
+    "price": 4059.93,
+    "chg_pct": -0.4,
+    "turnover_yi": 3751.0,
+    "high": 4075.64,
+    "low": 4045.48
    },
    {
     "code": "000905",
     "name": "中证500",
-    "price": 6572.84,
-    "chg_pct": 1.18,
-    "turnover_yi": 3354.1,
-    "high": 6622.34,
-    "low": 6499.88
+    "price": 6594.31,
+    "chg_pct": 0.33,
+    "turnover_yi": 3157.5,
+    "high": 6661.56,
+    "low": 6553.83
    }
   ],
   "breadth": {
-   "up": 2996,
-   "down": 1438,
-   "flat": 171,
-   "ratio": 2.08,
-   "limit_up": 98,
-   "limit_down": 7,
-   "main_net_yi": 86.08,
-   "turnover_yi": 15123.4,
+   "up": 2973,
+   "down": 1473,
+   "flat": 159,
+   "ratio": 2.02,
+   "limit_up": 101,
+   "limit_down": 22,
+   "main_net_yi": -229.36,
+   "turnover_yi": 13711.3,
    "total": 4605
   }
  },
  "L1": {
   "sentiment": {
-   "score": 63,
-   "S1": 52,
-   "S2": 82,
-   "S3": 55,
-   "S4": 64,
+   "score": 45,
+   "S1": 50,
+   "S2": 84,
+   "S3": 32,
+   "S4": 12,
    "inputs": {
-    "ratio": 2.08,
-    "limit_up": 98,
-    "avg_idx_pct": 0.75,
-    "main_net_yi": 86.08
+    "ratio": 2.02,
+    "limit_up": 101,
+    "avg_idx_pct": -0.38,
+    "main_net_yi": -229.36
    }
   },
   "state": {
-   "state": "structural",
-   "label": "结构强势",
-   "note": "指数分化，只做主线板块，回避弱势方向",
-   "score": 63
+   "state": "oscillation",
+   "label": "震荡分化",
+   "note": "降低频率，控制单票仓位，等待主线明朗",
+   "score": 45
   }
  },
  "L2": {
   "range": [
-   60,
-   75
+   40,
+   60
   ],
-  "note": "结构强势，聚焦主线板块内操作",
+  "note": "震荡分化，控制总仓与单票上限",
   "rules": [
    "单票仓位 ≤ 10%",
    "单一板块集中度 ≤ 30%",
@@ -112,276 +112,275 @@
  "L3": {
   "sectors": [
    {
-    "name": "计算机",
-    "net_yi": 52.94,
-    "jumbo_yi": 56.44,
-    "block_yi": -3.5,
-    "pct": 3.18
+    "name": "基础化工",
+    "net_yi": 20.28,
+    "jumbo_yi": 23.06,
+    "block_yi": -2.78,
+    "pct": 2.13
    },
    {
-    "name": "电子",
-    "net_yi": 45.96,
-    "jumbo_yi": 38.78,
-    "block_yi": 7.17,
-    "pct": 0.94
-   },
-   {
-    "name": "IT服务Ⅲ",
-    "net_yi": 34.6,
-    "jumbo_yi": 37.73,
-    "block_yi": -3.12,
-    "pct": 4.81
-   },
-   {
-    "name": "IT服务Ⅱ",
-    "net_yi": 34.6,
-    "jumbo_yi": 37.73,
-    "block_yi": -3.12,
-    "pct": 4.81
-   },
-   {
-    "name": "机械设备",
-    "net_yi": 25.71,
-    "jumbo_yi": 18.21,
-    "block_yi": 7.51,
-    "pct": 1.73
-   },
-   {
-    "name": "半导体",
-    "net_yi": 21.63,
-    "jumbo_yi": 8.48,
-    "block_yi": 13.15,
-    "pct": 0.86
-   },
-   {
-    "name": "软件开发",
-    "net_yi": 19.95,
-    "jumbo_yi": 19.89,
-    "block_yi": 0.06,
-    "pct": 3.25
-   },
-   {
-    "name": "半导体设备",
-    "net_yi": 16.51,
-    "jumbo_yi": 2.16,
-    "block_yi": 14.36,
-    "pct": 3.33
-   },
-   {
-    "name": "通信",
-    "net_yi": 15.18,
-    "jumbo_yi": 16.23,
-    "block_yi": -1.05,
-    "pct": 1.09
-   },
-   {
-    "name": "印制电路板",
-    "net_yi": 14.86,
-    "jumbo_yi": 21.08,
-    "block_yi": -6.22,
-    "pct": 1.61
-   },
-   {
-    "name": "家用电器",
-    "net_yi": 13.35,
-    "jumbo_yi": 13.24,
-    "block_yi": 0.11,
-    "pct": 4.76
-   },
-   {
-    "name": "食品饮料",
-    "net_yi": 12.98,
-    "jumbo_yi": 12.69,
+    "name": "化学制品",
+    "net_yi": 17.41,
+    "jumbo_yi": 17.12,
     "block_yi": 0.29,
-    "pct": 3.32
+    "pct": 4.31
+   },
+   {
+    "name": "电子化学品Ⅲ",
+    "net_yi": 13.34,
+    "jumbo_yi": 5.97,
+    "block_yi": 7.37,
+    "pct": 3.89
+   },
+   {
+    "name": "电子化学品Ⅱ",
+    "net_yi": 13.34,
+    "jumbo_yi": 5.97,
+    "block_yi": 7.37,
+    "pct": 3.89
+   },
+   {
+    "name": "贵金属",
+    "net_yi": 10.83,
+    "jumbo_yi": 7.53,
+    "block_yi": 3.31,
+    "pct": 6.01
+   },
+   {
+    "name": "有色金属",
+    "net_yi": 8.92,
+    "jumbo_yi": 9.15,
+    "block_yi": -0.22,
+    "pct": 1.21
+   },
+   {
+    "name": "氟化工",
+    "net_yi": 7.91,
+    "jumbo_yi": 7.15,
+    "block_yi": 0.76,
+    "pct": 10.54
+   },
+   {
+    "name": "化学原料",
+    "net_yi": 5.91,
+    "jumbo_yi": 6.35,
+    "block_yi": -0.45,
+    "pct": 3.79
+   },
+   {
+    "name": "金属制品",
+    "net_yi": 5.88,
+    "jumbo_yi": 10.37,
+    "block_yi": -4.49,
+    "pct": 3.24
+   },
+   {
+    "name": "白银",
+    "net_yi": 5.82,
+    "jumbo_yi": 3.6,
+    "block_yi": 2.22,
+    "pct": 6.38
+   },
+   {
+    "name": "其他化学制品",
+    "net_yi": 5.45,
+    "jumbo_yi": 6.0,
+    "block_yi": -0.55,
+    "pct": 4.93
+   },
+   {
+    "name": "半导体材料",
+    "net_yi": 5.27,
+    "jumbo_yi": 5.97,
+    "block_yi": -0.7,
+    "pct": 1.6
+   },
+   {
+    "name": "产业地产",
+    "net_yi": 5.03,
+    "jumbo_yi": 4.25,
+    "block_yi": 0.77,
+    "pct": 16.49
+   },
+   {
+    "name": "黄金",
+    "net_yi": 5.02,
+    "jumbo_yi": 3.93,
+    "block_yi": 1.09,
+    "pct": 5.62
    },
    {
     "name": "横向通用软件",
-    "net_yi": 12.17,
-    "jumbo_yi": 12.85,
-    "block_yi": -0.68,
-    "pct": 6.66
+    "net_yi": 4.11,
+    "jumbo_yi": 2.99,
+    "block_yi": 1.12,
+    "pct": 1.99
    },
    {
-    "name": "国防军工",
-    "net_yi": 12.01,
-    "jumbo_yi": 10.29,
-    "block_yi": 1.72,
-    "pct": 2.25
-   },
-   {
-    "name": "元件",
-    "net_yi": 11.94,
-    "jumbo_yi": 18.48,
-    "block_yi": -6.54,
-    "pct": 1.03
-   },
-   {
-    "name": "自动化设备",
-    "net_yi": 10.92,
-    "jumbo_yi": 11.95,
-    "block_yi": -1.02,
-    "pct": 2.63
-   },
-   {
-    "name": "通信线缆及配套",
-    "net_yi": 10.51,
-    "jumbo_yi": 10.45,
-    "block_yi": 0.06,
-    "pct": 4.23
+    "name": "电池",
+    "net_yi": 4.06,
+    "jumbo_yi": 5.06,
+    "block_yi": -1.0,
+    "pct": 0.99
    },
    {
     "name": "通用设备",
-    "net_yi": 10.11,
-    "jumbo_yi": 4.36,
-    "block_yi": 5.76,
-    "pct": 1.59
+    "net_yi": 4.02,
+    "jumbo_yi": 10.3,
+    "block_yi": -6.28,
+    "pct": 0.7
    },
    {
-    "name": "小金属",
-    "net_yi": 10.06,
-    "jumbo_yi": 4.49,
-    "block_yi": 5.57,
-    "pct": 2.74
+    "name": "其他电子Ⅲ",
+    "net_yi": 3.81,
+    "jumbo_yi": 4.92,
+    "block_yi": -1.1,
+    "pct": 2.64
    },
    {
-    "name": "军工电子Ⅲ",
-    "net_yi": 9.78,
-    "jumbo_yi": 7.49,
-    "block_yi": 2.29,
-    "pct": 3.59
+    "name": "其他电子Ⅱ",
+    "net_yi": 3.81,
+    "jumbo_yi": 4.92,
+    "block_yi": -1.1,
+    "pct": 2.64
+   },
+   {
+    "name": "证券Ⅲ",
+    "net_yi": 3.61,
+    "jumbo_yi": 1.55,
+    "block_yi": 2.07,
+    "pct": 3.12
    }
   ],
-  "mainline": "计算机(+52.94亿) → 电子(+45.96亿) → IT服务Ⅲ(+34.6亿)",
+  "mainline": "基础化工(+20.28亿) → 化学制品(+17.41亿) → 电子化学品Ⅲ(+13.34亿)",
   "resonance": [
-   "全市场涨停 98 只，情绪有温度",
-   "全市场主力净流入 +86.1 亿，资金面偏多"
+   "全市场涨停 101 只，情绪有温度"
   ],
   "conc": {
-   "lead": "计算机",
-   "ratio": 1.15,
+   "lead": "基础化工",
+   "ratio": 1.16,
    "alert": false
   }
  },
  "L4": {
   "candidates": [
    {
-    "code": "sz002916",
-    "name": "深南电路",
-    "zdf": 6.83,
-    "zljlr": 7.73,
-    "lb": 1.16,
-    "hsl": 2.86,
-    "turnover_yi": 49.91,
-    "price": 265.0,
+    "code": "sh600895",
+    "name": "张江高科",
+    "zdf": 7.85,
+    "zljlr": 4.85,
+    "lb": 3.0,
+    "hsl": 6.09,
+    "turnover_yi": 26.54,
+    "price": 28.56,
     "stype": "GP-A",
     "type": "中继观察"
    },
    {
-    "code": "sz000938",
-    "name": "紫光股份",
-    "zdf": 5.83,
-    "zljlr": 6.15,
-    "lb": 1.51,
-    "hsl": 6.85,
-    "turnover_yi": 51.59,
-    "price": 26.67,
+    "code": "sz300394",
+    "name": "天孚通信",
+    "zdf": 1.77,
+    "zljlr": 4.66,
+    "lb": 0.7,
+    "hsl": 4.62,
+    "turnover_yi": 79.4,
+    "price": 158.46,
+    "stype": "GP-A-CYB",
+    "type": "低吸候选"
+   },
+   {
+    "code": "sz002281",
+    "name": "光迅科技",
+    "zdf": 6.76,
+    "zljlr": 4.59,
+    "lb": 2.35,
+    "hsl": 11.43,
+    "turnover_yi": 111.68,
+    "price": 123.7,
     "stype": "GP-A",
     "type": "中继观察"
    },
    {
-    "code": "sz000858",
-    "name": "五 粮 液",
-    "zdf": 2.97,
-    "zljlr": 4.96,
-    "lb": 2.03,
-    "hsl": 1.01,
-    "turnover_yi": 28.94,
-    "price": 74.12,
+    "code": "sz003006",
+    "name": "百亚股份",
+    "zdf": -4.6,
+    "zljlr": 2.92,
+    "lb": 0.99,
+    "hsl": 9.6,
+    "turnover_yi": 8.3,
+    "price": 19.5,
     "stype": "GP-A",
     "type": "低吸候选"
    },
    {
-    "code": "sz002149",
-    "name": "西部材料",
-    "zdf": 7.29,
-    "zljlr": 3.85,
-    "lb": 1.24,
-    "hsl": 15.19,
-    "turnover_yi": 24.28,
-    "price": 32.67,
+    "code": "sh601899",
+    "name": "紫金矿业",
+    "zdf": 1.81,
+    "zljlr": 2.5,
+    "lb": 0.72,
+    "hsl": 0.9,
+    "turnover_yi": 45.73,
+    "price": 24.7,
     "stype": "GP-A",
-    "type": "中继观察"
+    "type": "低吸候选"
    },
    {
-    "code": "sz300604",
-    "name": "长川科技",
-    "zdf": 5.65,
-    "zljlr": 3.82,
-    "lb": 1.06,
-    "hsl": 6.36,
-    "turnover_yi": 75.23,
-    "price": 241.36,
-    "stype": "GP-A-CYB",
-    "type": "中继观察"
-   },
-   {
-    "code": "sh603019",
-    "name": "中科曙光",
-    "zdf": 4.55,
-    "zljlr": 3.57,
-    "lb": 1.36,
-    "hsl": 2.94,
-    "turnover_yi": 35.22,
-    "price": 82.45,
+    "code": "sz002475",
+    "name": "立讯精密",
+    "zdf": 0.87,
+    "zljlr": 2.45,
+    "lb": 0.7,
+    "hsl": 0.9,
+    "turnover_yi": 33.13,
+    "price": 50.04,
     "stype": "GP-A",
-    "type": "中继观察"
+    "type": "低吸候选"
    },
    {
-    "code": "sz300567",
-    "name": "精测电子",
-    "zdf": 7.11,
-    "zljlr": 3.38,
-    "lb": 1.45,
-    "hsl": 9.46,
-    "turnover_yi": 27.05,
-    "price": 128.5,
-    "stype": "GP-A-CYB",
-    "type": "中继观察"
-   },
-   {
-    "code": "sz000725",
-    "name": "京东方Ａ",
-    "zdf": 0.66,
-    "zljlr": 3.08,
+    "code": "sh600887",
+    "name": "伊利股份",
+    "zdf": -0.36,
+    "zljlr": 2.09,
     "lb": 0.64,
-    "hsl": 2.15,
-    "turnover_yi": 34.7,
-    "price": 4.58,
+    "hsl": 0.81,
+    "turnover_yi": 16.83,
+    "price": 32.91,
     "stype": "GP-A",
     "type": "低吸候选"
    },
    {
-    "code": "sh600522",
-    "name": "中天科技",
-    "zdf": 3.39,
-    "zljlr": 3.03,
-    "lb": 1.17,
-    "hsl": 5.07,
-    "turnover_yi": 42.52,
-    "price": 24.69,
+    "code": "sh601360",
+    "name": "三六零",
+    "zdf": 4.88,
+    "zljlr": 2.07,
+    "lb": 1.91,
+    "hsl": 3.2,
+    "turnover_yi": 19.24,
+    "price": 8.6,
     "stype": "GP-A",
     "type": "中继观察"
    },
    {
-    "code": "sh601398",
-    "name": "工商银行",
-    "zdf": 0.33,
-    "zljlr": 2.71,
-    "lb": 0.75,
-    "hsl": 0.14,
-    "turnover_yi": 33.64,
-    "price": 9.1,
+    "code": "sz000426",
+    "name": "兴业银锡",
+    "zdf": 4.97,
+    "zljlr": 2.02,
+    "lb": 1.18,
+    "hsl": 5.41,
+    "turnover_yi": 21.26,
+    "price": 22.38,
+    "stype": "GP-A",
+    "type": "中继观察"
+   },
+   {
+    "code": "sh601211",
+    "name": "国泰海通",
+    "zdf": -0.13,
+    "zljlr": 1.99,
+    "lb": 0.7,
+    "hsl": 0.49,
+    "turnover_yi": 10.43,
+    "price": 15.84,
     "stype": "GP-A",
     "type": "低吸候选"
    }
@@ -402,39 +401,39 @@
   "flows": [
    {
     "code": "sh510300",
-    "opendate": "2026-12-02",
-    "net_yi": 1.89,
-    "chg_pct": -0.19
+    "opendate": "2026-12-03",
+    "net_yi": 2.62,
+    "chg_pct": -0.53
    },
    {
     "code": "sh510050",
-    "opendate": "2026-12-02",
-    "net_yi": -3.88,
-    "chg_pct": -0.14
+    "opendate": "2026-12-03",
+    "net_yi": -3.14,
+    "chg_pct": -0.58
    },
    {
     "code": "sh588000",
-    "opendate": "2026-12-02",
-    "net_yi": 0.75,
-    "chg_pct": 1.79
+    "opendate": "2026-12-03",
+    "net_yi": 4.38,
+    "chg_pct": -1.22
    },
    {
     "code": "sz159915",
-    "opendate": "2026-12-02",
-    "net_yi": 10.94,
-    "chg_pct": 0.56
+    "opendate": "2026-12-03",
+    "net_yi": -3.4,
+    "chg_pct": -0.8
    },
    {
     "code": "sh510500",
-    "opendate": "2026-12-02",
-    "net_yi": -1.02,
-    "chg_pct": 1.02
+    "opendate": "2026-12-03",
+    "net_yi": 0.65,
+    "chg_pct": 0.51
    },
    {
     "code": "sz159949",
-    "opendate": "2026-12-02",
-    "net_yi": -0.15,
-    "chg_pct": 0.27
+    "opendate": "2026-12-03",
+    "net_yi": -1.65,
+    "chg_pct": -0.99
    }
   ]
  }
