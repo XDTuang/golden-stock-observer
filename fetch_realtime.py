@@ -516,7 +516,7 @@ def main():
         "meta": {"updated_at": now.strftime("%Y-%m-%d %H:%M:%S"),
                  "data_date": now.strftime("%Y-%m-%d"),
                  "market_status": status, "algorithm": ALGO_VERSION,
-                 "next_hint": "每 30 分钟自动刷新（交易日 9:30-15:00，GitHub Actions 驱动）"},
+                 "next_hint": "每 15 分钟自动刷新（交易日 9:15-15:00，GitHub Actions 守候模式驱动）"},
         "L0": {"indexes": idx, "breadth": {k: v for k, v in breadth.items() if k != "stocks"}},
         "L1": {"sentiment": sent, "state": l1},
         "L2": l2,

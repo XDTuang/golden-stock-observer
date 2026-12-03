@@ -1,33 +1,36 @@
 name: 实时盯盘盘中更新
 on:
   schedule:
-    # ── 2026-09-04 实验：8 档精简为 4 档（排队量减半，验证延迟是否改善）──
-    # 🔴 9/4 排查实测（9/1-9/3 三天）：8 档其实**全部触发**（每天 8 条 run），
-    #   但 GitHub 队列积压导致延迟 20~314 分钟，仅 UTC 06:15 档（北京 14:15）
-    #   延迟 10-14 分钟能落在盘中；其余 7 档全部落到北京 15:00 收盘后 →
-    #   fetch_realtime.py 判"非盘中"不写文件 → 当天云端盘中数据为 0。
-    #   原 09:45/10:45/13:45/14:45 四档已删除（9/4 起）。
-    # 假设：减少 schedule 排队量 → 延迟降低。保留上下午各 2 档 + 最可靠档作对照。
-    # 观测窗口：9/4 下午（13:15/14:15）+ 9/7 周一全天。
-    #   若延迟仍 >30 分钟 → 切换外部触发器方案（workflow_dispatch，见 gh_dispatch_trigger/README.md），
-    #   届时此 schedule 段减至 1 档（14:15）作兜底。
+    # ── 2026-12-03 改版：从「依赖平台多次准时触发」改为「一次触发守候到收盘」──
+    # 历史：8 档 → 4 档（9/4，想靠减少排队降延迟）→ 仍不可靠。
+    #   实测 12-03：全天只有 10:23 / 13:01 两次 schedule 命中（且时刻漂移），
+    #   14:15 档到 14:47 仍无 run；外部 SCF 触发器同日 11:16 后彻底停摆
+    #   → 线上 realtime.updated_at 停在 13:01，页面数据陈旧 1.5 小时。
+    #   ⇒ 根因不在这几行 cron，而在「平台按分钟准时触发」这件事本身不可依赖。
+    # 现在：下列 5 档只是**启动器**，谁先醒谁接管，进程内循环抓取直到 15:00 收盘
+    #   （见 tool/ci_realtime_guard.py）。任意一次触发成功 = 全天覆盖；
+    #   单轮失败只损失 15 分钟，不再留下到收盘的空窗。
     #
-    # 北京 10:15 / 11:15 / 13:15 / 14:15（UTC 02:15 / 03:15 / 05:15 / 06:15）
-    - cron: '15 2 * * 1-5'   # 北京 10:15
-    - cron: '15 3 * * 1-5'   # 北京 11:15（午休前最后一档）
-    - cron: '15 5 * * 1-5'   # 北京 13:15（午休后首档）
-    - cron: '15 6 * * 1-5'   # 北京 14:15（实测最可靠档，保留作对照基准）
+    # 北京 09:15 / 10:15 / 11:15 / 13:15 / 14:15（UTC 01:15 / 02:15 / 03:15 / 05:15 / 06:15）
+    - cron: '15 1 * * 1-5'   # 北京 09:15（主启动器：一次覆盖全盘）
+    - cron: '15 2 * * 1-5'   # 北京 10:15（兜底启动器）
+    - cron: '15 3 * * 1-5'   # 北京 11:15（兜底启动器）
+    - cron: '15 5 * * 1-5'   # 北京 13:15（兜底启动器）
+    - cron: '15 6 * * 1-5'   # 北京 14:15（兜底启动器：前面全灭时仍覆盖收盘前）
     #
     # ── 职责边界（勿与本地兜底混淆）──────────────────────────────────
-    #   云端主力 = 本文件（实验期 4 档；外部触发器方案上线后减至 1 档兜底）。
+    #   云端主力 = 本文件（守候模式）。
     #   本地兜底 = ~/Library/LaunchAgents/com.goldenstock.realtime.plist + WorkBuddy automation，
     #              严格**一天仅 2 次**（北京 10:30 / 14:15），
     #              且 realtime_local_fallback.sh 内先做云端健康检查
-    #              （云端当日已成功 → 直接 exit 0，不重复抓取推送）。
-    #   11:30-13:00 午休不排档，由 fetch_realtime.py 内部状态机拦截。
-    #   周末/法定节假日由脚本内交易日历拦截。
-  workflow_dispatch:  # 手动触发按钮（用于首次测试 / 补刷）
+    #              （云端当日已成功且 ≤30 分钟 → 直接 exit 0，不重复抓取推送）。
+    #   午休 11:30-13:00 无需特殊处理：fetch_realtime.py 状态机返回 lunch 自动早返回。
+    #   周末/法定节假日由 market_calendar 在守候入口拦截。
+  workflow_dispatch:  # 手动触发按钮（首次测试 / 补刷；同样会守候到收盘）
 
+# 串行化：同一时刻只允许一个守候进程写 realtime.json（单写者产物）。
+# cancel-in-progress: false —— 新档只排队，不掐断正在守候的进程；
+# 同一 concurrency group 最多保留 1 个待跑 run，5 档启动器不会堆成队列。
 concurrency:
   group: realtime-monitor
   cancel-in-progress: false
@@ -38,13 +41,16 @@ permissions:
 jobs:
   realtime:
     runs-on: ubuntu-latest
-    # 全市场分页(25页×15s超时)最坏 ~6.3 分钟 + 指数/板块/ETF + runner 冷启动；
-    # 原 10 分钟太紧，接口延迟波动时 run 被中途杀掉、realtime.json 漏更新。
-    timeout-minutes: 25
+    # 09:15 守候到 15:00 = 5h45m；GitHub 单 job 硬上限 6h，留 15 分钟余量。
+    timeout-minutes: 355
     env:
       TZ: Asia/Shanghai
       # 🔴 2026-11-25：密钥必须在作业环境里，供 ci_restage.sh 的 --sync-root / --verify-key 使用
       DDB_DATA_KEY: ${{ secrets.DDB_DATA_KEY }}
+      # 守候参数（缺省 900s 轮询 / 单轮 600s 硬超时，见 tool/ci_realtime_guard.py）
+      GUARD_INTERVAL: '900'
+      GUARD_ROUND_TIMEOUT: '600'
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -59,68 +65,9 @@ jobs:
       - name: Install Dependencies
         run: pip install requests cryptography && python -c "import cryptography; print('cryptography', cryptography.__version__)"
 
-      - name: 抓取实时数据并计算五层信号
-        run: |
-          python fetch_realtime.py --out realtime.json
-
-      # 🔴 2026-10-08 新增「产出校验」：防「run success 而产物零变化」。
-      #    旧守卫 `[ ! -f realtime.json ]` 因该文件常驻仓库而**恒不成立** ⇒ 脚本未落盘时
-      #    仍走到「数据无变化」分支、run 报 success ⇒ 故障被静默掩盖
-      #    （2026-10-08 休市日历误判 10-08 为假期，正是被这个守卫藏了一整天）。
-      #    现按 meta.updated_at 判断「本次是否真产出当日数据」：
-      #      盘中外未产出 = 异常 → 大声失败（exit 1）
-      #      非盘中未产出 = 预期 → 放行（preopen/lunch/closed/holiday）
-      - name: 产出校验（盘中未产出即失败）
-        run: |
-          UPD=$(python -c "import json;print(json.load(open('realtime.json',encoding='utf-8'))['meta']['updated_at'][:10])" 2>/dev/null || echo "")
-          ST=$(python -c "import sys,datetime as dt;sys.path.insert(0,'.');from fetch_realtime import market_status;print(market_status(dt.datetime.now()))" 2>/dev/null || echo "unknown")
-          TODAY=$(date +%Y-%m-%d)
-          echo "updated_at 日期=${UPD:-空} / 市场状态=${ST} / 今日=${TODAY}"
-          if [ "$UPD" = "$TODAY" ]; then
-            echo "✅ 本次已产出当日数据"
-          elif [ "$ST" = "trading" ]; then
-            echo "❌ 盘中却未产出当日数据（updated_at=${UPD:-空}）—— 疑似抓取失败或交易日历误判，请人工核查" >&2
-            exit 1
-          else
-            echo "ℹ️ 非盘中（${ST}），未产出新数据属预期"
-          fi
-
-      - name: 提交并推送（数据有变化才推）
-        run: |
-          # 🔴 2026-11-24：realtime.json 已纳入真鉴权加密（仓库里只剩 realtime.json.enc），
-          #    「常驻明文文件」这个前提不再成立 → 收盘后/非交易时段抓取步骤早返回不产出，
-          #    原来那句裸 `git add -f realtime.json` 会因 pathspec 不存在直接 fatal，
-          #    整个推送步骤 0 秒退红（#1228 / #1229 就是这么挂的，且报错与加密无关）。
-          #    判据仍是 `git diff --cached --quiet`，只是「文件不存在」要当正常情况放行。
-          git config user.email "actions@github.com"
-          git config user.name "GitHub Actions"
-          # 2026-09-01：同步 deploy 副本。
-          # 本地预览根目录是 deploy/（不是项目根），若只 add 不 cp → 本地预览永远看不到更新。
-          # 实测：13:15 触发成功后线上已 13:15:30，但 deploy/realtime.json 还是 10:05（陈旧 3 小时）。
-          cp -f realtime.json deploy/realtime.json 2>/dev/null || true
-          if [ ! -f realtime.json ] && [ ! -f deploy/realtime.json ]; then
-            echo "ℹ️ 本次未产出 realtime.json（收盘后 / 非交易时段 / 无新数据）→ 跳过推送"
-            exit 0
-          fi
-          [ -f realtime.json ] && git add -f realtime.json || true
-          [ -f deploy/realtime.json ] && git add -f deploy/realtime.json || true
-          if git diff --cached --quiet; then
-            echo "ℹ️ 数据无变化，跳过推送"
-          else
-            python tool/protect_assets.py --encrypt --purge
-            bash tool/ci_restage.sh
-            git commit -m "实时盯盘数据: $(date '+%Y-%m-%d %H:%M')"
-            # 防冲突：本机兜底/其它 workflow 并发提交。
-            # ⚠️ 原写法 `git pull --rebase origin main || true` 会把 rebase 失败静默吞掉，
-            #    带着未同步的工作区直接 push → non-fast-forward 被拒 → 静默失败零告警
-            #    （8/31 Daily Golden Stock Update 连续 3 次就是这样挂的）。
-            #    改为：失败则 abort + 退避重试，最多 3 次。
-            for i in 1 2 3; do
-              if git pull --rebase origin main; then break; fi
-              echo "⚠️ rebase 失败（第 $i 次），abort 后退避重试"
-              git rebase --abort 2>/dev/null || true
-              sleep 15
-            done
-            git push origin main
-            echo "✅ 已推送 realtime.json"
-          fi
+      # 守候循环：抓取 → 校验 → 加密 → 提交推送 → 休眠 15 分钟 → 重复，直到 15:00。
+      #   单轮逻辑在 tool/ci_realtime_round.sh（可本地 DRY_RUN 自测）；
+      #   窗口判定、轮询与收盘断言在 tool/ci_realtime_guard.py。
+      #   退出码 0 = 今日已产出数据；1 = 守候结束仍无当日数据（大声红，便于看门狗告警）。
+      - name: 盘中守候（一次触发覆盖至收盘）
+        run: python tool/ci_realtime_guard.py
