@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02 22:03",
-  "session": "close",
+  "generated_at": "2026-12-03 08:45",
+  "session": "preopen",
   "data_date": "2026-12-02",
   "for_date": "2026-12-03",
   "data_date_note": "",
@@ -22,12 +22,17 @@
     "exists": true,
     "gap_days": 1,
     "stale": false,
-    "bias": "中性",
-    "bias_score": 1,
+    "bias": "中性偏多",
+    "bias_score": 2,
     "t1_focus": [
-      "跟踪金钻起涨 3 只回踩确认"
+      "电子能否补涨 ≥1.5%（今日 +45.96 亿承接盘是否被套）",
+      "计算机资金能否连续第二日净流入",
+      "光模块三只涨停股是否断板（MA5 偏离 +14.6%~+19.9%）"
     ],
-    "risks": [],
+    "risks": [
+      "美东 12/02 今夜开盘，存储板块盘前已普跌",
+      "12/09 FOMC 93/93 一致加息"
+    ],
     "headline": ""
   },
   "layers": {
@@ -37,8 +42,8 @@
   },
   "market_state": {
     "date": "2026-12-02",
-    "run_date": "2026-12-02",
-    "preopen_partial": null,
+    "run_date": "2026-12-03",
+    "preopen_partial": true,
     "us_kline": true,
     "asia": true
   },
@@ -49,26 +54,24 @@
       "is_trading_day": true,
       "news": 302,
       "feeds": 0,
-      "reports": 722,
+      "reports": 880,
       "macro": true
     },
     {
       "date": "2026-12-03",
       "weekday": "周四",
       "is_trading_day": true,
-      "news": 0,
+      "news": 282,
       "feeds": 0,
-      "reports": 0,
-      "macro": false
+      "reports": 92,
+      "macro": true
     }
   ],
   "totals": {
-    "news": 302,
+    "news": 584,
     "feeds": 0,
-    "reports": 722,
+    "reports": 972,
     "covered_days": 2
   },
-  "missing": [
-    "market_thermometer.json 数据日 2026-12-01 落后于基准日 2026-12-02"
-  ]
+  "missing": []
 }
