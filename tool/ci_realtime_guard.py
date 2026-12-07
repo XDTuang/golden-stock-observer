@@ -12,14 +12,18 @@
        疑为 PAT 到期或云函数侧故障，需控制台人工处理。
   ⇒ 只要「每分钟都靠平台按时触发」，云端盘中更新就必然取决于平台心情。
 
-本方案（守候模式）：
-  **任何一次**进入盘中的触发（schedule / 手动 dispatch 均可）都会接管到收盘 ——
-  进程内自己循环：「抓一轮 → 睡 15 分钟 → 再抓」，直到 15:00。
-  这样成功率不再取决于「触发次数×每次都对」，而只取决于「盘中至少有一次触发成功」，
-  单个平台 run 失败也不会留下到收盘的空窗（下一轮 15 分钟后自动补上）。
+本方案（守候模式 + push 启动器）：
+  **任何一次**进入窗口的触发都会接管到收盘 —— 进程内自己循环：「抓一轮 → 睡 15 分钟 → 再抓」。
+  这样成功率不再取决于「触发次数×每次都对」，而只取决于「窗口内至少有一次触发成功」。
+
+  启动器优先级（2026-12-07 二次改版）：
+    ① push 事件（本机 launchd 05:00/08:50 必推）—— 即时事件，不排平台定时队列；
+    ② cron 6 档 —— 仅兜底（实测 12-07 全天零命中：平台是真的整天不给，不是延迟）。
+  早到（07:30–09:25）不白跑：休眠到 09:25 再起跑，但休眠计入 6h 预算，
+  于是 deadline = min(15:00, 起跑时刻 + 350 分钟)（08:50 起跑 → 收 14:40）。
 
 设计约束：
-  · 只在 [09:25, 15:00) 内接手：更早接手会撞 GitHub 单 job 6 小时上限（09:15 起为 5h45m，仍安全）。
+  · 07:30 前的触发直接退出（凌晨 push 不占用 runner）。
   · 单轮硬超时 600s（网络挂死时不让整个守候僵住）。
   · 单轮失败只记账不中止；收盘后统一断言「今日是否真有数据」，没有就大声红。
 
@@ -39,8 +43,10 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROUND = os.path.join(BASE, "tool", "ci_realtime_round.sh")
 RT = os.path.join(BASE, "realtime.json")
 
-SESSION_START = "09:25"      # 早于此时不接手（由后续档负责）
+SESSION_START = "09:25"      # 早于此时不抓取（集合竞价后再接手，避免抓半成品）
+EARLIEST = "07:30"           # 早于此的触发直接退出（凌晨 push 不占用 runner）
 SESSION_END = "15:00"        # 收盘即收工；之后 fetch_realtime 自身会判 closed 早返回
+MAX_SPAN_MIN = 350           # 单 job 预算 5h50m（GitHub 硬上限 6h，留 10 分钟余量）
 INTERVAL = int(os.environ.get("GUARD_INTERVAL", "900"))          # 轮询间隔 15 分钟
 ROUND_TIMEOUT = int(os.environ.get("GUARD_ROUND_TIMEOUT", "600"))
 
@@ -88,14 +94,30 @@ def main() -> int:
         return 0
 
     cur_min = now.hour * 60 + now.minute
-    if cur_min < _min(SESSION_START):
-        print(f"[guard] 现在 {now:%H:%M} 早于 {SESSION_START} → 不接手（留给后续档/收盘档）")
+    if cur_min < _min(EARLIEST):
+        print(f"[guard] 现在 {now:%H:%M} 早于 {EARLIEST} → 不接手（凌晨/夜间 push 不占用 runner）")
         return 0
     if cur_min >= _min(args.end):
         print(f"[guard] 现在 {now:%H:%M} 已过守候窗口（{args.end}）→ 不接手")
         return 0
 
-    print(f"[guard] {now:%Y-%m-%d %H:%M} 进入盘中守候 → 截止 {args.end}，间隔 {args.interval}s")
+    # ── 早到（07:30–09:25）：先等到 09:25 再起跑 ──
+    # 本机 launchd 每天 ~08:50 有盘前双推（git push），push 事件是**唯一不受平台排队影响的触发器**，
+    # 但 08:50 起跑 + 守候到 15:00 = 6h10m > GitHub 单 job 6h 上限 → 必须让「休眠」吃在预算里：
+    # deadline = min(15:00, 起跑时刻 + 350 分钟)。08:50 起跑 → 收 14:40（末段 20 分钟交给 14:15 档兜底）。
+    start = now
+    if cur_min < _min(SESSION_START) and not fixed_now:
+        wait_s = (_min(SESSION_START) - cur_min) * 60
+        print(f"[guard] 早到 {now:%H:%M}：休眠 {wait_s // 60} 分钟，等 {SESSION_START} 起跑"
+              f"（休眠计入 6h 预算，截止会自动前移）")
+        time.sleep(wait_s)
+        now = dt.datetime.now()
+        start = now
+
+    end_dt = dt.datetime.combine(start.date(), dt.time(*(int(x) for x in args.end.split(":"))))
+    deadline = min(end_dt, start + dt.timedelta(minutes=MAX_SPAN_MIN))
+    print(f"[guard] {now:%Y-%m-%d %H:%M} 进入盘中守候 → 截止 {deadline:%H:%M}"
+          f"（窗口 {args.end} / 预算 {MAX_SPAN_MIN} 分钟），间隔 {args.interval}s")
     if args.dry_window:
         print("[guard] --now 未加 --once：仅做窗口判定，不抓取不推送（退出）")
         return 0
@@ -103,8 +125,8 @@ def main() -> int:
     ok = fail = 0
     while True:
         cur = fixed_now or dt.datetime.now()
-        if cur.hour * 60 + cur.minute >= _min(args.end):
-            print(f"[guard] {cur:%H:%M} 到达守候截止 → 收工")
+        if cur >= deadline:
+            print(f"[guard] {cur:%H:%M} 到达守候截止（{deadline:%H:%M}）→ 收工")
             break
 
         t0 = time.time()
@@ -123,10 +145,10 @@ def main() -> int:
             break
 
         elapsed = time.time() - t0
-        left = _min(args.end) - (dt.datetime.now().hour * 60 + dt.datetime.now().minute)
+        left = int((deadline - dt.datetime.now()).total_seconds())
         if left <= 0:
             break
-        nap = min(args.interval - elapsed, left * 60)
+        nap = min(args.interval - elapsed, left)
         if nap > 0:
             print(f"[guard] 休眠 {int(nap)}s（本轮 {int(elapsed)}s，累计 ok={ok} fail={fail}）")
             time.sleep(nap)
