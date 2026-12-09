@@ -208,6 +208,25 @@ def main():
     else:
         print(f"  ✅ K 线末条 {kl} 与数据日一致（无需探源）")
 
+    # 11. 🩹 末条补齐必须披露（2026-12-09 立）
+    #     背景：官方日线 T+1 未发布时，build_sector_tech 会用**同源实时接口「昨收盘」**补末条
+    #     （只有收盘，没有成交量与当日高低）。此时 kline_last_date == data_date，第 10 项会判「一致」
+    #     → 若不额外断言，读者会把「补齐的收盘」误当成完整日线（量价维度其实按上一交易日计）。
+    #     本项要求：kline_fill.date 必须等于 data_date，且 analysis.html 两份都出现「昨收盘」披露。
+    fl = d.get("kline_fill")
+    if fl:
+        if str(fl.get("date")) != str(dd):
+            errs.append(f"kline_fill.date={fl.get('date')} ≠ data_date={dd}")
+        if not fl.get("count"):
+            errs.append("kline_fill 存在但 count 为 0")
+        for rel in ("data/daily_review/analysis.html", "deploy/data/daily_review/analysis.html"):
+            p = os.path.join(BASE, rel)
+            if not os.path.exists(p):
+                continue          # 明文缺失时由第 8 项统一报（门禁需 --stage-plain）
+            if "昨收盘" not in open(p, encoding="utf-8").read():
+                errs.append(f"{rel} 未披露「昨收盘」补齐口径（kline_fill 已存在）")
+        print(f"  🩹 末条补齐 {fl.get('count')} 只（{fl.get('date')} · 仅收盘）→ 页面披露已核对")
+
     # 输出
     s = d.get("summary") or {}
     print(f"  数据日 {dd} ｜ 分级 " + " ".join(f"{k}={s.get(k, 0)}" for k in LEVELS))

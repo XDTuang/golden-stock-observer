@@ -285,6 +285,100 @@ def fetch_klines(names, no_fetch=False, data_date=None):
     return {n: cache.get(n) for n in names if cache.get(n)}, missing
 
 
+# ══════════════════════ 1b. 末条补齐（同源「昨收盘」） ══════════════════════
+FILL_SOURCE = "申万宏源官网实时接口 index_publish/current（一级行业·昨收盘）"
+
+
+def _fill_last_bar(klines, data_date, missing):
+    """官方日线 T+1 未发布时，用**同源实时接口的「昨收盘」**补最后一根（仅收盘）。
+
+    背景（2026-12-09 用户要求「7.1b 跟到昨天」时实测）：
+      · 日线源 `index_publish/trend`（index_hist_sw）与日报源 `index_analysis_daily_sw`
+        在 12-09 10:30 时末条都仍是 **12-07**（上游 T+1、晚间才补 12-08）；
+      · 而实时源 `index_publish/current` 当天就有「昨收盘」= **12-08 收盘**（31 只一次请求）。
+    ⇒ 补一根**收盘价正确**的 bar，让 EMA / 区间分位 / 斐波 / 支撑压力 全部前进到数据日；
+      **成交量与当日高低上游未发布**，故：
+        · high = max(前收, 补收盘)、low = min(前收, 补收盘) —— 只会**低估**真实振幅，
+          不会凭空造出新高/新低（补收盘恒在 [low, high] 内，属保守下界）；
+        · volume = None → 量价维度沿用上一根有量的 bar，并在段内与卡片显式标注（禁静默）。
+    次日官方发布后：缓存末条 < 新数据日 → 照常重抓，真实 OHLCV 自动覆盖，无需人工清理。
+    **只写内存，不落缓存**（缓存保持「官方日线」纯净）。
+    """
+    if not data_date:
+        return None
+    try:
+        if BASE not in sys.path:            # main() 里插 path 在这之后，这里必须自带（否则静默 return None）
+            sys.path.insert(0, BASE)
+        from market_calendar import last_trading_day
+        _today = _dt.date.today()
+        _prev_today = str(last_trading_day(_today - _dt.timedelta(days=1)))
+        if str(data_date) != _prev_today:
+            return None                      # 只补「最近一个已收盘交易日」，更早的缺口不猜
+        _dd = _dt.date.fromisoformat(str(data_date))
+        _prev_data = str(last_trading_day(_dd - _dt.timedelta(days=1)))
+    except Exception as e:
+        print(f"  ⚠️ 末条补齐跳过（交易日历不可用：{type(e).__name__}: {e}）")
+        return None
+
+    cand = [n for n, bars in klines.items()
+            if bars and str(bars[-1].get("date")) == _prev_data]
+    if not cand:
+        return None
+
+    try:
+        import akshare as ak
+        import warnings
+        warnings.filterwarnings("ignore")
+        df = ak.index_realtime_sw(symbol="一级行业")
+    except Exception as e:
+        missing.append(f"末条补齐失败（申万实时接口 {type(e).__name__}）→ 技术面停在 {_prev_data}")
+        return None
+    if df is None or df.empty:
+        missing.append(f"末条补齐失败（实时接口空返回）→ 技术面停在 {_prev_data}")
+        return None
+
+    code2prev = {}
+    for _, r in df.iterrows():
+        try:
+            code2prev[str(r["指数代码"]).zfill(6)] = float(r["昨收盘"])
+        except Exception:
+            continue
+
+    filled = 0
+    for name in cand:
+        code = str(SW1.get(name) or "").zfill(6)
+        pc = code2prev.get(code)
+        bars = klines[name]
+        prev_close = float(bars[-1]["close"])
+        if not pc or pc <= 0:
+            continue
+        bars.append({
+            "date": str(data_date),
+            "open": fmt_price(prev_close),
+            "close": fmt_price(pc),
+            "high": fmt_price(max(prev_close, pc)),
+            "low": fmt_price(min(prev_close, pc)),
+            "volume": None, "amount": None,
+            "filled": "realtime_prevclose",
+        })
+        filled += 1
+
+    if not filled:
+        return None
+    # 补齐成功后改写「复用本地缓存」那条缺口说明，避免与补齐说明自相矛盾（读者会以为技术面仍停在上一日）
+    for _i, _m in enumerate(list(missing)):
+        if "已跳过" in _m and "复用本地缓存" in _m:
+            missing[_i] = _m.replace("复用本地缓存",
+                                     f"复用本地缓存；末条 {data_date} 已由实时接口「昨收盘」补齐（仅收盘）")
+    info = {"date": str(data_date), "source": FILL_SOURCE, "count": filled,
+            "close_only": True,
+            "note": "官方日线接口 T+1 未发布；末条收盘由同源实时接口「昨收盘」补齐，"
+                    "成交量与当日高低未发布（量价维度沿用上一根，支撑/压力只会低估振幅）"}
+    print(f"  🩹 末条补齐：{filled}/{len(cand)} 只补出 {data_date} 收盘（同源实时接口「昨收盘」）"
+          f"→ 技术面已前进到数据日；量能/高低未发布，段内将标注")
+    return info
+
+
 # ══════════════════════ 2. 技术面三维计算 ══════════════════════
 def tech_analysis(bars, flow_yi, upto):
     """bars = 升序 K 线；flow_yi = 当日主力净流入(亿)；upto = 数据日（只用到该日）"""
@@ -295,12 +389,17 @@ def tech_analysis(bars, flow_yi, upto):
     close = [r["close"] for r in rows]
     high = [r["high"] for r in rows]
     low = [r["low"] for r in rows]
-    vol = [r["volume"] for r in rows]
+    vol = [r.get("volume") for r in rows]
     last = rows[-1]
     c = close[-1]
     n = len(rows)
+    # 末条可能来自「昨收盘补齐」（volume=None，见 _fill_last_bar）→ 量能类指标一律回退到
+    # 最后一根**有量**的 bar，并显式打标（vol_stale），禁止用 0 或前值硬填（会伪造量比）。
+    _vi = max((i for i, v in enumerate(vol) if v is not None), default=None)
 
     out = {"as_of": last["date"], "close": fmt_price(c)}
+    out["vol_stale"] = (_vi is not None and _vi != n - 1)
+    out["vol_asof"] = rows[_vi]["date"] if _vi is not None else None
 
     # ── 维度 0 · 趋势定级（EMA 7/7 + 均线排列 + 区间分位）──
     score, groups = 0, []
@@ -335,12 +434,17 @@ def tech_analysis(bars, flow_yi, upto):
     # 距 60 日高点回撤（负数 = 已回落）——「反弹 vs 趋势突破」的关键佐证
     out["dd_from_hi60"] = round((c - hi60) / hi60 * 100, 1)
 
-    # ── 维度 1 · 量价关系 ──
-    v_ma5 = sum(vol[-6:-1]) / 5 if n >= 6 else vol[-1]     # 前 5 日均量（不含当日）
-    v_ma20 = sum(vol[-21:-1]) / 20 if n >= 21 else v_ma5
-    vr = round(vol[-1] / v_ma5, 2) if v_ma5 else None
+    # ── 维度 1 · 量价关系（量能取「最后一根有量的 bar」，与补齐的收盘 bar 解耦）──
+    if _vi is None:
+        v_ma5 = v_ma20 = None
+        vr = None
+    else:
+        _v = vol[_vi]
+        v_ma5 = sum(vol[_vi - 5:_vi]) / 5 if _vi >= 5 else _v     # 前 5 日均量（不含该日）
+        v_ma20 = sum(vol[_vi - 20:_vi]) / 20 if _vi >= 20 else v_ma5
+        vr = round(_v / v_ma5, 2) if v_ma5 else None
+        out["vol_ratio_20"] = round(_v / v_ma20, 2) if v_ma20 else None
     out["vol_ratio_5"] = vr
-    out["vol_ratio_20"] = round(vol[-1] / v_ma20, 2) if v_ma20 else None
     chg = (c - close[-2]) / close[-2] * 100 if n >= 2 else 0.0
     out["chg_pct"] = round(chg, 2)
 
@@ -359,10 +463,14 @@ def tech_analysis(bars, flow_yi, upto):
     out["vol_price_state"], out["vol_price_level"] = state, lvl
 
     # 量价背离：当日为近 20 日收盘新高，但量 < 前 20 日内最高收盘日的量
-    if n >= 21:
+    # （补齐的末条无量 → 用最后一根有量的 bar 比较；两者都无则不打标）
+    if n >= 21 and _vi is not None:
         win = rows[-20:]
         hi_row = max(win, key=lambda r: r["close"])
-        out["vol_price_diverge"] = bool(c >= max(r["close"] for r in win) and vol[-1] < hi_row["volume"])
+        _hv = hi_row.get("volume")
+        out["vol_price_diverge"] = bool(c >= max(r["close"] for r in win)
+                                        and _hv is not None and vol[_vi] is not None
+                                        and vol[_vi] < _hv)
     else:
         out["vol_price_diverge"] = False
 
@@ -550,7 +658,17 @@ def render_section(d: dict) -> str:
     _dd = esc(d.get("data_date"))
     _kl = d.get("kline_last_date") or ""
     _lg = d.get("kline_lag") or {}
-    if _kl and _kl < str(d.get("data_date") or ""):
+    _fl = d.get("kline_fill") or None
+    if _fl and _kl and _kl >= str(d.get("data_date") or ""):
+        # 末条已补齐（2026-12-09）：收盘价到数据日，但成交量/当日高低上游未发布 → 必须显式披露
+        _vol_asof = next((r["tech"].get("vol_asof") for r in (d.get("items") or [])
+                          if r.get("tech") and r["tech"].get("vol_asof")), "")
+        _dd_txt = (f'{_dd} <span style="font-weight:400">'
+                   f'（🩹 K 线末条 <b>{esc(_kl)}</b> 由<b>申万实时接口「昨收盘」</b>补齐（同源 · 收盘价）'
+                   f' · <b>成交量与当日高低上游未发布</b> → 量价维度按 <b>{esc(_vol_asof or "上一交易日")}</b> 计，'
+                   f'支撑/压力只会低估振幅；官方日线发布后重跑即自动换成真 OHLCV）'
+                   f'</span>')
+    elif _kl and _kl < str(d.get("data_date") or ""):
         _td, _cd = _lg.get("trading_days"), _lg.get("calendar_days")
         _lag_txt = (f"落后 <b>{_td} 个交易日</b>" if _td is not None else "落后交易日数未知")
         if _cd is not None:
@@ -598,6 +716,8 @@ def render_section(d: dict) -> str:
                 f'<tr><td>支撑</td><td class="st-sup dr-wrap" colspan="3">{_price_line(t.get("support"), "sup")}</td></tr>',
                 f'<tr><td>量价</td><td class="dr-wrap" colspan="3">{esc(vol)}'
                 + (f'（量比 5 日 {vr}）' if vr else '')
+                + (f' <b class="dk-caution">（量能按 {esc(t.get("vol_asof") or "上一交易日")} 计）</b>'
+                   if t.get("vol_stale") else '')
                 + (' ｜ <b>量价背离</b>' if t.get("vol_price_diverge") else '')
                 + (' ｜ 资金与价格同向' if t.get("flow_aligned") else ' ｜ ⚠️ 资金与价格反向')
                 + '</td></tr>',
@@ -606,6 +726,9 @@ def render_section(d: dict) -> str:
                 '</div>',
             ]
         parts.append('</div>')
+    if d.get("kline_fill"):
+        parts.append(f'<div class="st-note">🩹 末条补齐 {d["kline_fill"].get("count")} 只：'
+                     + esc(d["kline_fill"].get("note") or "") + '</div>')
     if d.get("missing"):
         parts.append(f'<div class="st-note">⚠️ 数据缺口 {len(d["missing"])} 项：'
                      + esc("；".join(d["missing"][:3])) + '</div>')
@@ -697,6 +820,9 @@ def main():
 
     klines, missing = fetch_klines(names, no_fetch=args.no_fetch, data_date=data_date)
 
+    # 官方日线 T+1 未发布 → 用同源实时接口「昨收盘」补末条（仅收盘；不落缓存，次日自动被真 OHLCV 覆盖）
+    kline_fill = None if args.no_fetch else _fill_last_bar(klines, data_date, missing)
+
     # 🔴 K 线实际末条日（2026-09-22 治本 · 2026-09-30 增「落后交易日」量化）：
     #   源（akshare index_hist_sw → 申万宏源官网）按**上游自身节奏**发布（T+1，节假日前后可积压数日），
     #   故 data_date（= cross_analysis.flow_date，最近已收盘交易日）与实际 K 线末条会错位，
@@ -775,6 +901,7 @@ def main():
         "data_date": data_date,
         "kline_last_date": kline_last,   # 🔴 K 线实际末条日（2026-09-22）· 与 data_date 不一致时前端显式标注
         "kline_lag": kline_lag,          # 🔴 落后量化（2026-09-30）：自然日 + 交易日 + 源名 + 成因
+        "kline_fill": kline_fill,        # 🩹 末条补齐（2026-12-09）：官方日线未发布时用同源实时接口「昨收盘」
         "generated_at": _dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
         "news_window": cross.get("news_window"),
         "flow_date": cross.get("flow_date"),
