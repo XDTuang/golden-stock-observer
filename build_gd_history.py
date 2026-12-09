@@ -40,6 +40,8 @@ import datetime
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(BASE, "golden_diamond_viewer"))
+sys.path.insert(0, os.path.join(BASE, "tool"))
+import history_io  # noqa: E402
 from server import analyze, fetch_kline  # noqa: E402
 
 POOL_PATH = os.path.join(BASE, "candidate_pool.json")
@@ -243,10 +245,8 @@ def append_today(keep_days=20):
             "days_ago": days_ago,
         }
 
-    # 读取既有历史
-    history = {"snapshots": {}, "trading_days": []}
-    if os.path.exists(HISTORY_PATH):
-        history = json.load(open(HISTORY_PATH, encoding="utf-8"))
+    # 读取既有历史（明文优先；明文被每日链 seal purge 后自动回退 .enc）
+    history = history_io.load_history(HISTORY_PATH)
     history.setdefault("snapshots", {})
     history.setdefault("trading_days", [])
     history["snapshots"][data_date] = snap

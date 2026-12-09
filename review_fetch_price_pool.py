@@ -21,6 +21,9 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tool"))
+import history_io  # noqa: E402
+
 BASE = "/Users/samt/golden_stock_observer/output"
 HIST = os.path.join(BASE, "golden_diamond_history.json")
 CUR = os.path.join(BASE, "golden_diamond.json")
@@ -41,10 +44,9 @@ MAX_WORKERS = 4
 def collect_codes():
     """history 累计出现 + 当前主产物，取并集（未来新标的自动纳入）。"""
     codes = {}
-    with open(HIST, encoding="utf-8") as f:
-        hist = json.load(f)["snapshots"]
-    for dt in sorted(hist):
-        for c, v in hist[dt].items():
+    hist = history_io.load_history(HIST)
+    for dt in sorted(hist.get("snapshots") or {}):
+        for c, v in hist["snapshots"][dt].items():
             if c not in codes:
                 codes[c] = v.get("primary", "")
     if os.path.exists(CUR):
