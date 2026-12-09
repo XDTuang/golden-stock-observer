@@ -297,6 +297,19 @@ def extract_us(news, log=None):
 
     # ④ 窗口内无命中的指标 → 显式登记（前端显示「近 N 日无更新」而非拿旧闻充数）
     stale = [k for k in US_INDICATORS if k not in hits]
+    # ⑤ 键名对齐（2026-12-09 修）：新闻轨键名与日历轨键名不是同一套（「核心PCE」vs「核心 PCE」），
+    #    导致 check_macro_freshness 的「已登记 stale ⇒ 软警告」判定失效 → 源侧未发布被误判为
+    #    链路漏抓（硬红灯、阻断发布）。此处把新闻轨键名**追加**对应的日历轨键名（仅追加不移除，
+    #    不影响前端「近 N 日无更新」文案），使「源侧未发布」的登记真正生效。
+    _STALE_ALIAS = {
+        "核心PCE": ["核心 PCE"],
+        "美国GDP": ["GDP"],
+        "美联储/利率": ["利率决议"],
+    }
+    for _k in list(stale):
+        for _alias in _STALE_ALIAS.get(_k, []):
+            if _alias not in stale:
+                stale.append(_alias)
     if log is not None:
         log.append(f"新闻池 {len(news)} 条 → 窗口内({US_NEWS_WINDOW_DAYS}日) {len(pool)} 条；命中 {len(hits)} 指标")
     return hits, stale, len(pool)
