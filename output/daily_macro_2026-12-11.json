@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "generated_at": "2026-12-11 08:33",
+  "generated_at": "2026-12-11 09:46",
   "china": {
     "pmi": {
       "latest": {
@@ -45,14 +45,7 @@
       "rows": 227
     },
     "lpr": {
-      "latest": {
-        "TRADE_DATE": "2026-11-20",
-        "LPR1Y": 3.0,
-        "LPR5Y": 3.5,
-        "RATE_1": 4.35,
-        "RATE_2": 4.9
-      },
-      "rows": 1578
+      "error": "macro_china_lpr 已在 1.20.48 更名为 interest_rate_lpr_em，请改用 ak.interest_rate_lpr_em；参数与返回的列也可能有调整，用 ak.i"
     }
   },
   "us": {
@@ -63,246 +56,71 @@
       "lookback_days": 45,
       "lookback_used_to": null,
       "days_fetched": 45,
-      "as_of": "2026-12-11 08:33",
-      "indicators": {
-        "核心 CPI": [
-          {
-            "event": "美国10月核心CPI年率未季调(%)",
-            "value": "2.9",
-            "forecast": "2.9",
-            "previous": "2.6",
-            "importance": 2,
-            "release_date": "2026-12-10",
-            "release_time": "21:30",
-            "days_ago": 1,
-            "is_fresh": true
-          }
-        ],
-        "非农": [
-          {
-            "event": "美国11月非农就业人口变动季调后(万)",
-            "value": "-0.6",
-            "forecast": "9.0",
-            "previous": "14.4",
-            "importance": 2,
-            "release_date": "2026-12-04",
-            "release_time": "21:30",
-            "days_ago": 7,
-            "is_fresh": true
-          }
-        ],
-        "ADP 就业": [
-          {
-            "event": "美国截至11月21日当周ADP就业周度发布变动(万人)",
-            "value": "0.9",
-            "forecast": "",
-            "previous": "2.1",
-            "importance": 2,
-            "release_date": "2026-12-08",
-            "release_time": "21:15",
-            "days_ago": 3,
-            "is_fresh": true
-          }
-        ],
-        "核心 PCE": [
-          {
-            "event": "美国第三季度核心PCE物价指数年化季率初值(%)",
-            "value": "2.5",
-            "forecast": "2.4",
-            "previous": "3.3",
-            "importance": 2,
-            "release_date": "2026-10-29",
-            "release_time": "20:30",
-            "days_ago": 43,
-            "is_fresh": false
-          },
-          {
-            "event": "美国9月核心PCE物价指数年率(%)",
-            "value": "3.1",
-            "forecast": "3.1",
-            "previous": "3.0",
-            "importance": 2,
-            "release_date": "2026-10-29",
-            "release_time": "20:30",
-            "days_ago": 43,
-            "is_fresh": false
-          }
-        ],
-        "初请失业金": [
-          {
-            "event": "美国截至12月5日当周初请失业金人数(万)",
-            "value": "19.3",
-            "forecast": "19.1",
-            "previous": "18.1",
-            "importance": 2,
-            "release_date": "2026-12-10",
-            "release_time": "21:30",
-            "days_ago": 1,
-            "is_fresh": true
-          }
-        ],
-        "GDP": [
-          {
-            "event": "美国第三季度GDP价格指数季率修正值(%)",
-            "value": "1.9",
-            "forecast": "2.3",
-            "previous": "2.3",
-            "importance": 2,
-            "release_date": "2026-11-25",
-            "release_time": "21:30",
-            "days_ago": 16,
-            "is_fresh": false
-          },
-          {
-            "event": "美国第三季度GDP隐性平减指数季率-季调后修正值(%)",
-            "value": "2.7",
-            "forecast": "",
-            "previous": "5.8",
-            "importance": 2,
-            "release_date": "2026-11-25",
-            "release_time": "21:30",
-            "days_ago": 16,
-            "is_fresh": false
-          }
-        ],
-        "零售销售": [
-          {
-            "event": "美国10月零售销售月率(%)",
-            "value": "0.2",
-            "forecast": "0.2",
-            "previous": "0.8",
-            "importance": 2,
-            "release_date": "2026-11-17",
-            "release_time": "21:30",
-            "days_ago": 24,
-            "is_fresh": false
-          },
-          {
-            "event": "美国10月核心零售销售月率(%)",
-            "value": "0.6",
-            "forecast": "0.4",
-            "previous": "0.9",
-            "importance": 2,
-            "release_date": "2026-11-17",
-            "release_time": "21:30",
-            "days_ago": 24,
-            "is_fresh": false
-          }
-        ],
-        "ISM 制造业": [
-          {
-            "event": "美国11月ISM制造业PMI",
-            "value": "55.4",
-            "forecast": "55.0",
-            "previous": "55.5",
-            "importance": 2,
-            "release_date": "2026-12-01",
-            "release_time": "23:00",
-            "days_ago": 10,
-            "is_fresh": true
-          }
-        ]
-      }
+      "as_of": "2026-12-11 09:46",
+      "indicators": {}
     },
-    "indicators": {
-      "CPI": [
-        {
-          "title": "汽油价格大跌拉低美国11月整体CPI 核心通胀却持续升温 明年加息预期再起",
-          "evidence": [
-            "汽油价格大跌拉低美国11月整体CPI 核心通胀却持续升温 明年加息预期再起 【汽油价格大跌拉低美国11月整体CPI 核心通胀却持续升温 明年加息预期再起】美国11月通胀数据呈现出喜"
-          ],
-          "date": "2026-12-11",
-          "days_ago": 0,
-          "is_fresh": true,
-          "time": "2026-12-11 06:02:06",
-          "source": "东财全球"
-        },
-        {
-          "title": "11月广东CPI同比上涨1.1% PPI同比上涨3.6%",
-          "evidence": [
-            "11月广东CPI同比上涨1.1% PPI同比上涨3.6% 【11月广东CPI同比上涨1.1% PPI同比上涨3.6%】12月10日，国家统计局广东调查总队公布2026年11月份广东",
-            "数据显示，11月份，广东居民消费价格（CPI）同比上涨1.1%，涨幅比上月扩大0.2个百分点，环比由上月持平转为下降0.1%"
-          ],
-          "date": "2026-12-11",
-          "days_ago": 0,
-          "is_fresh": true,
-          "time": "2026-12-11 01:18:48",
-          "source": "东财全球"
-        },
-        {
-          "title": "美国大型银行股逼近熊市 CPI未能扭转美联储加息预期",
-          "evidence": [
-            "美国大型银行股逼近熊市 CPI未能扭转美联储加息预期 【美国大型银行股逼近熊市 CPI未能扭转美联储加息预期】美国大型银行股正在迈向2025年4月以来的首个熊市"
-          ],
-          "date": "2026-12-11",
-          "days_ago": 0,
-          "is_fresh": true,
-          "time": "2026-12-11 00:10:55",
-          "source": "东财全球"
-        }
-      ],
-      "非农": [
-        {
-          "title": "东方财富财经早餐 12月7日周一",
-          "evidence": [
-            "2、美国11月非农爆冷减少6000人，美联储明年加息节奏添变数"
-          ],
-          "date": "2026-12-07",
-          "days_ago": 4,
-          "is_fresh": true,
-          "time": "2026-12-07 06:00:43",
-          "source": "财经早餐"
-        }
-      ],
-      "美联储/利率": [
-        {
-          "title": "美联储加息落地 国际金价上演“过山车”行情",
-          "evidence": [
-            "美联储加息落地 国际金价上演“过山车”行情 【美联储加息落地 国际金价上演“过山车”行情】美联储2026年第二次加息如期落地，国际金价上演“过山车”行情"
-          ],
-          "date": "2026-12-11",
-          "days_ago": 0,
-          "is_fresh": true,
-          "time": "2026-12-11 07:27:17",
-          "source": "东财全球"
-        },
-        {
-          "title": "鹰派信号引发市场剧烈博弈 全球资产定价再校准",
-          "evidence": [
-            "鹰派信号引发市场剧烈博弈 全球资产定价再校准 【鹰派信号引发市场剧烈博弈 全球资产定价再校准】12月9日，美联储加息靴子落地"
-          ],
-          "date": "2026-12-11",
-          "days_ago": 0,
-          "is_fresh": true,
-          "time": "2026-12-11 06:20:03",
-          "source": "东财全球"
-        },
-        {
-          "title": "美联储明年1月加息25个基点的概率为71.2%",
-          "evidence": [
-            "美联储明年1月加息25个基点的概率为71.2% 【美联储明年1月加息25个基点的概率为71.2%】据CME“美联储观察”：美联储明年1月维持利率不变的概率为28.8%，加息25个基",
-            "美联储到明年3月维持利率不变的概率为10.5%，累计加息25个基点的概率为44.2%，累计加息50个基点的概率为45.3%"
-          ],
-          "date": "2026-12-11",
-          "days_ago": 0,
-          "is_fresh": true,
-          "time": "2026-12-11 06:18:10",
-          "source": "东财全球"
-        }
-      ]
-    },
+    "indicators": {},
     "stale": [
       "核心PCE",
       "整体PCE",
+      "CPI",
+      "非农",
       "初请失业金",
       "耐用品订单",
       "美国GDP",
+      "美联储/利率",
       "美债收益率",
       "核心 PCE",
-      "GDP"
+      "GDP",
+      "利率决议"
     ],
     "log": [
-      "新闻池 600 条 → 窗口内(7日) 206 条；命中 3 指标"
+      "日历 2026-12-11 失败: AttributeError",
+      "日历 2026-12-10 失败: AttributeError",
+      "日历 2026-12-09 失败: AttributeError",
+      "日历 2026-12-08 失败: AttributeError",
+      "日历 2026-12-07 失败: AttributeError",
+      "日历 2026-12-06 失败: AttributeError",
+      "日历 2026-12-05 失败: AttributeError",
+      "日历 2026-12-04 失败: AttributeError",
+      "日历 2026-12-03 失败: AttributeError",
+      "日历 2026-12-02 失败: AttributeError",
+      "日历 2026-12-01 失败: AttributeError",
+      "日历 2026-11-30 失败: AttributeError",
+      "日历 2026-11-29 失败: AttributeError",
+      "日历 2026-11-28 失败: AttributeError",
+      "日历 2026-11-27 失败: AttributeError",
+      "日历 2026-11-26 失败: AttributeError",
+      "日历 2026-11-25 失败: AttributeError",
+      "日历 2026-11-24 失败: AttributeError",
+      "日历 2026-11-23 失败: AttributeError",
+      "日历 2026-11-22 失败: AttributeError",
+      "日历 2026-11-21 失败: AttributeError",
+      "日历 2026-11-20 失败: AttributeError",
+      "日历 2026-11-19 失败: AttributeError",
+      "日历 2026-11-18 失败: AttributeError",
+      "日历 2026-11-17 失败: AttributeError",
+      "日历 2026-11-16 失败: AttributeError",
+      "日历 2026-11-15 失败: AttributeError",
+      "日历 2026-11-14 失败: AttributeError",
+      "日历 2026-11-13 失败: AttributeError",
+      "日历 2026-11-12 失败: AttributeError",
+      "日历 2026-11-11 失败: AttributeError",
+      "日历 2026-11-10 失败: AttributeError",
+      "日历 2026-11-09 失败: AttributeError",
+      "日历 2026-11-08 失败: AttributeError",
+      "日历 2026-11-07 失败: AttributeError",
+      "日历 2026-11-06 失败: AttributeError",
+      "日历 2026-11-05 失败: AttributeError",
+      "日历 2026-11-04 失败: AttributeError",
+      "日历 2026-11-03 失败: AttributeError",
+      "日历 2026-11-02 失败: AttributeError",
+      "日历 2026-11-01 失败: AttributeError",
+      "日历 2026-10-31 失败: AttributeError",
+      "日历 2026-10-30 失败: AttributeError",
+      "日历 2026-10-29 失败: AttributeError",
+      "日历 2026-10-28 失败: AttributeError",
+      "新闻池 0 条 → 窗口内(7日) 0 条；命中 0 指标"
     ]
   }
 }
