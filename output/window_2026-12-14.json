@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-12-11 22:04",
+  "session": "close",
+  "data_date": "2026-12-11",
+  "for_date": "2026-12-14",
+  "data_date_note": "",
+  "warnings": [],
+  "span": [
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14"
+  ],
+  "span_days": 3,
+  "display_days": [
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14"
+  ],
+  "display_text": "12/11–12/14",
+  "span_is_weekend_cross": true,
+  "span_text": "12/12–12/14",
+  "carry": {
+    "from_data_date": "2026-12-11",
+    "ref": "output/feed_review_2026-12-11.json",
+    "exists": true,
+    "gap_days": 3,
+    "stale": false,
+    "bias": "中性",
+    "bias_score": 0,
+    "t1_focus": [
+      "无新增共振，维持既有持仓观察"
+    ],
+    "risks": [],
+    "headline": ""
+  },
+  "layers": {
+    "base": "2026-12-11 A股收盘（基准层）",
+    "overnight": "美东 2026-12-11 收盘（北京 2026-12-12 早间到达）",
+    "premarket": "2026-12-14 今早日韩实时 + 盘前新闻/投喂增量"
+  },
+  "market_state": {
+    "date": "2026-12-11",
+    "run_date": "2026-12-11",
+    "preopen_partial": null,
+    "us_kline": true,
+    "asia": true
+  },
+  "covered": [
+    {
+      "date": "2026-12-11",
+      "weekday": "周五",
+      "is_trading_day": true,
+      "news": 306,
+      "feeds": 0,
+      "reports": 47,
+      "macro": true
+    },
+    {
+      "date": "2026-12-12",
+      "weekday": "周六",
+      "is_trading_day": false,
+      "news": 0,
+      "feeds": 0,
+      "reports": 0,
+      "macro": false
+    },
+    {
+      "date": "2026-12-13",
+      "weekday": "周日",
+      "is_trading_day": false,
+      "news": 0,
+      "feeds": 0,
+      "reports": 0,
+      "macro": false
+    },
+    {
+      "date": "2026-12-14",
+      "weekday": "周一",
+      "is_trading_day": true,
+      "news": 0,
+      "feeds": 0,
+      "reports": 0,
+      "macro": false
+    }
+  ],
+  "totals": {
+    "news": 306,
+    "feeds": 0,
+    "reports": 47,
+    "covered_days": 4
+  },
+  "missing": [
+    "market_thermometer.json 数据日 2026-12-10 落后于基准日 2026-12-11"
+  ]
+}
