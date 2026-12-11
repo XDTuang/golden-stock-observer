@@ -42,7 +42,22 @@ NEG = ["减持", "风险", "下跌", "破位", "利空", "暴雷", "亏损", "�
 
 
 def load_json(p, default=None):
+    """读 JSON；明文不存在时回退到 `.enc`（加密下线后的唯一真实来源）。
+
+    🔴 2026-12-11 教训（铁律 38 家族）：本脚本原先只 open() 明文，而夜间链
+    `protect_assets.py --encrypt --purge` 会把 window_latest.json / market.json
+    等受保护产物收成 .enc。于是 19:30 的复盘档稳定拿到 `window=None` →
+    降级为「仅复盘日」且 `window: null` 写进产物（不报错、不空白，页面窗口层
+    静默变空）。改为明文优先、.enc 兜底。
+    """
     if not os.path.exists(p):
+        if os.path.exists(p + ".enc"):
+            try:
+                sys.path.insert(0, os.path.join(BASE, "tool"))
+                import secure_io
+                return secure_io.load_json_any(p, default)
+            except Exception:
+                return default
         return default
     try:
         return json.load(open(p, encoding="utf-8"))
