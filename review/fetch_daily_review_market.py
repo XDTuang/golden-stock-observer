@@ -128,14 +128,17 @@ def fetch():
             break
     # ── 美股日 K 双日快照（隔夜复盘双日表数据源，根治硬编码滞后） ──
     us_kline = {}
+    _us_fail = []
     try:
         import akshare as _ak
         for k, sym in US_DAILY_MAP.items():
             try:
                 df = _ak.stock_us_daily(symbol=sym)
             except Exception:
+                _us_fail.append(k)
                 continue
             if df is None or len(df) < 2:
+                _us_fail.append(k)
                 continue
             # 取最后两个交易日（latest=最新已收盘，prev=前一交易日，跳过周末自动）
             latest = df.iloc[-1]
@@ -150,10 +153,34 @@ def fetch():
                                 "chg_amt": round(l_close - p_close, 2)},
                 }
             except Exception:
+                _us_fail.append(k)
                 continue
-        print(f"[daily-review] us_kline 双日: {len(us_kline)}/{len(US_DAILY_MAP)}")
+        print(f"[daily-review] us_kline 双日: {len(us_kline)}/{len(US_DAILY_MAP)}"
+              + (f" | 失败 {len(_us_fail)}：{_us_fail[:5]}" if _us_fail else ""))
     except Exception as _e:
+        _us_fail = list(US_DAILY_MAP.keys())
         print(f"[daily-review] us_kline 拉取失败（非致命）: {type(_e).__name__} {str(_e)[:80]}")
+
+    # 🔴 2026-12-11 教训：逐只 `except: continue` 会把「整批源失败」写成 `us_kline: {}`，
+    #    不报错、退出码 0 —— 页面美股双日表 + 美股医疗 10 只 + VIX 美股锚全空，
+    #    直到次日门禁 check_market_json 才炸（且当天已发布）。
+    #    治本：① 失败只数上报；② **整批/部分失败时继承上一份成功值**（禁写空 dict），
+    #    继承来的 latest.date 会如实显示，不做新鲜度假造。
+    if _us_fail:
+        try:
+            _prev_uk = (json.loads(OUT.read_text(encoding="utf-8"))
+                        if OUT.exists() else {}).get("us_kline") or {}
+        except Exception:
+            _prev_uk = {}
+        _inherit = [k for k in _us_fail if k in _prev_uk]
+        for k in _inherit:
+            us_kline[k] = _prev_uk[k]
+        if _inherit:
+            print(f"[daily-review] ⚠️ us_kline 失败 {len(_us_fail)} 只 → 继承上次值 "
+                  f"{len(_inherit)} 只（latest.date 照实，不伪造新鲜度）")
+        if not us_kline:
+            print("[daily-review] ❌ us_kline 全空且无历史可继承 —— "
+                  "check_market_json 将报错，请立即排查 sina 源（ak.stock_us_daily）")
 
     # ── 商品·利率·汇率（comm 字段，根治 analysis.html 里 agent 写死的 8/21 口径） ──
     comm = {}
