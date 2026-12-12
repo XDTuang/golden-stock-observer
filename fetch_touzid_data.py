@@ -526,6 +526,29 @@ def build_vix():
     except Exception as e:
         print(f"  ⚠️  CBOE VIX 延时报价兜底失败（保留 CSV 口径）: {e}")
 
+    # 1c. 双源都失败 → **继承上一份**，禁静默清空
+    #     2026-12-12 实测：cdn.cboe.com 出现一次 SSL EOF（几十秒后 requests 又能取），
+    #     但脚本已把 cboe_vix=None、vix_history=[] 写盘 —— 页面「CBOE 恐慌指数」与
+    #     近1年曲线凭空消失，且命令退出码 0（不报错不空白家族）。
+    if not obj.get("cboe_vix") or not obj.get("vix_history"):
+        _prev_obj = {}
+        try:
+            with open(os.path.join(BASE, "output", "vix_panel.json"), encoding="utf-8") as f:
+                _prev_obj = json.load(f) or {}
+        except Exception:
+            _prev_obj = {}
+        if not obj.get("cboe_vix") and _prev_obj.get("cboe_vix"):
+            obj["cboe_vix"] = dict(_prev_obj["cboe_vix"])
+            obj["cboe_vix"]["inherited"] = True
+            obj["cboe_vix"]["note"] = "本次 CBOE 源失败 → 沿用上一份读数（date 为真实数据日，未伪造）"
+            print(f"  ⚠️  VIX 双源失败 → 继承上次读数 "
+                  f"{obj['cboe_vix'].get('value')}（{obj['cboe_vix'].get('date')}）")
+        if not obj.get("vix_history") and _prev_obj.get("vix_history"):
+            obj["vix_history"] = _prev_obj["vix_history"]
+            print(f"  ⚠️  VIX 曲线为空 → 继承上次 {len(obj['vix_history'])} 条")
+        if not obj.get("cboe_vix"):
+            print("  ❌ VIX 无源可取且无历史可继承 —— check_touzid_panel 会报硬错，请查 CBOE 可达性")
+
     # 2. 美股三指数（新浪实时，需 Referer）
     try:
         r = _req.get("https://hq.sinajs.cn/list=gb_dji,gb_ixic,gb_inx",

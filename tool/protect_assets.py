@@ -31,6 +31,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEPLOY = os.path.join(BASE, "deploy")
+STAGE_FORCE = False          # --force-stage：允许 --stage-plain 覆盖更新的明文
 KEYS_FILE = os.path.join(BASE, ".secret", "keys.json")
 ENC_SUFFIX = ".enc"
 MANIFEST = os.path.join(DEPLOY, "auth", "protected.json")
@@ -370,22 +371,57 @@ def cmd_stage_plain() -> int:
 
     必要性：14 道门禁直接 open() 根目录文件。明文下线后，部分门禁会因文件缺失
     而**静默跳过**（空转通过）——比报错更危险。此命令让门禁看到与改造前一致的环境。
+
+    🔴 2026-12-11/12 两次踩坑：工作区若已有**比密文更新**的明文（刚重抓/刚重建，
+    尚未加密），无脑解密会用旧密文把它覆盖回去 —— 数据静默回退，且命令照常返回 0。
+    现行：**明文比 .enc 新则跳过**（保留新明文），并在总结里点名；确认要覆盖用 --force。
     """
     key = load_key()
     files = manifest_files()
+    # 记录「上次 stage 写入的明文指纹」：下次据此区分「我们自己的副本」与「新抓/新重建的数据」
+    marker_path = os.path.join(BASE, ".secret", "staged_plain.json")
+    try:
+        with open(marker_path, encoding="utf-8") as f:
+            staged_md5 = json.load(f) or {}
+    except Exception:
+        staged_md5 = {}
     n = 0
+    kept = []
     for rel in files:
         src = os.path.join(DEPLOY, rel + ENC_SUFFIX)
         if not os.path.exists(src):
             continue
         plain = unseal(key, open(src, "rb").read())
+        new_md5 = hashlib.md5(plain).hexdigest()
+        # 双侧任一侧存在「不是上次 stage 写的」明文 → 认定为新数据，不覆盖
+        _foreign = False
+        for dst in (os.path.join(BASE, rel), os.path.join(DEPLOY, rel)):
+            if not os.path.exists(dst):
+                continue
+            cur = hashlib.md5(open(dst, "rb").read()).hexdigest()
+            if cur != staged_md5.get(rel):
+                _foreign = True
+                break
+        if _foreign and not STAGE_FORCE:
+            kept.append(rel)
+            continue
         # 根目录 + deploy 双侧都要还原：门禁多在比对「root ↔ deploy 副本」
         for dst in (os.path.join(BASE, rel), os.path.join(DEPLOY, rel)):
             os.makedirs(os.path.dirname(dst) or BASE, exist_ok=True)
             with open(dst, "wb") as f:
                 f.write(plain)
+        staged_md5[rel] = new_md5
         n += 1
+    try:
+        os.makedirs(os.path.dirname(marker_path), exist_ok=True)
+        with open(marker_path, "w", encoding="utf-8") as f:
+            json.dump(staged_md5, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        print(f"  ⚠️ 明文指纹未落盘（{type(e).__name__}）：下次 stage 可能误判", file=sys.stderr)
     print(f"🔓 已解密 {n} 个受保护文件到工作区（root + deploy，仅供门禁，勿提交）")
+    if kept:
+        print(f"   ↪ 保留 {len(kept)} 个「工作区明文与上次解密不一致」的文件未覆盖：{kept[:4]}"
+              f"{' …' if len(kept) > 4 else ''}（如确需覆盖请加 --force-stage）")
     return 0
 
 
@@ -398,6 +434,10 @@ def cmd_unstage_plain() -> int:
             if os.path.exists(dst + ENC_SUFFIX) and os.path.exists(dst):
                 os.remove(dst)
                 n += 1
+    try:
+        os.remove(os.path.join(BASE, ".secret", "staged_plain.json"))
+    except Exception:
+        pass
     print(f"🔒 已清除 {n} 个临时明文（root + deploy）")
     return 0
 
@@ -588,6 +628,8 @@ def main() -> None:
     ap.add_argument("--admin-password", dest="admin_password")
     ap.add_argument("--vip-password", dest="vip_password")
     ap.add_argument("--purge", action="store_true", help="加密后删除明文")
+    ap.add_argument("--force-stage", dest="force_stage", action="store_true",
+                    help="--stage-plain 时强制覆盖「明文比密文新」的文件（默认保护）")
     a = ap.parse_args()
 
     if a.list:
@@ -607,6 +649,8 @@ def main() -> None:
     if a.assert_staged_clean:
         sys.exit(cmd_assert_staged_clean())
     if a.stage_plain:
+        global STAGE_FORCE
+        STAGE_FORCE = bool(a.force_stage)
         sys.exit(cmd_stage_plain())
     if a.unstage_plain:
         sys.exit(cmd_unstage_plain())
