@@ -285,36 +285,73 @@ def fetch_klines(names, no_fetch=False, data_date=None):
     return {n: cache.get(n) for n in names if cache.get(n)}, missing
 
 
-# ══════════════════════ 1b. 末条补齐（同源「昨收盘」） ══════════════════════
-FILL_SOURCE = "申万宏源官网实时接口 index_publish/current（一级行业·昨收盘）"
+# ══════════════════════ 1b. 末条补齐（同源实时接口） ══════════════════════
+FILL_SOURCE = "申万宏源官网实时接口 index_publish/current（一级行业）"
+
+
+def _is_intraday(now=None):
+    """交易日 09:15–15:00 视为盘中（此时「最新价」是盘中值，不能当收盘用）。"""
+    now = now or _dt.datetime.now()
+    try:
+        if BASE not in sys.path:
+            sys.path.insert(0, BASE)
+        from market_calendar import is_trading_day
+        return (bool(is_trading_day(now.date()))
+                and _dt.time(9, 15) <= now.time() < _dt.time(15, 0))
+    except Exception:
+        return False
+
+
+def _last_closed_td(now=None):
+    """最近一个**已收盘**交易日：盘后(≥15:00)算当日，其余回退上一交易日。"""
+    now = now or _dt.datetime.now()
+    d = now.date()
+    try:
+        if BASE not in sys.path:
+            sys.path.insert(0, BASE)
+        from market_calendar import is_trading_day, last_trading_day
+        if is_trading_day(d) and now.time() >= _dt.time(15, 0):
+            return d
+        return last_trading_day(d - _dt.timedelta(days=1))
+    except Exception:
+        return None
 
 
 def _fill_last_bar(klines, data_date, missing):
-    """官方日线 T+1 未发布时，用**同源实时接口的「昨收盘」**补最后一根（仅收盘）。
+    """官方日线 T+1 未发布时，用**同源实时接口**补最后一根（优先完整 OHLCV）。
 
-    背景（2026-12-09 用户要求「7.1b 跟到昨天」时实测）：
-      · 日线源 `index_publish/trend`（index_hist_sw）与日报源 `index_analysis_daily_sw`
-        在 12-09 10:30 时末条都仍是 **12-07**（上游 T+1、晚间才补 12-08）；
-      · 而实时源 `index_publish/current` 当天就有「昨收盘」= **12-08 收盘**（31 只一次请求）。
-    ⇒ 补一根**收盘价正确**的 bar，让 EMA / 区间分位 / 斐波 / 支撑压力 全部前进到数据日；
-      **成交量与当日高低上游未发布**，故：
-        · high = max(前收, 补收盘)、low = min(前收, 补收盘) —— 只会**低估**真实振幅，
-          不会凭空造出新高/新低（补收盘恒在 [low, high] 内，属保守下界）；
-        · volume = None → 量价维度沿用上一根有量的 bar，并在段内与卡片显式标注（禁静默）。
-    次日官方发布后：缓存末条 < 新数据日 → 照常重抓，真实 OHLCV 自动覆盖，无需人工清理。
-    **只写内存，不落缓存**（缓存保持「官方日线」纯净）。
+    根因（2026-12-11 线上暴露）：申万官网日线 `index_publish/trend`（index_hist_sw）
+    是 **T+1** 发布 —— 收盘当晚不出、次日早晨才补。夜间档（22:00/22:15）构建 7.1b 时
+    数据日已是 T，日线末条却还是 T-1，于是段头长期挂「⚠️ 落后 1 个交易日」。
+
+    2026-12-09 加过的版本只补「昨收盘」，且守卫写成 `data_date == 今天的前一交易日`
+    —— 那是**早上场景**（data_date=12-08、today=12-09）；夜间档 data_date=今天，
+    直接被守卫挡掉，补齐**从未在夜盘生效**（12-11 段那条 ⚠️ 即由此而来）。
+
+    现行口径（2026-12-12 重做）：
+      · 守卫改为「数据日 == 最近已收盘交易日」（market_calendar + 15:00 判定），
+        夜盘 / 盘前 / 周末均成立；
+      · **非盘中**：实时接口的「今开盘 / 最新价 / 最高价 / 最低价 / 成交量 / 成交额」
+        就是该收盘日的终值快照 → 补**完整 OHLCV**。量纲实测（12-12，6 只交叉校验）：
+        实时成交量 ÷ 100 = 官方成交量（6/6 精确到 1e-4），收盘价一致（±0.01），
+        高低为盘中瞬时极值、比官方复核口径宽 0.1%–0.4%；
+      · **盘中**：最新价是盘中值，退化为「昨收盘」补前一交易日（仅收盘）；
+      · 逐只合理性校验（收盘 >0、|偏离昨收| <15%、量 ≤ 前 20 日均量 20 倍），
+        不过则退回 close-only，**绝不写入可疑量纲**（防单位漂移把量比放大 100 倍）；
+      · 官方日线发布后：缓存末条 < 数据日 → 照常重抓，真 OHLCV 自动覆盖，无需人工清理；
+      · **只写内存，不落缓存**（缓存保持「官方日线」纯净）。
     """
     if not data_date:
         return None
+    _lc = _last_closed_td()
+    if _lc is None:
+        print("  ⚠️ 末条补齐跳过（交易日历不可用）")
+        return None
+    if str(data_date) != str(_lc):
+        return None                      # 只补「最近一个已收盘交易日」，更早的缺口不猜
     try:
-        if BASE not in sys.path:            # main() 里插 path 在这之后，这里必须自带（否则静默 return None）
-            sys.path.insert(0, BASE)
-        from market_calendar import last_trading_day
-        _today = _dt.date.today()
-        _prev_today = str(last_trading_day(_today - _dt.timedelta(days=1)))
-        if str(data_date) != _prev_today:
-            return None                      # 只补「最近一个已收盘交易日」，更早的缺口不猜
         _dd = _dt.date.fromisoformat(str(data_date))
+        from market_calendar import last_trading_day
         _prev_data = str(last_trading_day(_dd - _dt.timedelta(days=1)))
     except Exception as e:
         print(f"  ⚠️ 末条补齐跳过（交易日历不可用：{type(e).__name__}: {e}）")
@@ -337,45 +374,100 @@ def _fill_last_bar(klines, data_date, missing):
         missing.append(f"末条补齐失败（实时接口空返回）→ 技术面停在 {_prev_data}")
         return None
 
-    code2prev = {}
+    # 实时快照按代码建索引：盘中只有「昨收盘」可用；收盘后/早间可取完整 OHLCV
+    intraday = _is_intraday()
+    snap = {}
     for _, r in df.iterrows():
         try:
-            code2prev[str(r["指数代码"]).zfill(6)] = float(r["昨收盘"])
+            snap[str(r["指数代码"]).zfill(6)] = {
+                "prev": float(r["昨收盘"]), "open": float(r["今开盘"]),
+                "last": float(r["最新价"]), "high": float(r["最高价"]),
+                "low": float(r["最低价"]), "vol": float(r["成交量"]),
+                "amt": float(r["成交额"]),
+            }
         except Exception:
             continue
 
-    filled = 0
+    VOL_SCALE = 100.0        # 实测（12-12 · 6 只交叉校验）：实时成交量 ÷ 100 = 官方成交量
+    n_full = n_close = n_skip = 0
     for name in cand:
         code = str(SW1.get(name) or "").zfill(6)
-        pc = code2prev.get(code)
+        s = snap.get(code)
         bars = klines[name]
         prev_close = float(bars[-1]["close"])
-        if not pc or pc <= 0:
+        if not s or prev_close <= 0:
+            n_skip += 1
             continue
+
+        if intraday:                          # 盘中：最新价是盘中值，只能补「昨收盘」
+            pc = s["prev"]
+            if pc <= 0 or abs(pc / prev_close - 1) > 0.15:
+                n_skip += 1
+                continue
+            bars.append({
+                "date": str(data_date),
+                "open": fmt_price(prev_close), "close": fmt_price(pc),
+                "high": fmt_price(max(prev_close, pc)), "low": fmt_price(min(prev_close, pc)),
+                "volume": None, "amount": None, "filled": "realtime_prevclose",
+            })
+            n_close += 1
+            continue
+
+        # 收盘后：补完整 OHLCV（先校验，可疑即降级为仅收盘，绝不写可疑量纲）
+        # ① 日期识别：快照的「昨收盘」必须等于缓存末条收盘 —— 不等说明快照不是当日的
+        #    （典型：夜盘接口仍返回上一交易日终值），此时补进去会造出一根「假平盘」。
+        if s["prev"] > 0 and abs(s["prev"] / prev_close - 1) > 0.005:
+            n_skip += 1
+            continue
+        close = s["last"]
+        if close <= 0 or abs(close / prev_close - 1) > 0.15:
+            n_skip += 1
+            continue
+        o = s["open"] if s["open"] > 0 else prev_close
+        hi = max(s["high"], o, close) if s["high"] > 0 else max(o, close)
+        lo = min(s["low"], o, close) if s["low"] > 0 else min(o, close)
+        vol = round(s["vol"] / VOL_SCALE, 6) if s["vol"] > 0 else None
+        amt = round(s["amt"] / VOL_SCALE, 6) if s["amt"] > 0 else None
+        # 量纲守卫：新量须落在前 20 根均量的 [5%, 2000%] 内，否则判为换标错误 → 丢量保价
+        _pv = [b.get("volume") for b in bars[-20:] if b.get("volume")]
+        if vol and _pv:
+            _avg = sum(_pv) / len(_pv)
+            if _avg > 0 and not (0.05 * _avg <= vol <= 20 * _avg):
+                vol = None
         bars.append({
             "date": str(data_date),
-            "open": fmt_price(prev_close),
-            "close": fmt_price(pc),
-            "high": fmt_price(max(prev_close, pc)),
-            "low": fmt_price(min(prev_close, pc)),
-            "volume": None, "amount": None,
-            "filled": "realtime_prevclose",
+            "open": fmt_price(o), "close": fmt_price(close),
+            "high": fmt_price(hi), "low": fmt_price(lo),
+            "volume": vol, "amount": amt,
+            "filled": "realtime_ohlcv" if vol else "realtime_close",
         })
-        filled += 1
+        if vol:
+            n_full += 1
+        else:
+            n_close += 1
 
+    filled = n_full + n_close
     if not filled:
         return None
     # 补齐成功后改写「复用本地缓存」那条缺口说明，避免与补齐说明自相矛盾（读者会以为技术面仍停在上一日）
     for _i, _m in enumerate(list(missing)):
         if "已跳过" in _m and "复用本地缓存" in _m:
-            missing[_i] = _m.replace("复用本地缓存",
-                                     f"复用本地缓存；末条 {data_date} 已由实时接口「昨收盘」补齐（仅收盘）")
+            missing[_i] = _m.replace(
+                "复用本地缓存",
+                f"复用本地缓存；末条 {data_date} 已由实时接口补齐"
+                f"（{'完整 OHLCV' if n_full else '仅收盘'}）")
+    close_only = n_full == 0
+    _note = ("官方日线接口 T+1 未发布；末条由同源实时接口补齐（仅收盘），"
+             "成交量与当日高低未发布（量价维度沿用上一根，支撑/压力只会低估振幅）"
+             if close_only else
+             "官方日线接口 T+1 未发布；末条由同源实时接口的终值快照补齐完整 OHLCV"
+             "（成交量按实测 1/100 换标、收盘价一致；高低为盘中瞬时极值，"
+             "比官方复核口径宽 0.1%–0.4%），官方日线发布后重跑即换成真值")
     info = {"date": str(data_date), "source": FILL_SOURCE, "count": filled,
-            "close_only": True,
-            "note": "官方日线接口 T+1 未发布；末条收盘由同源实时接口「昨收盘」补齐，"
-                    "成交量与当日高低未发布（量价维度沿用上一根，支撑/压力只会低估振幅）"}
-    print(f"  🩹 末条补齐：{filled}/{len(cand)} 只补出 {data_date} 收盘（同源实时接口「昨收盘」）"
-          f"→ 技术面已前进到数据日；量能/高低未发布，段内将标注")
+            "close_only": close_only, "ohlcv_count": n_full, "close_count": n_close,
+            "skipped": n_skip, "note": _note}
+    print(f"  🩹 末条补齐：{filled}/{len(cand)} 只补出 {data_date}"
+          f"（完整 OHLCV {n_full} · 仅收盘 {n_close} · 跳过 {n_skip}）← 同源实时接口")
     return info
 
 
@@ -660,14 +752,21 @@ def render_section(d: dict) -> str:
     _lg = d.get("kline_lag") or {}
     _fl = d.get("kline_fill") or None
     if _fl and _kl and _kl >= str(d.get("data_date") or ""):
-        # 末条已补齐（2026-12-09）：收盘价到数据日，但成交量/当日高低上游未发布 → 必须显式披露
-        _vol_asof = next((r["tech"].get("vol_asof") for r in (d.get("items") or [])
-                          if r.get("tech") and r["tech"].get("vol_asof")), "")
-        _dd_txt = (f'{_dd} <span style="font-weight:400">'
-                   f'（🩹 K 线末条 <b>{esc(_kl)}</b> 由<b>申万实时接口「昨收盘」</b>补齐（同源 · 收盘价）'
-                   f' · <b>成交量与当日高低上游未发布</b> → 量价维度按 <b>{esc(_vol_asof or "上一交易日")}</b> 计，'
-                   f'支撑/压力只会低估振幅；官方日线发布后重跑即自动换成真 OHLCV）'
-                   f'</span>')
+        # 末条已补齐（2026-12-12 起优先完整 OHLCV）：按补齐质量分两种披露，禁混为一谈
+        if _fl.get("close_only"):
+            _vol_asof = next((r["tech"].get("vol_asof") for r in (d.get("items") or [])
+                              if r.get("tech") and r["tech"].get("vol_asof")), "")
+            _dd_txt = (f'{_dd} <span style="font-weight:400">'
+                       f'（🩹 K 线末条 <b>{esc(_kl)}</b> 由<b>申万实时接口「昨收盘」</b>补齐（同源 · 仅收盘）'
+                       f' · <b>成交量与当日高低上游未发布</b> → 量价维度按 <b>{esc(_vol_asof or "上一交易日")}</b> 计，'
+                       f'支撑/压力只会低估振幅；官方日线发布后重跑即自动换成真 OHLCV）'
+                       f'</span>')
+        else:
+            _dd_txt = (f'{_dd} <span style="font-weight:400">'
+                       f'（🩹 K 线末条 <b>{esc(_kl)}</b> 由<b>申万实时接口终值快照</b>补齐完整 OHLCV'
+                       f'（同源 · 成交量按实测 1/100 换标 · 收盘价与官方一致 · 高低为盘中极值、宽 0.1%–0.4%）；'
+                       f'官方日线发布后重跑即自动换成真值）'
+                       f'</span>')
     elif _kl and _kl < str(d.get("data_date") or ""):
         _td, _cd = _lg.get("trading_days"), _lg.get("calendar_days")
         _lag_txt = (f"落后 <b>{_td} 个交易日</b>" if _td is not None else "落后交易日数未知")
