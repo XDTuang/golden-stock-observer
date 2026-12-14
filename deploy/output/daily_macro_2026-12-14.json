@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "generated_at": "2026-12-14 08:56",
+  "generated_at": "2026-12-14 22:03",
   "china": {
     "pmi": {
       "latest": {
@@ -45,7 +45,14 @@
       "rows": 227
     },
     "lpr": {
-      "error": "HTTPSConnectionPool(host='datacenter-web.eastmoney.com', port=443): Max retries exceeded with url: /"
+      "latest": {
+        "TRADE_DATE": "2026-11-20",
+        "LPR1Y": 3.0,
+        "LPR5Y": 3.5,
+        "RATE_1": 4.35,
+        "RATE_2": 4.9
+      },
+      "rows": 1578
     }
   },
   "us": {
@@ -56,7 +63,7 @@
       "lookback_days": 45,
       "lookback_used_to": null,
       "days_fetched": 45,
-      "as_of": "2026-12-14 08:56",
+      "as_of": "2026-12-14 22:03",
       "indicators": {
         "核心 CPI": [
           {
@@ -86,14 +93,14 @@
         ],
         "ADP 就业": [
           {
-            "event": "美国截至11月7日当周ADP就业周度发布变动(万人)",
-            "value": "2.1",
-            "forecast": "",
-            "previous": "2.38",
+            "event": "美国11月ADP就业人数变动(万)",
+            "value": "7.6",
+            "forecast": "8.0",
+            "previous": "8.6",
             "importance": 2,
-            "release_date": "2026-11-24",
+            "release_date": "2026-12-02",
             "release_time": "21:15",
-            "days_ago": 20,
+            "days_ago": 12,
             "is_fresh": false
           }
         ],
@@ -112,25 +119,14 @@
         ],
         "GDP": [
           {
-            "event": "美国第三季度GDP价格指数季率修正值(%)",
-            "value": "1.9",
-            "forecast": "2.3",
-            "previous": "2.3",
+            "event": "美国10月关联GDP的零售额控制组月率-季调后(%)",
+            "value": "0.6",
+            "forecast": "0.4",
+            "previous": "0.1",
             "importance": 2,
-            "release_date": "2026-11-25",
+            "release_date": "2026-11-17",
             "release_time": "21:30",
-            "days_ago": 19,
-            "is_fresh": false
-          },
-          {
-            "event": "美国第三季度GDP隐性平减指数季率-季调后修正值(%)",
-            "value": "2.7",
-            "forecast": "",
-            "previous": "5.8",
-            "importance": 2,
-            "release_date": "2026-11-25",
-            "release_time": "21:30",
-            "days_ago": 19,
+            "days_ago": 27,
             "is_fresh": false
           }
         ],
@@ -170,11 +166,48 @@
             "days_ago": 42,
             "is_fresh": false
           }
+        ],
+        "CPI 同比": [
+          {
+            "event": "美国11月CPI年率未季调(%)",
+            "value": "3.7",
+            "forecast": "3.7",
+            "previous": "",
+            "importance": 2,
+            "release_date": "2026-12-10",
+            "release_time": "21:30",
+            "days_ago": 4,
+            "is_fresh": true,
+            "note": "百度日历轨**仍缺该条目**（连续第 N 次，源侧未收录美国11月CPI年率）→ 沿用 12-11 档新闻轨三源交叉回填：东财早餐 12/11「美国11月CPI同比增长3.7%，符合市场预期」+ 财联社「汽油价格大跌拉低整体CPI」+ 新浪；value/forecast 未变，release_date=2026-12-10"
+          }
         ]
-      }
+      },
+      "backfill": "CPI 同比：百度日历缺行 → 新闻轨三源交叉回填（沿用 12-11 档，值未变）；ISM 制造业：最新公布日 2026-11-02（42 天）→ 登记 stale（源侧未收录 11 月发布）"
     },
     "indicators": {
       "CPI": [
+        {
+          "title": "加拿大11月CPI环比下降0.6% 预期下降0.4%",
+          "evidence": [
+            "加拿大11月CPI环比下降0.6% 预期下降0.4% 【加拿大11月CPI环比下降0.6% 预期下降0.4%】加拿大11月CPI环比下降0.6%，预期下降0.4%，前值增长0.2%"
+          ],
+          "date": "2026-12-14",
+          "days_ago": 0,
+          "is_fresh": true,
+          "time": "2026-12-14 21:30:49",
+          "source": "东财全球"
+        },
+        {
+          "title": "印度11月份CPI同比增长6.17%",
+          "evidence": [
+            "印度11月份CPI同比增长6.17% 【印度11月份CPI同比增长6.17%】印度11月份CPI同比增长6.17%，市场预估为6.30%"
+          ],
+          "date": "2026-12-14",
+          "days_ago": 0,
+          "is_fresh": true,
+          "time": "2026-12-14 18:35:12",
+          "source": "东财全球"
+        },
         {
           "title": "东方财富财经早餐 12月11日周五",
           "evidence": [
@@ -201,6 +234,17 @@
         }
       ],
       "美联储/利率": [
+        {
+          "title": "美联储穆萨莱姆：改变通胀目标会损害公信力",
+          "evidence": [
+            "美联储穆萨莱姆：改变通胀目标会损害公信力 【美联储穆萨莱姆：改变通胀目标会损害公信力】美联储穆萨莱姆表示，9月和12月的加息是为了移除宽松举措"
+          ],
+          "date": "2026-12-14",
+          "days_ago": 0,
+          "is_fresh": true,
+          "time": "2026-12-14 21:24:55",
+          "source": "东财全球"
+        },
         {
           "title": "东方财富财经早餐 12月10日周四",
           "evidence": [
@@ -233,20 +277,19 @@
       "美国GDP",
       "美债收益率",
       "核心 PCE",
-      "GDP"
+      "GDP",
+      "ISM 制造业"
     ],
     "log": [
-      "日历 2026-12-09 失败: RuntimeError",
       "日历 2026-12-08 失败: HTTPError",
-      "日历 2026-12-02 失败: Timeout",
       "日历 2026-12-01 失败: HTTPError",
       "日历 2026-11-30 失败: HTTPError",
+      "日历 2026-11-25 失败: HTTPError",
       "日历 2026-11-18 失败: HTTPError",
-      "日历 2026-11-14 失败: HTTPError",
       "日历 2026-11-13 失败: HTTPError",
       "日历 2026-11-10 失败: HTTPError",
       "日历 2026-11-04 失败: HTTPError",
-      "新闻池 400 条 → 窗口内(7日) 6 条；命中 3 指标"
+      "新闻池 600 条 → 窗口内(7日) 206 条；命中 3 指标"
     ]
   }
 }
