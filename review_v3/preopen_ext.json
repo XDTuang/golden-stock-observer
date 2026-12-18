@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-18 08:52:25",
- "mode": "preopen",
- "mode_note": "盘前窗口：隔夜美股收盘 + 日韩开盘",
+ "generated_at": "2026-12-18 22:05:44",
+ "mode": "close_transition",
+ "mode_note": "收盘过渡版：A股收盘全量，美股未开盘沿用隔夜",
  "us_dst": false,
  "us_open_bj": "22:30",
  "us": {
@@ -233,44 +233,48 @@
  "asia": {
   "nikkei": {
    "name": "日经225",
-   "close": 60909.27,
-   "chg_pct": 1.91,
+   "close": 60482.13,
+   "chg_pct": 1.2,
    "date": "2026-12-18"
   },
   "kospi": {
    "name": "首尔综合指数",
-   "close": 5183.26,
-   "chg_pct": 0.57,
+   "close": 5150.48,
+   "chg_pct": -0.06,
    "date": "2026-12-18"
   }
  },
- "vix": null,
+ "vix": {
+  "date": "12/17/2026",
+  "close": 20.38,
+  "note": "CBOE 日频·前一交易日收盘值"
+ },
  "global_ext": {
   "date": "2026-12-18",
   "items": {
    "btc": {
     "name": "BTC 比特币（现货）",
-    "price": 45181.8182,
-    "prev_close": 45846.1538,
-    "chg_pct": -1.45,
+    "price": 44011.7994,
+    "prev_close": 45876.9231,
+    "chg_pct": -4.07,
     "src_date": "2026-12-18",
     "source": "新浪 fx_sbtcusd",
     "proxy": false
    },
    "usdjpy": {
     "name": "USD/JPY 美元日元",
-    "price": 161.43,
+    "price": 161.67,
     "prev_close": 161.56,
-    "chg_pct": -0.08,
+    "chg_pct": 0.07,
     "src_date": "2026-12-18",
     "source": "新浪 fx_susdjpy",
     "proxy": false
    },
    "dxy": {
     "name": "美元指数 DXY",
-    "price": 106.0308,
+    "price": 106.2729,
     "prev_close": 106.0789,
-    "chg_pct": -0.05,
+    "chg_pct": 0.18,
     "src_date": "2026-12-18",
     "source": "新浪 DINIW",
     "proxy": false
@@ -286,8 +290,5 @@
    }
   }
  },
- "errors": [
-  "vix: URLError <urlopen error [Errno 54] Connection reset by peer>"
- ],
- "asia_note": "对齐 market.json asia（12/18 08:42 终取）。fetch_preopen.py 08:52 的实时值（日经 60703.19 / KOSPI 5209.72）未采用，避免与老站/页面口径分叉。"
+ "errors": []
 }
