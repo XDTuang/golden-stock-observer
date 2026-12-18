@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17 22:06",
-  "session": "close",
+  "generated_at": "2026-12-18 08:44",
+  "session": "preopen",
   "data_date": "2026-12-17",
   "for_date": "2026-12-18",
   "data_date_note": "",
@@ -25,9 +25,14 @@
     "bias": "中性",
     "bias_score": 0,
     "t1_focus": [
-      "跟踪金钻起涨 1 只回踩确认"
+      "跟踪金钻起涨 1 只（中国石化 12-14）回踩确认",
+      "12/17 新发 3 只（华升股份 买入、德业股份 买入、北纬科技 红区黄柱连续 3 天）次日承接"
     ],
-    "risks": [],
+    "risks": [
+      "3,604.43 距收盘 0.32%（3,605 区间下沿 0.31%）",
+      "美股 12/17 场次 22:30 才开盘未结算（外锚 12/16）",
+      "12/18 05:00 美光财报 + 日本央行 + 股指交割"
+    ],
     "headline": ""
   },
   "layers": {
@@ -37,8 +42,8 @@
   },
   "market_state": {
     "date": "2026-12-17",
-    "run_date": "2026-12-17",
-    "preopen_partial": null,
+    "run_date": "2026-12-18",
+    "preopen_partial": true,
     "us_kline": true,
     "asia": true
   },
@@ -49,26 +54,24 @@
       "is_trading_day": true,
       "news": 300,
       "feeds": 0,
-      "reports": 15,
+      "reports": 22,
       "macro": true
     },
     {
       "date": "2026-12-18",
       "weekday": "周五",
       "is_trading_day": true,
-      "news": 0,
+      "news": 276,
       "feeds": 0,
-      "reports": 0,
-      "macro": false
+      "reports": 4,
+      "macro": true
     }
   ],
   "totals": {
-    "news": 300,
+    "news": 576,
     "feeds": 0,
-    "reports": 15,
+    "reports": 26,
     "covered_days": 2
   },
-  "missing": [
-    "market_thermometer.json 数据日 2026-12-16 落后于基准日 2026-12-17"
-  ]
+  "missing": []
 }
