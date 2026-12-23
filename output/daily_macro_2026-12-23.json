@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "generated_at": "2026-12-23 08:34",
+  "generated_at": "2026-12-23 23:55",
   "china": {
     "pmi": {
       "latest": {
@@ -45,14 +45,7 @@
       "rows": 227
     },
     "lpr": {
-      "latest": {
-        "TRADE_DATE": "2026-12-21",
-        "LPR1Y": 3.0,
-        "LPR5Y": 3.5,
-        "RATE_1": 4.35,
-        "RATE_2": 4.9
-      },
-      "rows": 1579
+      "error": "macro_china_lpr 已在 1.20.48 更名为 interest_rate_lpr_em，请改用 ak.interest_rate_lpr_em；参数与返回的列也可能有调整，用 ak.i"
     }
   },
   "us": {
@@ -63,192 +56,71 @@
       "lookback_days": 45,
       "lookback_used_to": null,
       "days_fetched": 45,
-      "as_of": "2026-12-23 08:34",
-      "indicators": {
-        "核心 CPI": [
-          {
-            "event": "美国10月核心CPI年率未季调(%)",
-            "value": "2.9",
-            "forecast": "2.9",
-            "previous": "2.6",
-            "importance": 2,
-            "release_date": "2026-12-10",
-            "release_time": "21:30",
-            "days_ago": 13,
-            "is_fresh": false
-          }
-        ],
-        "非农": [
-          {
-            "event": "美国11月非农就业人口变动季调后(万)",
-            "value": "-0.6",
-            "forecast": "9.0",
-            "previous": "14.4",
-            "importance": 2,
-            "release_date": "2026-12-04",
-            "release_time": "21:30",
-            "days_ago": 19,
-            "is_fresh": false
-          }
-        ],
-        "ADP 就业": [
-          {
-            "event": "美国截至12月5日当周ADP就业周度发布变动(万人)",
-            "value": "0.47",
-            "forecast": "",
-            "previous": "0.13",
-            "importance": 2,
-            "release_date": "2026-12-22",
-            "release_time": "21:15",
-            "days_ago": 1,
-            "is_fresh": true
-          }
-        ],
-        "初请失业金": [
-          {
-            "event": "美国截至12月19日当周初请失业金人数(万)",
-            "value": "",
-            "forecast": "19.0",
-            "previous": "18.1",
-            "importance": 2,
-            "release_date": "2026-12-23",
-            "release_time": "21:30",
-            "days_ago": 0,
-            "is_fresh": true
-          }
-        ],
-        "GDP": [
-          {
-            "event": "美国第三季度实际GDP:终值:环比折年率(%)",
-            "value": "",
-            "forecast": "4.3",
-            "previous": "2.2",
-            "importance": 2,
-            "release_date": "2026-12-23",
-            "release_time": "21:30",
-            "days_ago": 0,
-            "is_fresh": true
-          }
-        ],
-        "零售销售": [
-          {
-            "event": "美国11月零售销售月率(%)",
-            "value": "0.0",
-            "forecast": "0.0",
-            "previous": "0.2",
-            "importance": 2,
-            "release_date": "2026-12-16",
-            "release_time": "21:30",
-            "days_ago": 7,
-            "is_fresh": true
-          },
-          {
-            "event": "美国11月核心零售销售月率(%)",
-            "value": "0.0",
-            "forecast": "-0.1",
-            "previous": "0.6",
-            "importance": 2,
-            "release_date": "2026-12-16",
-            "release_time": "21:30",
-            "days_ago": 7,
-            "is_fresh": true
-          }
-        ],
-        "ISM 制造业": [
-          {
-            "event": "美国11月ISM制造业PMI",
-            "value": "55.4",
-            "forecast": "55.0",
-            "previous": "55.5",
-            "importance": 2,
-            "release_date": "2026-12-01",
-            "release_time": "23:00",
-            "days_ago": 22,
-            "is_fresh": false
-          }
-        ],
-        "CPI 同比": [
-          {
-            "event": "美国11月CPI年率未季调(%)",
-            "value": "3.7",
-            "forecast": "3.7",
-            "previous": "—",
-            "importance": 2,
-            "release_date": "2026-12-10",
-            "release_time": "21:30",
-            "days_ago": 13,
-            "is_fresh": false,
-            "source": "news_backfill",
-            "note": "源侧（百度经济日历）本轮未返回该行；沿用 12-18 登记行（值 3.7，公布日 2026-12-10，龄期 13 天）；前次佐证：东财财经早餐 12-11「美国11月CPI同比增长3.7%，符合市场预期」（第 13 次缺行回填）"
-          }
-        ]
-      }
+      "as_of": "2026-12-23 23:55",
+      "indicators": {}
     },
-    "indicators": {
-      "CPI": [
-        {
-          "title": "中信建投：金价震荡夯实底部 美元信用担忧支撑黄金价格中枢上移",
-          "evidence": [
-            "中信建投：金价震荡夯实底部 美元信用担忧支撑黄金价格中枢上移 【中信建投：金价震荡夯实底部】中信建投指出，美联储12月议息决议及11月美国CPI公布后，对金价的短期冲击告一段落，当"
-          ],
-          "date": "2026-12-23",
-          "days_ago": 0,
-          "is_fresh": true,
-          "time": "2026-12-23 07:47:00",
-          "source": "东财全球"
-        }
-      ],
-      "美联储/利率": [
-        {
-          "title": "日本央行一委员表示条件允许时应再次加息利率目前处于估测的中性利率区间内",
-          "evidence": [
-            "日本央行一委员表示条件允许时应再次加息利率目前处于估测的中性利率区间内 日本央行发布10月政策会议纪要显示，一位委员表示条件允许时应再次加息"
-          ],
-          "date": "2026-12-23",
-          "days_ago": 0,
-          "is_fresh": true,
-          "time": "2026-12-23 07:58:01",
-          "source": "东财全球"
-        },
-        {
-          "title": "美联储明年1月加息25个基点的概率为85%",
-          "evidence": [
-            "美联储明年1月加息25个基点的概率为85% 【美联储明年1月加息25个基点的概率为85%】据CME“美联储观察”，美联储明年1月维持利率不变的概率为15%，加息25个基点的概率为8",
-            "美联储到明年3月维持利率不变的概率为4.3%，累计加息25个基点的概率为34.9%，累计加息50个基点的概率为60.8%"
-          ],
-          "date": "2026-12-23",
-          "days_ago": 0,
-          "is_fresh": true,
-          "time": "2026-12-23 07:51:42",
-          "source": "东财全球"
-        },
-        {
-          "title": "中信建投：金价震荡夯实底部 美元信用担忧支撑黄金价格中枢上移",
-          "evidence": [
-            "中信建投：金价震荡夯实底部 美元信用担忧支撑黄金价格中枢上移 【中信建投：金价震荡夯实底部】中信建投指出，美联储12月议息决议及11月美国CPI公布后，对金价的短期冲击告一段落，当",
-            "美国11月生产者价格指数PPI环比下降0.1%，同比上涨5.7%，美联储官员普遍认同有必要遏制高通胀，多位美联储官员表态显示在实现这一目标所需的加息幅度上尚未达成共识"
-          ],
-          "date": "2026-12-23",
-          "days_ago": 0,
-          "is_fresh": true,
-          "time": "2026-12-23 07:47:00",
-          "source": "东财全球"
-        }
-      ]
-    },
+    "indicators": {},
     "stale": [
       "核心PCE",
       "整体PCE",
+      "CPI",
       "非农",
       "初请失业金",
       "耐用品订单",
       "美国GDP",
+      "美联储/利率",
       "美债收益率",
       "核心 PCE",
-      "GDP"
+      "GDP",
+      "利率决议"
     ],
     "log": [
-      "新闻池 600 条 → 窗口内(7日) 206 条；命中 2 指标"
+      "日历 2026-12-23 失败: AttributeError",
+      "日历 2026-12-22 失败: AttributeError",
+      "日历 2026-12-21 失败: AttributeError",
+      "日历 2026-12-20 失败: AttributeError",
+      "日历 2026-12-19 失败: AttributeError",
+      "日历 2026-12-18 失败: AttributeError",
+      "日历 2026-12-17 失败: AttributeError",
+      "日历 2026-12-16 失败: AttributeError",
+      "日历 2026-12-15 失败: AttributeError",
+      "日历 2026-12-14 失败: AttributeError",
+      "日历 2026-12-13 失败: AttributeError",
+      "日历 2026-12-12 失败: AttributeError",
+      "日历 2026-12-11 失败: AttributeError",
+      "日历 2026-12-10 失败: AttributeError",
+      "日历 2026-12-09 失败: AttributeError",
+      "日历 2026-12-08 失败: AttributeError",
+      "日历 2026-12-07 失败: AttributeError",
+      "日历 2026-12-06 失败: AttributeError",
+      "日历 2026-12-05 失败: AttributeError",
+      "日历 2026-12-04 失败: AttributeError",
+      "日历 2026-12-03 失败: AttributeError",
+      "日历 2026-12-02 失败: AttributeError",
+      "日历 2026-12-01 失败: AttributeError",
+      "日历 2026-11-30 失败: AttributeError",
+      "日历 2026-11-29 失败: AttributeError",
+      "日历 2026-11-28 失败: AttributeError",
+      "日历 2026-11-27 失败: AttributeError",
+      "日历 2026-11-26 失败: AttributeError",
+      "日历 2026-11-25 失败: AttributeError",
+      "日历 2026-11-24 失败: AttributeError",
+      "日历 2026-11-23 失败: AttributeError",
+      "日历 2026-11-22 失败: AttributeError",
+      "日历 2026-11-21 失败: AttributeError",
+      "日历 2026-11-20 失败: AttributeError",
+      "日历 2026-11-19 失败: AttributeError",
+      "日历 2026-11-18 失败: AttributeError",
+      "日历 2026-11-17 失败: AttributeError",
+      "日历 2026-11-16 失败: AttributeError",
+      "日历 2026-11-15 失败: AttributeError",
+      "日历 2026-11-14 失败: AttributeError",
+      "日历 2026-11-13 失败: AttributeError",
+      "日历 2026-11-12 失败: AttributeError",
+      "日历 2026-11-11 失败: AttributeError",
+      "日历 2026-11-10 失败: AttributeError",
+      "日历 2026-11-09 失败: AttributeError",
+      "新闻池 0 条 → 窗口内(7日) 0 条；命中 0 指标"
     ]
   }
 }
