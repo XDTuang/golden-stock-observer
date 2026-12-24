@@ -1,14 +1,14 @@
 {
- "data_date": "2026-12-23",
- "kline_last_date": "2026-12-23",
+ "data_date": "2026-12-24",
+ "kline_last_date": "2026-12-24",
  "kline_lag": null,
  "kline_fill": null,
- "generated_at": "2026-12-24 09:12",
+ "generated_at": "2026-12-24 22:03",
  "news_window": [
-  "2026-12-23",
-  "2026-12-24"
+  "2026-12-24",
+  "2026-12-25"
  ],
- "flow_date": "2026-12-23",
+ "flow_date": "2026-12-24",
  "thresholds": {
   "pct_L4": 80,
   "pct_L3": 60,
@@ -38,40 +38,115 @@
   "unknown": "无数据"
  },
  "summary": {
-  "L4": 1,
+  "L4": 0,
   "L3": 1,
-  "L2": 2,
-  "L1": 27
+  "L2": 8,
+  "L1": 22
  },
  "trend_dist": {
-  "uptrend": 2,
+  "uptrend": 1,
   "uptrend_pullback": 0,
-  "downtrend_rebound": 5,
-  "downtrend": 24,
+  "downtrend_rebound": 8,
+  "downtrend": 22,
   "unknown": 0
  },
  "items": [
   {
-   "sector": "石油石化",
-   "level": "L4",
-   "why": "资金分位96(≥80)+反转首日(分位96.7)+热度达标(日均≥8)｜趋势为反弹（中期趋势未反转）",
+   "sector": "计算机",
+   "level": "L3",
+   "why": "资金分位90+热度达标(日均≥8)｜趋势为反弹（中期趋势未反转）",
    "trend": "downtrend_rebound",
    "verdict": "共振",
    "level_quad": "ok",
-   "flow_yi": 1.88,
-   "flow_pct": 96.7,
-   "flow_streak": 1,
-   "news_count": 31,
-   "news_per_day": 15.5,
+   "flow_yi": 13.07,
+   "flow_pct": 90.0,
+   "flow_streak": 0,
+   "news_count": 22,
+   "news_per_day": 11.0,
    "hot": true,
    "tech": {
-    "as_of": "2026-12-23",
-    "close": 2605.4,
+    "as_of": "2026-12-24",
+    "close": 4020.04,
     "vol_stale": false,
-    "vol_asof": "2026-12-23",
+    "vol_asof": "2026-12-24",
     "ema_score": 1,
     "ema_groups": [
+     false,
      true,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": true,
+    "ema20": 3997.26,
+    "ema60": 4070.89,
+    "hi60": 4475.09,
+    "lo60": 3446.51,
+    "range_pos": 55.8,
+    "dd_from_hi60": -10.2,
+    "vol_ratio_20": 0.88,
+    "vol_ratio_5": 0.89,
+    "chg_pct": 1.61,
+    "vol_price_state": "缩量上涨·动能衰减",
+    "vol_price_level": "warn",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 4070.89,
+      "src": "上方EMA60"
+     },
+     {
+      "price": 4218.75,
+      "src": "近20日高点"
+     },
+     {
+      "price": 4475.09,
+      "src": "近60日高点"
+     }
+    ],
+    "support": [
+     {
+      "price": 3997.26,
+      "src": "EMA20支撑"
+     },
+     {
+      "price": 3960.8,
+      "src": "斐波50%"
+     },
+     {
+      "price": 3839.43,
+      "src": "斐波38.2%"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "机械设备",
+   "level": "L2",
+   "why": "未达门槛（资金分位100、连续0日、热度不足）｜趋势为反弹（中期趋势未反转）",
+   "trend": "downtrend_rebound",
+   "verdict": "暗线",
+   "level_quad": "info",
+   "flow_yi": 31.74,
+   "flow_pct": 100.0,
+   "flow_streak": 0,
+   "news_count": 7,
+   "news_per_day": 3.5,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 1785.88,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
      false,
      false,
      false,
@@ -83,67 +158,59 @@
     "ema_perfect": false,
     "ma_bullish": false,
     "above_ema20": true,
-    "ema20": 2562.16,
-    "ema60": 2614.3,
-    "hi60": 2791.56,
-    "lo60": 2471.41,
-    "range_pos": 41.9,
-    "dd_from_hi60": -6.7,
-    "vol_ratio_20": 0.9,
-    "vol_ratio_5": 1.2,
-    "chg_pct": 0.89,
-    "vol_price_state": "放量上涨·健康推进",
-    "vol_price_level": "up",
+    "ema20": 1785.18,
+    "ema60": 1881.13,
+    "hi60": 2251.17,
+    "lo60": 1561.89,
+    "range_pos": 32.5,
+    "dd_from_hi60": -20.7,
+    "vol_ratio_20": 0.95,
+    "vol_ratio_5": 1.0,
+    "chg_pct": 2.42,
+    "vol_price_state": "平量整理",
+    "vol_price_level": "mute",
     "vol_price_diverge": false,
     "flow_aligned": true,
     "resistance": [
      {
-      "price": 2614.3,
+      "price": 1825.19,
+      "src": "斐波38.2%"
+     },
+     {
+      "price": 1856.34,
+      "src": "近20日高点"
+     },
+     {
+      "price": 1881.13,
       "src": "上方EMA60"
-     },
-     {
-      "price": 2631.48,
-      "src": "斐波50%"
-     },
-     {
-      "price": 2669.26,
-      "src": "斐波61.8%"
      }
     ],
     "support": [
      {
-      "price": 2593.71,
-      "src": "斐波38.2%"
-     },
-     {
-      "price": 2562.16,
-      "src": "EMA20支撑"
-     },
-     {
-      "price": 2471.41,
+      "price": 1561.89,
       "src": "近20日低点"
      }
     ]
    }
   },
   {
-   "sector": "交通运输",
-   "level": "L3",
-   "why": "资金分位100+连续4日净流入｜趋势为反弹（中期趋势未反转）",
+   "sector": "汽车",
+   "level": "L2",
+   "why": "未达门槛（资金分位96、连续0日、热度不足）｜趋势为反弹（中期趋势未反转）",
    "trend": "downtrend_rebound",
    "verdict": "暗线",
    "level_quad": "info",
-   "flow_yi": 2.25,
-   "flow_pct": 100.0,
-   "flow_streak": 4,
-   "news_count": 2,
-   "news_per_day": 1.0,
+   "flow_yi": 31.22,
+   "flow_pct": 96.7,
+   "flow_streak": 0,
+   "news_count": 6,
+   "news_per_day": 3.0,
    "hot": false,
    "tech": {
-    "as_of": "2026-12-23",
-    "close": 2090.72,
+    "as_of": "2026-12-24",
+    "close": 5891.7,
     "vol_stale": false,
-    "vol_asof": "2026-12-23",
+    "vol_asof": "2026-12-24",
     "ema_score": 2,
     "ema_groups": [
      true,
@@ -158,15 +225,906 @@
     "ema_perfect": false,
     "ma_bullish": false,
     "above_ema20": true,
-    "ema20": 2065.61,
-    "ema60": 2066.74,
+    "ema20": 5755.28,
+    "ema60": 5908.63,
+    "hi60": 6432.87,
+    "lo60": 5202.52,
+    "range_pos": 56.0,
+    "dd_from_hi60": -8.4,
+    "vol_ratio_20": 1.04,
+    "vol_ratio_5": 1.03,
+    "chg_pct": 2.26,
+    "vol_price_state": "平量整理",
+    "vol_price_level": "mute",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 5908.63,
+      "src": "上方EMA60"
+     },
+     {
+      "price": 5949.08,
+      "src": "近20日高点"
+     },
+     {
+      "price": 6432.87,
+      "src": "近60日高点"
+     }
+    ],
+    "support": [
+     {
+      "price": 5817.69,
+      "src": "斐波50%"
+     },
+     {
+      "price": 5755.28,
+      "src": "EMA20支撑"
+     },
+     {
+      "price": 5672.51,
+      "src": "斐波38.2%"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "电子",
+   "level": "L2",
+   "why": "技术面降档：破位（收盘 < EMA20 6351.85，EMA 0/7）",
+   "trend": "downtrend",
+   "verdict": "共振",
+   "level_quad": "ok",
+   "flow_yi": 19.64,
+   "flow_pct": 93.3,
+   "flow_streak": 0,
+   "news_count": 26,
+   "news_per_day": 13.0,
+   "hot": true,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 6046.4,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 6351.85,
+    "ema60": 6933.23,
+    "hi60": 9251.65,
+    "lo60": 5589.77,
+    "range_pos": 12.5,
+    "dd_from_hi60": -34.6,
+    "vol_ratio_20": 0.68,
+    "vol_ratio_5": 0.82,
+    "chg_pct": 1.11,
+    "vol_price_state": "缩量上涨·动能衰减",
+    "vol_price_level": "warn",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 6351.85,
+      "src": "上方EMA20"
+     },
+     {
+      "price": 6874.31,
+      "src": "近20日高点"
+     },
+     {
+      "price": 6933.23,
+      "src": "上方EMA60"
+     }
+    ],
+    "support": [
+     {
+      "price": 5589.77,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "医药生物",
+   "level": "L2",
+   "why": "技术面降档：破位（收盘 < EMA20 7253.71，EMA 0/7）",
+   "trend": "downtrend",
+   "verdict": "暗线",
+   "level_quad": "info",
+   "flow_yi": 4.9,
+   "flow_pct": 86.7,
+   "flow_streak": 0,
+   "news_count": 8,
+   "news_per_day": 4.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 7237.0,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 7253.71,
+    "ema60": 7399.92,
+    "hi60": 8082.3,
+    "lo60": 6786.07,
+    "range_pos": 34.8,
+    "dd_from_hi60": -10.5,
+    "vol_ratio_20": 0.83,
+    "vol_ratio_5": 0.95,
+    "chg_pct": 0.52,
+    "vol_price_state": "平量整理",
+    "vol_price_level": "mute",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 7253.71,
+      "src": "上方EMA20"
+     },
+     {
+      "price": 7360.6,
+      "src": "近20日高点"
+     },
+     {
+      "price": 7399.92,
+      "src": "上方EMA60"
+     }
+    ],
+    "support": [
+     {
+      "price": 6786.07,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "传媒",
+   "level": "L2",
+   "why": "技术面降档：破位（收盘 < EMA20 629.7，EMA 0/7）",
+   "trend": "downtrend",
+   "verdict": "暗线",
+   "level_quad": "info",
+   "flow_yi": 2.28,
+   "flow_pct": 83.3,
+   "flow_streak": 0,
+   "news_count": 7,
+   "news_per_day": 3.5,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 621.82,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 629.7,
+    "ema60": 652.14,
+    "hi60": 741.26,
+    "lo60": 587.69,
+    "range_pos": 22.2,
+    "dd_from_hi60": -16.1,
+    "vol_ratio_20": 0.63,
+    "vol_ratio_5": 0.8,
+    "chg_pct": 0.42,
+    "vol_price_state": "缩量上涨·动能衰减",
+    "vol_price_level": "warn",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 629.7,
+      "src": "上方EMA20"
+     },
+     {
+      "price": 646.35,
+      "src": "斐波38.2%"
+     },
+     {
+      "price": 652.14,
+      "src": "上方EMA60"
+     }
+    ],
+    "support": [
+     {
+      "price": 587.69,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "美容护理",
+   "level": "L2",
+   "why": "技术面降档：破位（收盘 < EMA20 3130.99，EMA 0/7）",
+   "trend": "downtrend",
+   "verdict": "暗线",
+   "level_quad": "info",
+   "flow_yi": 1.48,
+   "flow_pct": 80.0,
+   "flow_streak": 0,
+   "news_count": 0,
+   "news_per_day": 0.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 3055.29,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 3130.99,
+    "ema60": 3230.7,
+    "hi60": 3543.1,
+    "lo60": 2870.36,
+    "range_pos": 27.5,
+    "dd_from_hi60": -13.8,
+    "vol_ratio_20": 0.62,
+    "vol_ratio_5": 0.76,
+    "chg_pct": -0.42,
+    "vol_price_state": "缩量回调·洗盘观察",
+    "vol_price_level": "info",
+    "vol_price_diverge": false,
+    "flow_aligned": false,
+    "resistance": [
+     {
+      "price": 3127.35,
+      "src": "斐波38.2%"
+     },
+     {
+      "price": 3206.73,
+      "src": "斐波50%"
+     },
+     {
+      "price": 3230.7,
+      "src": "上方EMA60"
+     }
+    ],
+    "support": [
+     {
+      "price": 2870.36,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "轻工制造",
+   "level": "L2",
+   "why": "技术面降档：破位（收盘 < EMA20 1849.23，EMA 0/7）",
+   "trend": "downtrend",
+   "verdict": "暗线",
+   "level_quad": "info",
+   "flow_yi": 1.29,
+   "flow_pct": 76.7,
+   "flow_streak": 0,
+   "news_count": 0,
+   "news_per_day": 0.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 1841.99,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 1849.23,
+    "ema60": 1909.94,
+    "hi60": 2147.99,
+    "lo60": 1694.25,
+    "range_pos": 32.6,
+    "dd_from_hi60": -14.2,
+    "vol_ratio_20": 0.74,
+    "vol_ratio_5": 0.75,
+    "chg_pct": 0.13,
+    "vol_price_state": "缩量上涨·动能衰减",
+    "vol_price_level": "warn",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 1849.23,
+      "src": "上方EMA20"
+     },
+     {
+      "price": 1867.58,
+      "src": "斐波38.2%"
+     },
+     {
+      "price": 1901.25,
+      "src": "近20日高点"
+     }
+    ],
+    "support": [
+     {
+      "price": 1694.25,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "钢铁",
+   "level": "L2",
+   "why": "技术面降档：破位（收盘 < EMA20 1901.56，EMA 0/7）",
+   "trend": "downtrend",
+   "verdict": "暗线",
+   "level_quad": "info",
+   "flow_yi": 0.14,
+   "flow_pct": 73.3,
+   "flow_streak": 0,
+   "news_count": 3,
+   "news_per_day": 1.5,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 1858.34,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 1901.56,
+    "ema60": 1990.4,
+    "hi60": 2178.07,
+    "lo60": 1822.93,
+    "range_pos": 10.0,
+    "dd_from_hi60": -14.7,
+    "vol_ratio_20": 1.64,
+    "vol_ratio_5": 1.81,
+    "chg_pct": 0.02,
+    "vol_price_state": "放量上涨·健康推进",
+    "vol_price_level": "up",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 1901.56,
+      "src": "上方EMA20"
+     },
+     {
+      "price": 1936.95,
+      "src": "近20日高点"
+     },
+     {
+      "price": 1958.59,
+      "src": "斐波38.2%"
+     }
+    ],
+    "support": [
+     {
+      "price": 1822.93,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "家用电器",
+   "level": "L1",
+   "why": "双冷·资金净流出",
+   "trend": "downtrend_rebound",
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -19.23,
+   "flow_pct": 0.0,
+   "flow_streak": 0,
+   "news_count": 0,
+   "news_per_day": 0.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 8982.49,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 4,
+    "ema_groups": [
+     false,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": true,
+    "ema20": 8913.75,
+    "ema60": 8733.31,
+    "hi60": 9201.92,
+    "lo60": 8157.37,
+    "range_pos": 79.0,
+    "dd_from_hi60": -2.4,
+    "vol_ratio_20": 0.76,
+    "vol_ratio_5": 0.9,
+    "chg_pct": -0.09,
+    "vol_price_state": "平量整理",
+    "vol_price_level": "mute",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 9201.92,
+      "src": "近20日高点"
+     },
+     {
+      "price": 9847.45,
+      "src": "斐波161.8%延伸"
+     }
+    ],
+    "support": [
+     {
+      "price": 8913.75,
+      "src": "EMA20支撑"
+     },
+     {
+      "price": 8802.9,
+      "src": "斐波61.8%"
+     },
+     {
+      "price": 8733.31,
+      "src": "EMA60支撑"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "电力设备",
+   "level": "L1",
+   "why": "双冷·资金净流出",
+   "trend": "downtrend",
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -18.44,
+   "flow_pct": 3.3,
+   "flow_streak": 0,
+   "news_count": 9,
+   "news_per_day": 4.5,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 6550.47,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 6722.21,
+    "ema60": 7350.78,
+    "hi60": 8698.02,
+    "lo60": 6200.47,
+    "range_pos": 14.0,
+    "dd_from_hi60": -24.7,
+    "vol_ratio_20": 0.82,
+    "vol_ratio_5": 0.88,
+    "chg_pct": -0.03,
+    "vol_price_state": "缩量回调·洗盘观察",
+    "vol_price_level": "info",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 6722.21,
+      "src": "上方EMA20"
+     },
+     {
+      "price": 6934.48,
+      "src": "近20日高点"
+     },
+     {
+      "price": 7154.53,
+      "src": "斐波38.2%"
+     }
+    ],
+    "support": [
+     {
+      "price": 6200.47,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "有色金属",
+   "level": "L1",
+   "why": "双冷·资金净流出",
+   "trend": "downtrend",
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -9.94,
+   "flow_pct": 6.7,
+   "flow_streak": 0,
+   "news_count": 10,
+   "news_per_day": 5.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 6020.84,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 6134.36,
+    "ema60": 6670.17,
+    "hi60": 8134.16,
+    "lo60": 5544.27,
+    "range_pos": 18.4,
+    "dd_from_hi60": -26.0,
+    "vol_ratio_20": 0.85,
+    "vol_ratio_5": 1.05,
+    "chg_pct": -0.02,
+    "vol_price_state": "平量整理",
+    "vol_price_level": "mute",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 6134.36,
+      "src": "上方EMA20"
+     },
+     {
+      "price": 6227.56,
+      "src": "近20日高点"
+     },
+     {
+      "price": 6533.61,
+      "src": "斐波38.2%"
+     }
+    ],
+    "support": [
+     {
+      "price": 5544.27,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "食品饮料",
+   "level": "L1",
+   "why": "双冷·资金净流出",
+   "trend": "downtrend_rebound",
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -9.46,
+   "flow_pct": 10.0,
+   "flow_streak": 0,
+   "news_count": 8,
+   "news_per_day": 4.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 15415.17,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 4,
+    "ema_groups": [
+     false,
+     true,
+     true,
+     true,
+     true,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": true,
+    "ema20": 15289.84,
+    "ema60": 14743.38,
+    "hi60": 15991.26,
+    "lo60": 13347.07,
+    "range_pos": 78.2,
+    "dd_from_hi60": -3.6,
+    "vol_ratio_20": 0.76,
+    "vol_ratio_5": 0.94,
+    "chg_pct": -0.74,
+    "vol_price_state": "平量整理",
+    "vol_price_level": "mute",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 15991.26,
+      "src": "近20日高点"
+     },
+     {
+      "price": 17625.37,
+      "src": "斐波161.8%延伸"
+     }
+    ],
+    "support": [
+     {
+      "price": 15289.84,
+      "src": "EMA20支撑"
+     },
+     {
+      "price": 14981.18,
+      "src": "斐波61.8%"
+     },
+     {
+      "price": 14743.38,
+      "src": "EMA60支撑"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "银行",
+   "level": "L1",
+   "why": "背离·资金净流出",
+   "trend": "uptrend",
+   "verdict": "背离",
+   "level_quad": "warn",
+   "flow_yi": -8.2,
+   "flow_pct": 13.3,
+   "flow_streak": 0,
+   "news_count": 18,
+   "news_per_day": 9.0,
+   "hot": true,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 4458.97,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 7,
+    "ema_groups": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "ema_strong": true,
+    "ema_perfect": true,
+    "ma_bullish": false,
+    "above_ema20": true,
+    "ema20": 4419.46,
+    "ema60": 4340.21,
+    "hi60": 4591.0,
+    "lo60": 4111.16,
+    "range_pos": 72.5,
+    "dd_from_hi60": -2.9,
+    "vol_ratio_20": 0.74,
+    "vol_ratio_5": 0.92,
+    "chg_pct": -0.26,
+    "vol_price_state": "平量整理",
+    "vol_price_level": "mute",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 4591.0,
+      "src": "近20日高点"
+     },
+     {
+      "price": 4887.54,
+      "src": "斐波161.8%延伸"
+     }
+    ],
+    "support": [
+     {
+      "price": 4419.46,
+      "src": "EMA20支撑"
+     },
+     {
+      "price": 4351.08,
+      "src": "斐波50%"
+     },
+     {
+      "price": 4323.77,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "农林牧渔",
+   "level": "L1",
+   "why": "双冷·资金净流出",
+   "trend": "downtrend",
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -7.47,
+   "flow_pct": 16.7,
+   "flow_streak": 0,
+   "news_count": 2,
+   "news_per_day": 1.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 2479.46,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 2512.39,
+    "ema60": 2515.5,
+    "hi60": 2636.33,
+    "lo60": 2382.0,
+    "range_pos": 38.3,
+    "dd_from_hi60": -6.0,
+    "vol_ratio_20": 0.8,
+    "vol_ratio_5": 1.0,
+    "chg_pct": -0.8,
+    "vol_price_state": "平量整理",
+    "vol_price_level": "mute",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 2509.16,
+      "src": "斐波50%"
+     },
+     {
+      "price": 2539.18,
+      "src": "斐波61.8%"
+     },
+     {
+      "price": 2613.55,
+      "src": "近20日高点"
+     }
+    ],
+    "support": [
+     {
+      "price": 2389.22,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "交通运输",
+   "level": "L1",
+   "why": "双冷·资金净流出",
+   "trend": "downtrend_rebound",
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -7.34,
+   "flow_pct": 20.0,
+   "flow_streak": 0,
+   "news_count": 0,
+   "news_per_day": 0.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 2087.62,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 3,
+    "ema_groups": [
+     true,
+     true,
+     true,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": true,
+    "ema20": 2067.71,
+    "ema60": 2067.42,
     "hi60": 2139.07,
     "lo60": 1967.83,
-    "range_pos": 71.8,
-    "dd_from_hi60": -2.3,
-    "vol_ratio_20": 0.89,
-    "vol_ratio_5": 1.06,
-    "chg_pct": 0.36,
+    "range_pos": 70.0,
+    "dd_from_hi60": -2.4,
+    "vol_ratio_20": 0.78,
+    "vol_ratio_5": 0.91,
+    "chg_pct": -0.15,
     "vol_price_state": "平量整理",
     "vol_price_level": "mute",
     "vol_price_diverge": false,
@@ -202,157 +1160,23 @@
    }
   },
   {
-   "sector": "美容护理",
-   "level": "L2",
-   "why": "技术面降档：破位（收盘 < EMA20 3138.96，EMA 0/7）",
-   "trend": "downtrend",
-   "verdict": "暗线",
-   "level_quad": "info",
-   "flow_yi": 1.75,
-   "flow_pct": 93.3,
-   "flow_streak": 20,
-   "news_count": 0,
-   "news_per_day": 0.0,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 3068.09,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 3138.96,
-    "ema60": 3236.65,
-    "hi60": 3543.1,
-    "lo60": 2870.36,
-    "range_pos": 29.4,
-    "dd_from_hi60": -13.4,
-    "vol_ratio_20": 0.73,
-    "vol_ratio_5": 0.81,
-    "chg_pct": -1.75,
-    "vol_price_state": "缩量回调·洗盘观察",
-    "vol_price_level": "info",
-    "vol_price_diverge": false,
-    "flow_aligned": false,
-    "resistance": [
-     {
-      "price": 3127.35,
-      "src": "斐波38.2%"
-     },
-     {
-      "price": 3206.73,
-      "src": "斐波50%"
-     },
-     {
-      "price": 3236.65,
-      "src": "上方EMA60"
-     }
-    ],
-    "support": [
-     {
-      "price": 2870.36,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "医药生物",
-   "level": "L2",
-   "why": "技术面降档：破位（收盘 < EMA20 7255.47，EMA 0/7）",
-   "trend": "downtrend",
-   "verdict": "暗线",
-   "level_quad": "info",
-   "flow_yi": 0.04,
-   "flow_pct": 90.0,
-   "flow_streak": 1,
-   "news_count": 8,
-   "news_per_day": 4.0,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 7199.69,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 7255.47,
-    "ema60": 7405.44,
-    "hi60": 8082.3,
-    "lo60": 6786.07,
-    "range_pos": 31.9,
-    "dd_from_hi60": -10.9,
-    "vol_ratio_20": 0.88,
-    "vol_ratio_5": 1.03,
-    "chg_pct": -1.12,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": false,
-    "resistance": [
-     {
-      "price": 7255.47,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 7360.6,
-      "src": "近20日高点"
-     },
-     {
-      "price": 7405.44,
-      "src": "上方EMA60"
-     }
-    ],
-    "support": [
-     {
-      "price": 6786.07,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "电子",
+   "sector": "国防军工",
    "level": "L1",
    "why": "背离·资金净流出",
    "trend": "downtrend",
    "verdict": "背离",
    "level_quad": "warn",
-   "flow_yi": -120.74,
-   "flow_pct": 0.0,
+   "flow_yi": -6.51,
+   "flow_pct": 23.3,
    "flow_streak": 0,
-   "news_count": 72,
-   "news_per_day": 36.0,
+   "news_count": 20,
+   "news_per_day": 10.0,
    "hot": true,
    "tech": {
-    "as_of": "2026-12-23",
-    "close": 5980.29,
+    "as_of": "2026-12-24",
+    "close": 1380.52,
     "vol_stale": false,
-    "vol_asof": "2026-12-23",
+    "vol_asof": "2026-12-24",
     "ema_score": 0,
     "ema_groups": [
      false,
@@ -367,36 +1191,36 @@
     "ema_perfect": false,
     "ma_bullish": false,
     "above_ema20": false,
-    "ema20": 6384.01,
-    "ema60": 6963.29,
-    "hi60": 9251.65,
-    "lo60": 5589.77,
-    "range_pos": 10.7,
-    "dd_from_hi60": -35.4,
-    "vol_ratio_20": 0.82,
-    "vol_ratio_5": 0.97,
-    "chg_pct": -3.13,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
+    "ema20": 1412.56,
+    "ema60": 1486.38,
+    "hi60": 1725.15,
+    "lo60": 1288.63,
+    "range_pos": 21.1,
+    "dd_from_hi60": -20.0,
+    "vol_ratio_20": 0.71,
+    "vol_ratio_5": 0.85,
+    "chg_pct": -0.2,
+    "vol_price_state": "缩量回调·洗盘观察",
+    "vol_price_level": "info",
     "vol_price_diverge": false,
     "flow_aligned": true,
     "resistance": [
      {
-      "price": 6384.01,
+      "price": 1412.56,
       "src": "上方EMA20"
      },
      {
-      "price": 6874.31,
-      "src": "近20日高点"
+      "price": 1455.38,
+      "src": "斐波38.2%"
      },
      {
-      "price": 6963.29,
-      "src": "上方EMA60"
+      "price": 1475.09,
+      "src": "近20日高点"
      }
     ],
     "support": [
      {
-      "price": 5589.77,
+      "price": 1288.63,
       "src": "近20日低点"
      }
     ]
@@ -405,21 +1229,21 @@
   {
    "sector": "通信",
    "level": "L1",
-   "why": "背离·资金净流出",
+   "why": "双冷·资金净流出",
    "trend": "downtrend",
-   "verdict": "背离",
-   "level_quad": "warn",
-   "flow_yi": -79.39,
-   "flow_pct": 3.3,
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -5.24,
+   "flow_pct": 26.7,
    "flow_streak": 0,
-   "news_count": 18,
-   "news_per_day": 9.0,
-   "hot": true,
+   "news_count": 8,
+   "news_per_day": 4.0,
+   "hot": false,
    "tech": {
-    "as_of": "2026-12-23",
-    "close": 4146.04,
+    "as_of": "2026-12-24",
+    "close": 4159.74,
     "vol_stale": false,
-    "vol_asof": "2026-12-23",
+    "vol_asof": "2026-12-24",
     "ema_score": 0,
     "ema_groups": [
      false,
@@ -434,22 +1258,22 @@
     "ema_perfect": false,
     "ma_bullish": false,
     "above_ema20": false,
-    "ema20": 4540.79,
-    "ema60": 5255.53,
+    "ema20": 4504.5,
+    "ema60": 5219.6,
     "hi60": 7879.6,
     "lo60": 4042.46,
-    "range_pos": 2.7,
-    "dd_from_hi60": -47.4,
-    "vol_ratio_20": 0.96,
-    "vol_ratio_5": 1.02,
-    "chg_pct": -3.98,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
+    "range_pos": 3.1,
+    "dd_from_hi60": -47.2,
+    "vol_ratio_20": 0.78,
+    "vol_ratio_5": 0.81,
+    "chg_pct": 0.33,
+    "vol_price_state": "缩量上涨·动能衰减",
+    "vol_price_level": "warn",
     "vol_price_diverge": false,
-    "flow_aligned": true,
+    "flow_aligned": false,
     "resistance": [
      {
-      "price": 4540.79,
+      "price": 4504.5,
       "src": "上方EMA20"
      },
      {
@@ -457,7 +1281,7 @@
       "src": "近20日高点"
      },
      {
-      "price": 5255.53,
+      "price": 5219.6,
       "src": "上方EMA60"
      }
     ],
@@ -474,365 +1298,94 @@
    }
   },
   {
-   "sector": "计算机",
-   "level": "L1",
-   "why": "背离·资金净流出",
-   "trend": "downtrend",
-   "verdict": "背离",
-   "level_quad": "warn",
-   "flow_yi": -45.07,
-   "flow_pct": 6.7,
-   "flow_streak": 0,
-   "news_count": 54,
-   "news_per_day": 27.0,
-   "hot": true,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 3956.17,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 1,
-    "ema_groups": [
-     false,
-     true,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 3994.86,
-    "ema60": 4072.61,
-    "hi60": 4475.09,
-    "lo60": 3446.51,
-    "range_pos": 49.5,
-    "dd_from_hi60": -11.6,
-    "vol_ratio_20": 0.92,
-    "vol_ratio_5": 0.93,
-    "chg_pct": -2.4,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 3994.86,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 4072.61,
-      "src": "上方EMA60"
-     },
-     {
-      "price": 4218.75,
-      "src": "近20日高点"
-     }
-    ],
-    "support": [
-     {
-      "price": 3839.43,
-      "src": "斐波38.2%"
-     },
-     {
-      "price": 3446.51,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "机械设备",
+   "sector": "煤炭",
    "level": "L1",
    "why": "双冷·资金净流出",
-   "trend": "downtrend",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -37.8,
-   "flow_pct": 10.0,
-   "flow_streak": 0,
-   "news_count": 12,
-   "news_per_day": 6.0,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 1743.72,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 1785.11,
-    "ema60": 1884.36,
-    "hi60": 2251.17,
-    "lo60": 1561.89,
-    "range_pos": 26.4,
-    "dd_from_hi60": -22.5,
-    "vol_ratio_20": 0.96,
-    "vol_ratio_5": 1.03,
-    "chg_pct": -2.5,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 1785.11,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 1825.19,
-      "src": "斐波38.2%"
-     },
-     {
-      "price": 1856.34,
-      "src": "近20日高点"
-     }
-    ],
-    "support": [
-     {
-      "price": 1561.89,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "电力设备",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -22.28,
-   "flow_pct": 13.3,
-   "flow_streak": 0,
-   "news_count": 13,
-   "news_per_day": 6.5,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 6552.42,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 6740.29,
-    "ema60": 7377.9,
-    "hi60": 8720.11,
-    "lo60": 6200.47,
-    "range_pos": 14.0,
-    "dd_from_hi60": -24.9,
-    "vol_ratio_20": 0.92,
-    "vol_ratio_5": 0.97,
-    "chg_pct": -1.62,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 6740.29,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 6934.48,
-      "src": "近20日高点"
-     },
-     {
-      "price": 7162.97,
-      "src": "斐波38.2%"
-     }
-    ],
-    "support": [
-     {
-      "price": 6200.47,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "汽车",
-   "level": "L1",
-   "why": "背离·资金净流出",
    "trend": "downtrend_rebound",
-   "verdict": "背离",
-   "level_quad": "warn",
-   "flow_yi": -22.04,
-   "flow_pct": 16.7,
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -4.65,
+   "flow_pct": 30.0,
    "flow_streak": 0,
-   "news_count": 27,
-   "news_per_day": 13.5,
-   "hot": true,
+   "news_count": 4,
+   "news_per_day": 2.0,
+   "hot": false,
    "tech": {
-    "as_of": "2026-12-23",
-    "close": 5761.71,
+    "as_of": "2026-12-24",
+    "close": 3256.07,
     "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 2,
+    "vol_asof": "2026-12-24",
+    "ema_score": 4,
     "ema_groups": [
      true,
      true,
      false,
      false,
      false,
-     false,
-     false
+     true,
+     true
     ],
     "ema_strong": false,
     "ema_perfect": false,
     "ma_bullish": false,
     "above_ema20": true,
-    "ema20": 5740.92,
-    "ema60": 5909.19,
-    "hi60": 6432.87,
-    "lo60": 5202.52,
-    "range_pos": 45.4,
-    "dd_from_hi60": -10.4,
-    "vol_ratio_20": 0.99,
-    "vol_ratio_5": 0.97,
-    "chg_pct": -1.78,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 5817.69,
-      "src": "斐波50%"
-     },
-     {
-      "price": 5909.19,
-      "src": "上方EMA60"
-     },
-     {
-      "price": 5943.9,
-      "src": "近20日高点"
-     }
-    ],
-    "support": [
-     {
-      "price": 5740.92,
-      "src": "EMA20支撑"
-     },
-     {
-      "price": 5672.51,
-      "src": "斐波38.2%"
-     },
-     {
-      "price": 5202.52,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "公用事业",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -16.93,
-   "flow_pct": 20.0,
-   "flow_streak": 0,
-   "news_count": 6,
-   "news_per_day": 3.0,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 2361.51,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 2390.9,
-    "ema60": 2420.69,
-    "hi60": 2519.32,
-    "lo60": 2356.92,
-    "range_pos": 2.8,
-    "dd_from_hi60": -6.3,
-    "vol_ratio_20": 0.85,
-    "vol_ratio_5": 0.86,
-    "chg_pct": -0.46,
+    "ema20": 3252.31,
+    "ema60": 3263.45,
+    "hi60": 3479.19,
+    "lo60": 3102.11,
+    "range_pos": 40.8,
+    "dd_from_hi60": -6.4,
+    "vol_ratio_20": 0.68,
+    "vol_ratio_5": 0.88,
+    "chg_pct": -1.65,
     "vol_price_state": "缩量回调·洗盘观察",
     "vol_price_level": "info",
     "vol_price_diverge": false,
     "flow_aligned": true,
     "resistance": [
      {
-      "price": 2390.9,
-      "src": "上方EMA20"
+      "price": 3263.45,
+      "src": "上方EMA60"
      },
      {
-      "price": 2418.96,
+      "price": 3290.65,
+      "src": "斐波50%"
+     },
+     {
+      "price": 3335.15,
+      "src": "斐波61.8%"
+     }
+    ],
+    "support": [
+     {
+      "price": 3246.15,
       "src": "斐波38.2%"
      },
      {
-      "price": 2431.66,
-      "src": "近20日高点"
+      "price": 3102.11,
+      "src": "近20日低点"
      }
-    ],
-    "support": []
+    ]
    }
   },
   {
-   "sector": "传媒",
+   "sector": "社会服务",
    "level": "L1",
-   "why": "背离·资金净流出",
+   "why": "双冷·资金净流出",
    "trend": "downtrend",
-   "verdict": "背离",
-   "level_quad": "warn",
-   "flow_yi": -12.32,
-   "flow_pct": 23.3,
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -3.64,
+   "flow_pct": 33.3,
    "flow_streak": 0,
-   "news_count": 17,
-   "news_per_day": 8.5,
-   "hot": true,
+   "news_count": 0,
+   "news_per_day": 0.0,
+   "hot": false,
    "tech": {
-    "as_of": "2026-12-23",
-    "close": 619.19,
+    "as_of": "2026-12-24",
+    "close": 6599.36,
     "vol_stale": false,
-    "vol_asof": "2026-12-23",
+    "vol_asof": "2026-12-24",
     "ema_score": 0,
     "ema_groups": [
      false,
@@ -847,14 +1400,81 @@
     "ema_perfect": false,
     "ma_bullish": false,
     "above_ema20": false,
-    "ema20": 630.53,
-    "ema60": 653.17,
-    "hi60": 741.26,
-    "lo60": 587.69,
-    "range_pos": 20.5,
-    "dd_from_hi60": -16.5,
-    "vol_ratio_20": 0.67,
-    "vol_ratio_5": 0.86,
+    "ema20": 6746.65,
+    "ema60": 6881.72,
+    "hi60": 7561.55,
+    "lo60": 6098.94,
+    "range_pos": 34.2,
+    "dd_from_hi60": -12.7,
+    "vol_ratio_20": 0.81,
+    "vol_ratio_5": 0.83,
+    "chg_pct": -0.73,
+    "vol_price_state": "缩量回调·洗盘观察",
+    "vol_price_level": "info",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 6657.66,
+      "src": "斐波38.2%"
+     },
+     {
+      "price": 6746.65,
+      "src": "上方EMA20"
+     },
+     {
+      "price": 6830.24,
+      "src": "斐波50%"
+     }
+    ],
+    "support": [
+     {
+      "price": 6098.94,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "商贸零售",
+   "level": "L1",
+   "why": "双冷·资金净流出",
+   "trend": "downtrend",
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -3.57,
+   "flow_pct": 36.7,
+   "flow_streak": 0,
+   "news_count": 0,
+   "news_per_day": 0.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 1579.72,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 1627.1,
+    "ema60": 1679.1,
+    "hi60": 1835.72,
+    "lo60": 1516.16,
+    "range_pos": 19.9,
+    "dd_from_hi60": -13.9,
+    "vol_ratio_20": 0.6,
+    "vol_ratio_5": 0.83,
     "chg_pct": -0.92,
     "vol_price_state": "缩量回调·洗盘观察",
     "vol_price_level": "info",
@@ -862,44 +1482,44 @@
     "flow_aligned": true,
     "resistance": [
      {
-      "price": 630.53,
+      "price": 1627.1,
       "src": "上方EMA20"
      },
      {
-      "price": 646.35,
+      "price": 1638.23,
       "src": "斐波38.2%"
      },
      {
-      "price": 653.17,
-      "src": "上方EMA60"
+      "price": 1675.94,
+      "src": "斐波50%"
      }
     ],
     "support": [
      {
-      "price": 587.69,
+      "price": 1516.16,
       "src": "近20日低点"
      }
     ]
    }
   },
   {
-   "sector": "有色金属",
+   "sector": "房地产",
    "level": "L1",
-   "why": "背离·资金净流出",
+   "why": "双冷·资金净流出",
    "trend": "downtrend",
-   "verdict": "背离",
-   "level_quad": "warn",
-   "flow_yi": -10.78,
-   "flow_pct": 26.7,
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -3.4,
+   "flow_pct": 40.0,
    "flow_streak": 0,
-   "news_count": 34,
-   "news_per_day": 17.0,
-   "hot": true,
+   "news_count": 4,
+   "news_per_day": 2.0,
+   "hot": false,
    "tech": {
-    "as_of": "2026-12-23",
-    "close": 6021.76,
+    "as_of": "2026-12-24",
+    "close": 1552.08,
     "vol_stale": false,
-    "vol_asof": "2026-12-23",
+    "vol_asof": "2026-12-24",
     "ema_score": 0,
     "ema_groups": [
      false,
@@ -914,36 +1534,36 @@
     "ema_perfect": false,
     "ma_bullish": false,
     "above_ema20": false,
-    "ema20": 6146.31,
-    "ema60": 6692.18,
-    "hi60": 8134.16,
-    "lo60": 5544.27,
-    "range_pos": 18.4,
-    "dd_from_hi60": -26.0,
-    "vol_ratio_20": 0.92,
-    "vol_ratio_5": 1.19,
-    "chg_pct": -1.21,
-    "vol_price_state": "放量下跌·派发嫌疑",
-    "vol_price_level": "down",
+    "ema20": 1621.99,
+    "ema60": 1715.12,
+    "hi60": 2046.13,
+    "lo60": 1506.61,
+    "range_pos": 8.4,
+    "dd_from_hi60": -24.1,
+    "vol_ratio_20": 1.03,
+    "vol_ratio_5": 1.0,
+    "chg_pct": -0.57,
+    "vol_price_state": "平量整理",
+    "vol_price_level": "mute",
     "vol_price_diverge": false,
     "flow_aligned": true,
     "resistance": [
      {
-      "price": 6146.31,
+      "price": 1621.99,
       "src": "上方EMA20"
      },
      {
-      "price": 6227.56,
+      "price": 1678.76,
       "src": "近20日高点"
      },
      {
-      "price": 6533.61,
+      "price": 1712.71,
       "src": "斐波38.2%"
      }
     ],
     "support": [
      {
-      "price": 5544.27,
+      "price": 1506.61,
       "src": "近20日低点"
      }
     ]
@@ -952,21 +1572,21 @@
   {
    "sector": "非银金融",
    "level": "L1",
-   "why": "背离·资金净流出",
+   "why": "双冷·资金净流出",
    "trend": "downtrend",
-   "verdict": "背离",
-   "level_quad": "warn",
-   "flow_yi": -10.19,
-   "flow_pct": 30.0,
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -2.73,
+   "flow_pct": 43.3,
    "flow_streak": 0,
-   "news_count": 16,
-   "news_per_day": 8.0,
-   "hot": true,
+   "news_count": 6,
+   "news_per_day": 3.0,
+   "hot": false,
    "tech": {
-    "as_of": "2026-12-23",
-    "close": 1601.86,
+    "as_of": "2026-12-24",
+    "close": 1594.45,
     "vol_stale": false,
-    "vol_asof": "2026-12-23",
+    "vol_asof": "2026-12-24",
     "ema_score": 0,
     "ema_groups": [
      false,
@@ -981,22 +1601,22 @@
     "ema_perfect": false,
     "ma_bullish": false,
     "above_ema20": false,
-    "ema20": 1617.24,
-    "ema60": 1652.48,
+    "ema20": 1615.07,
+    "ema60": 1650.58,
     "hi60": 1749.05,
     "lo60": 1580.37,
-    "range_pos": 12.7,
-    "dd_from_hi60": -8.4,
-    "vol_ratio_20": 0.74,
-    "vol_ratio_5": 1.01,
-    "chg_pct": -0.08,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
+    "range_pos": 8.3,
+    "dd_from_hi60": -8.8,
+    "vol_ratio_20": 0.6,
+    "vol_ratio_5": 0.8,
+    "chg_pct": -0.46,
+    "vol_price_state": "缩量回调·洗盘观察",
+    "vol_price_level": "info",
     "vol_price_diverge": false,
     "flow_aligned": true,
     "resistance": [
      {
-      "price": 1617.24,
+      "price": 1615.07,
       "src": "上方EMA20"
      },
      {
@@ -1023,17 +1643,17 @@
    "trend": "downtrend",
    "verdict": "双冷",
    "level_quad": "mute",
-   "flow_yi": -9.01,
-   "flow_pct": 33.3,
+   "flow_yi": -2.66,
+   "flow_pct": 46.7,
    "flow_streak": 0,
-   "news_count": 7,
-   "news_per_day": 3.5,
+   "news_count": 2,
+   "news_per_day": 1.0,
    "hot": false,
    "tech": {
-    "as_of": "2026-12-23",
-    "close": 3508.45,
+    "as_of": "2026-12-24",
+    "close": 3506.19,
     "vol_stale": false,
-    "vol_asof": "2026-12-23",
+    "vol_asof": "2026-12-24",
     "ema_score": 0,
     "ema_groups": [
      false,
@@ -1048,22 +1668,22 @@
     "ema_perfect": false,
     "ma_bullish": false,
     "above_ema20": false,
-    "ema20": 3569.45,
-    "ema60": 3770.24,
+    "ema20": 3563.42,
+    "ema60": 3761.58,
     "hi60": 4347.74,
     "lo60": 3264.16,
-    "range_pos": 22.5,
-    "dd_from_hi60": -19.3,
-    "vol_ratio_20": 0.79,
-    "vol_ratio_5": 1.03,
-    "chg_pct": -1.56,
+    "range_pos": 22.3,
+    "dd_from_hi60": -19.4,
+    "vol_ratio_20": 0.77,
+    "vol_ratio_5": 0.99,
+    "chg_pct": -0.06,
     "vol_price_state": "平量整理",
     "vol_price_level": "mute",
     "vol_price_diverge": false,
     "flow_aligned": true,
     "resistance": [
      {
-      "price": 3569.45,
+      "price": 3563.42,
       "src": "上方EMA20"
      },
      {
@@ -1071,7 +1691,7 @@
       "src": "近20日高点"
      },
      {
-      "price": 3770.24,
+      "price": 3761.58,
       "src": "上方EMA60"
      }
     ],
@@ -1084,989 +1704,23 @@
    }
   },
   {
-   "sector": "建筑装饰",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -7.26,
-   "flow_pct": 36.7,
-   "flow_streak": 0,
-   "news_count": 0,
-   "news_per_day": 0.0,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 1678.02,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 1712.67,
-    "ema60": 1779.93,
-    "hi60": 1969.0,
-    "lo60": 1601.66,
-    "range_pos": 20.8,
-    "dd_from_hi60": -14.8,
-    "vol_ratio_20": 0.85,
-    "vol_ratio_5": 0.97,
-    "chg_pct": -1.76,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 1712.67,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 1741.98,
-      "src": "斐波38.2%"
-     },
-     {
-      "price": 1779.93,
-      "src": "上方EMA60"
-     }
-    ],
-    "support": [
-     {
-      "price": 1601.66,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "银行",
-   "level": "L1",
-   "why": "背离·资金净流出",
-   "trend": "uptrend",
-   "verdict": "背离",
-   "level_quad": "warn",
-   "flow_yi": -7.15,
-   "flow_pct": 40.0,
-   "flow_streak": 0,
-   "news_count": 16,
-   "news_per_day": 8.0,
-   "hot": true,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 4470.59,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 5,
-    "ema_groups": [
-     false,
-     false,
-     true,
-     true,
-     true,
-     true,
-     true
-    ],
-    "ema_strong": true,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": true,
-    "ema20": 4415.31,
-    "ema60": 4336.19,
-    "hi60": 4591.0,
-    "lo60": 4111.16,
-    "range_pos": 74.9,
-    "dd_from_hi60": -2.6,
-    "vol_ratio_20": 0.85,
-    "vol_ratio_5": 1.09,
-    "chg_pct": 1.34,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": false,
-    "resistance": [
-     {
-      "price": 4591.0,
-      "src": "近20日高点"
-     },
-     {
-      "price": 4887.54,
-      "src": "斐波161.8%延伸"
-     }
-    ],
-    "support": [
-     {
-      "price": 4415.31,
-      "src": "EMA20支撑"
-     },
-     {
-      "price": 4351.08,
-      "src": "斐波50%"
-     },
-     {
-      "price": 4323.77,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "国防军工",
-   "level": "L1",
-   "why": "背离·资金净流出",
-   "trend": "downtrend",
-   "verdict": "背离",
-   "level_quad": "warn",
-   "flow_yi": -7.11,
-   "flow_pct": 43.3,
-   "flow_streak": 0,
-   "news_count": 30,
-   "news_per_day": 15.0,
-   "hot": true,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 1383.33,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 1415.93,
-    "ema60": 1489.97,
-    "hi60": 1725.15,
-    "lo60": 1288.63,
-    "range_pos": 21.7,
-    "dd_from_hi60": -19.8,
-    "vol_ratio_20": 0.79,
-    "vol_ratio_5": 0.99,
-    "chg_pct": -2.29,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 1415.93,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 1455.38,
-      "src": "斐波38.2%"
-     },
-     {
-      "price": 1475.09,
-      "src": "近20日高点"
-     }
-    ],
-    "support": [
-     {
-      "price": 1288.63,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "煤炭",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend_rebound",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -6.78,
-   "flow_pct": 46.7,
-   "flow_streak": 0,
-   "news_count": 3,
-   "news_per_day": 1.5,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 3310.83,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 4,
-    "ema_groups": [
-     true,
-     true,
-     false,
-     false,
-     false,
-     true,
-     true
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": true,
-    "ema20": 3251.91,
-    "ema60": 3263.69,
-    "hi60": 3479.19,
-    "lo60": 3102.11,
-    "range_pos": 55.4,
-    "dd_from_hi60": -4.8,
-    "vol_ratio_20": 0.77,
-    "vol_ratio_5": 0.9,
-    "chg_pct": 0.65,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": false,
-    "resistance": [
-     {
-      "price": 3335.15,
-      "src": "斐波61.8%"
-     },
-     {
-      "price": 3479.19,
-      "src": "近60日高点"
-     },
-     {
-      "price": 3712.23,
-      "src": "斐波161.8%延伸"
-     }
-    ],
-    "support": [
-     {
-      "price": 3290.65,
-      "src": "斐波50%"
-     },
-     {
-      "price": 3263.69,
-      "src": "EMA60支撑"
-     },
-     {
-      "price": 3246.15,
-      "src": "斐波38.2%"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "社会服务",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -5.9,
-   "flow_pct": 51.7,
-   "flow_streak": 0,
-   "news_count": 0,
-   "news_per_day": 0.0,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 6647.98,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 6762.16,
-    "ema60": 6891.29,
-    "hi60": 7569.95,
-    "lo60": 6098.94,
-    "range_pos": 37.3,
-    "dd_from_hi60": -12.2,
-    "vol_ratio_20": 1.05,
-    "vol_ratio_5": 1.08,
-    "chg_pct": -2.12,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 6762.16,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 6834.44,
-      "src": "斐波50%"
-     },
-     {
-      "price": 6891.29,
-      "src": "上方EMA60"
-     }
-    ],
-    "support": [
-     {
-      "price": 6098.94,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "建筑材料",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -5.9,
-   "flow_pct": 51.7,
-   "flow_streak": 0,
-   "news_count": 0,
-   "news_per_day": 0.0,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 4524.44,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 4732.74,
-    "ema60": 5093.06,
-    "hi60": 6324.5,
-    "lo60": 4330.82,
-    "range_pos": 9.7,
-    "dd_from_hi60": -28.5,
-    "vol_ratio_20": 0.79,
-    "vol_ratio_5": 1.07,
-    "chg_pct": -2.16,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 4732.74,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 4899.68,
-      "src": "近20日高点"
-     },
-     {
-      "price": 5092.41,
-      "src": "斐波38.2%"
-     }
-    ],
-    "support": [
-     {
-      "price": 4330.82,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "商贸零售",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -4.07,
-   "flow_pct": 56.7,
-   "flow_streak": 0,
-   "news_count": 0,
-   "news_per_day": 0.0,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 1594.45,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 1632.09,
-    "ema60": 1682.47,
-    "hi60": 1853.71,
-    "lo60": 1516.16,
-    "range_pos": 23.2,
-    "dd_from_hi60": -14.0,
-    "vol_ratio_20": 0.72,
-    "vol_ratio_5": 0.94,
-    "chg_pct": -1.75,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 1632.09,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 1645.1,
-      "src": "斐波38.2%"
-     },
-     {
-      "price": 1682.47,
-      "src": "上方EMA60"
-     }
-    ],
-    "support": [
-     {
-      "price": 1516.16,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "钢铁",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -3.64,
-   "flow_pct": 60.0,
-   "flow_streak": 0,
-   "news_count": 3,
-   "news_per_day": 1.5,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 1857.93,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 1906.1,
-    "ema60": 1994.87,
-    "hi60": 2207.57,
-    "lo60": 1822.93,
-    "range_pos": 9.1,
-    "dd_from_hi60": -15.8,
-    "vol_ratio_20": 1.18,
-    "vol_ratio_5": 1.34,
-    "chg_pct": -1.47,
-    "vol_price_state": "放量下跌·派发嫌疑",
-    "vol_price_level": "down",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 1906.1,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 1936.95,
-      "src": "近20日高点"
-     },
-     {
-      "price": 1969.86,
-      "src": "斐波38.2%"
-     }
-    ],
-    "support": [
-     {
-      "price": 1822.93,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "房地产",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -3.63,
-   "flow_pct": 63.3,
-   "flow_streak": 0,
-   "news_count": 9,
-   "news_per_day": 4.5,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 1560.96,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 1629.35,
-    "ema60": 1720.65,
-    "hi60": 2046.13,
-    "lo60": 1506.61,
-    "range_pos": 10.1,
-    "dd_from_hi60": -23.7,
-    "vol_ratio_20": 1.04,
-    "vol_ratio_5": 1.06,
-    "chg_pct": -2.16,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 1629.35,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 1678.76,
-      "src": "近20日高点"
-     },
-     {
-      "price": 1712.71,
-      "src": "斐波38.2%"
-     }
-    ],
-    "support": [
-     {
-      "price": 1506.61,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "农林牧渔",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -2.04,
-   "flow_pct": 66.7,
-   "flow_streak": 0,
-   "news_count": 5,
-   "news_per_day": 2.5,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 2499.45,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 2515.86,
-    "ema60": 2516.72,
-    "hi60": 2691.11,
-    "lo60": 2382.0,
-    "range_pos": 38.0,
-    "dd_from_hi60": -7.1,
-    "vol_ratio_20": 0.81,
-    "vol_ratio_5": 1.01,
-    "chg_pct": -0.29,
-    "vol_price_state": "平量整理",
-    "vol_price_level": "mute",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 2515.86,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 2536.56,
-      "src": "斐波50%"
-     },
-     {
-      "price": 2573.03,
-      "src": "斐波61.8%"
-     }
-    ],
-    "support": [
-     {
-      "price": 2389.22,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "轻工制造",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -1.0,
-   "flow_pct": 70.0,
-   "flow_streak": 0,
-   "news_count": 0,
-   "news_per_day": 0.0,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 1839.54,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 0,
-    "ema_groups": [
-     false,
-     false,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 1849.99,
-    "ema60": 1912.25,
-    "hi60": 2147.99,
-    "lo60": 1694.25,
-    "range_pos": 32.0,
-    "dd_from_hi60": -14.4,
-    "vol_ratio_20": 0.77,
-    "vol_ratio_5": 0.76,
-    "chg_pct": -0.57,
-    "vol_price_state": "缩量回调·洗盘观察",
-    "vol_price_level": "info",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 1849.99,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 1867.58,
-      "src": "斐波38.2%"
-     },
-     {
-      "price": 1901.25,
-      "src": "近20日高点"
-     }
-    ],
-    "support": [
-     {
-      "price": 1694.25,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "纺织服饰",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -0.82,
-   "flow_pct": 73.3,
-   "flow_streak": 0,
-   "news_count": 0,
-   "news_per_day": 0.0,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 1447.2,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 1,
-    "ema_groups": [
-     false,
-     true,
-     false,
-     false,
-     false,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": false,
-    "ema20": 1451.03,
-    "ema60": 1463.18,
-    "hi60": 1549.1,
-    "lo60": 1324.44,
-    "range_pos": 54.6,
-    "dd_from_hi60": -6.6,
-    "vol_ratio_20": 0.65,
-    "vol_ratio_5": 0.89,
-    "chg_pct": -1.03,
-    "vol_price_state": "缩量回调·洗盘观察",
-    "vol_price_level": "info",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 1451.03,
-      "src": "上方EMA20"
-     },
-     {
-      "price": 1463.18,
-      "src": "上方EMA60"
-     },
-     {
-      "price": 1502.31,
-      "src": "近20日高点"
-     }
-    ],
-    "support": [
-     {
-      "price": 1436.77,
-      "src": "斐波50%"
-     },
-     {
-      "price": 1410.26,
-      "src": "斐波38.2%"
-     },
-     {
-      "price": 1324.44,
-      "src": "近20日低点"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "家用电器",
-   "level": "L1",
-   "why": "双冷·资金净流出",
-   "trend": "downtrend_rebound",
-   "verdict": "双冷",
-   "level_quad": "mute",
-   "flow_yi": -0.5,
-   "flow_pct": 76.7,
-   "flow_streak": 0,
-   "news_count": 1,
-   "news_per_day": 0.5,
-   "hot": false,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 8990.3,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 4,
-    "ema_groups": [
-     false,
-     true,
-     true,
-     true,
-     true,
-     false,
-     false
-    ],
-    "ema_strong": false,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": true,
-    "ema20": 8906.51,
-    "ema60": 8724.86,
-    "hi60": 9201.92,
-    "lo60": 8157.37,
-    "range_pos": 79.7,
-    "dd_from_hi60": -2.3,
-    "vol_ratio_20": 0.74,
-    "vol_ratio_5": 0.87,
-    "chg_pct": -0.18,
-    "vol_price_state": "缩量回调·洗盘观察",
-    "vol_price_level": "info",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 9201.92,
-      "src": "近20日高点"
-     },
-     {
-      "price": 9847.45,
-      "src": "斐波161.8%延伸"
-     }
-    ],
-    "support": [
-     {
-      "price": 8906.51,
-      "src": "EMA20支撑"
-     },
-     {
-      "price": 8802.9,
-      "src": "斐波61.8%"
-     },
-     {
-      "price": 8724.86,
-      "src": "EMA60支撑"
-     }
-    ]
-   }
-  },
-  {
-   "sector": "食品饮料",
-   "level": "L1",
-   "why": "背离·资金净流出",
-   "trend": "uptrend",
-   "verdict": "背离",
-   "level_quad": "warn",
-   "flow_yi": -0.47,
-   "flow_pct": 80.0,
-   "flow_streak": 0,
-   "news_count": 26,
-   "news_per_day": 13.0,
-   "hot": true,
-   "tech": {
-    "as_of": "2026-12-23",
-    "close": 15529.52,
-    "vol_stale": false,
-    "vol_asof": "2026-12-23",
-    "ema_score": 5,
-    "ema_groups": [
-     true,
-     true,
-     true,
-     true,
-     true,
-     false,
-     false
-    ],
-    "ema_strong": true,
-    "ema_perfect": false,
-    "ma_bullish": false,
-    "above_ema20": true,
-    "ema20": 15276.64,
-    "ema60": 14720.61,
-    "hi60": 15991.26,
-    "lo60": 13347.07,
-    "range_pos": 82.5,
-    "dd_from_hi60": -2.9,
-    "vol_ratio_20": 0.91,
-    "vol_ratio_5": 1.14,
-    "chg_pct": -0.24,
-    "vol_price_state": "放量下跌·派发嫌疑",
-    "vol_price_level": "down",
-    "vol_price_diverge": false,
-    "flow_aligned": true,
-    "resistance": [
-     {
-      "price": 15991.26,
-      "src": "近20日高点"
-     },
-     {
-      "price": 17625.37,
-      "src": "斐波161.8%延伸"
-     }
-    ],
-    "support": [
-     {
-      "price": 15276.64,
-      "src": "EMA20支撑"
-     },
-     {
-      "price": 14981.18,
-      "src": "斐波61.8%"
-     },
-     {
-      "price": 14720.61,
-      "src": "EMA60支撑"
-     }
-    ]
-   }
-  },
-  {
    "sector": "环保",
    "level": "L1",
    "why": "双冷·资金净流出",
    "trend": "downtrend",
    "verdict": "双冷",
    "level_quad": "mute",
-   "flow_yi": -0.13,
-   "flow_pct": 83.3,
+   "flow_yi": -2.19,
+   "flow_pct": 50.0,
    "flow_streak": 0,
-   "news_count": 0,
-   "news_per_day": 0.0,
+   "news_count": 1,
+   "news_per_day": 0.5,
    "hot": false,
    "tech": {
-    "as_of": "2026-12-23",
-    "close": 1533.91,
+    "as_of": "2026-12-24",
+    "close": 1533.26,
     "vol_stale": false,
-    "vol_asof": "2026-12-23",
+    "vol_asof": "2026-12-24",
     "ema_score": 0,
     "ema_groups": [
      false,
@@ -2081,22 +1735,22 @@
     "ema_perfect": false,
     "ma_bullish": false,
     "above_ema20": false,
-    "ema20": 1567.54,
-    "ema60": 1665.33,
+    "ema20": 1564.27,
+    "ema60": 1661.0,
     "hi60": 1928.81,
     "lo60": 1446.55,
-    "range_pos": 18.1,
+    "range_pos": 18.0,
     "dd_from_hi60": -20.5,
-    "vol_ratio_20": 0.85,
-    "vol_ratio_5": 1.07,
-    "chg_pct": -1.02,
+    "vol_ratio_20": 0.84,
+    "vol_ratio_5": 1.01,
+    "chg_pct": -0.04,
     "vol_price_state": "平量整理",
     "vol_price_level": "mute",
     "vol_price_diverge": false,
     "flow_aligned": true,
     "resistance": [
      {
-      "price": 1567.54,
+      "price": 1564.27,
       "src": "上方EMA20"
      },
      {
@@ -2117,23 +1771,94 @@
    }
   },
   {
-   "sector": "综合",
+   "sector": "石油石化",
+   "level": "L1",
+   "why": "双冷·资金净流出",
+   "trend": "downtrend_rebound",
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -2.04,
+   "flow_pct": 53.3,
+   "flow_streak": 0,
+   "news_count": 10,
+   "news_per_day": 5.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 2568.16,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 1,
+    "ema_groups": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": true,
+    "ema20": 2562.73,
+    "ema60": 2612.79,
+    "hi60": 2791.56,
+    "lo60": 2471.41,
+    "range_pos": 30.2,
+    "dd_from_hi60": -8.0,
+    "vol_ratio_20": 0.74,
+    "vol_ratio_5": 0.95,
+    "chg_pct": -1.43,
+    "vol_price_state": "平量整理",
+    "vol_price_level": "mute",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 2593.71,
+      "src": "斐波38.2%"
+     },
+     {
+      "price": 2609.99,
+      "src": "近20日高点"
+     },
+     {
+      "price": 2631.48,
+      "src": "斐波50%"
+     }
+    ],
+    "support": [
+     {
+      "price": 2562.73,
+      "src": "EMA20支撑"
+     },
+     {
+      "price": 2471.41,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "建筑材料",
    "level": "L1",
    "why": "双冷·资金净流出",
    "trend": "downtrend",
    "verdict": "双冷",
    "level_quad": "mute",
-   "flow_yi": -0.02,
-   "flow_pct": 86.7,
+   "flow_yi": -1.77,
+   "flow_pct": 56.7,
    "flow_streak": 0,
-   "news_count": 4,
-   "news_per_day": 2.0,
+   "news_count": 0,
+   "news_per_day": 0.0,
    "hot": false,
    "tech": {
-    "as_of": "2026-12-23",
-    "close": 3094.47,
+    "as_of": "2026-12-24",
+    "close": 4495.46,
     "vol_stale": false,
-    "vol_asof": "2026-12-23",
+    "vol_asof": "2026-12-24",
     "ema_score": 0,
     "ema_groups": [
      false,
@@ -2148,22 +1873,223 @@
     "ema_perfect": false,
     "ma_bullish": false,
     "above_ema20": false,
-    "ema20": 3208.56,
-    "ema60": 3513.05,
-    "hi60": 4300.44,
-    "lo60": 2925.09,
-    "range_pos": 12.3,
-    "dd_from_hi60": -28.0,
-    "vol_ratio_20": 0.77,
-    "vol_ratio_5": 1.04,
-    "chg_pct": -1.55,
+    "ema20": 4710.14,
+    "ema60": 5073.46,
+    "hi60": 6324.5,
+    "lo60": 4330.82,
+    "range_pos": 8.3,
+    "dd_from_hi60": -28.9,
+    "vol_ratio_20": 0.81,
+    "vol_ratio_5": 1.07,
+    "chg_pct": -0.64,
     "vol_price_state": "平量整理",
     "vol_price_level": "mute",
     "vol_price_diverge": false,
     "flow_aligned": true,
     "resistance": [
      {
-      "price": 3208.56,
+      "price": 4710.14,
+      "src": "上方EMA20"
+     },
+     {
+      "price": 4899.68,
+      "src": "近20日高点"
+     },
+     {
+      "price": 5073.46,
+      "src": "上方EMA60"
+     }
+    ],
+    "support": [
+     {
+      "price": 4330.82,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "公用事业",
+   "level": "L1",
+   "why": "双冷·资金净流出",
+   "trend": "downtrend",
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -1.49,
+   "flow_pct": 60.0,
+   "flow_streak": 0,
+   "news_count": 4,
+   "news_per_day": 2.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 2360.5,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 2388.01,
+    "ema60": 2418.72,
+    "hi60": 2519.32,
+    "lo60": 2347.66,
+    "range_pos": 7.5,
+    "dd_from_hi60": -6.3,
+    "vol_ratio_20": 0.88,
+    "vol_ratio_5": 0.91,
+    "chg_pct": -0.04,
+    "vol_price_state": "平量整理",
+    "vol_price_level": "mute",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 2388.01,
+      "src": "上方EMA20"
+     },
+     {
+      "price": 2413.23,
+      "src": "斐波38.2%"
+     },
+     {
+      "price": 2431.66,
+      "src": "近20日高点"
+     }
+    ],
+    "support": [
+     {
+      "price": 2347.66,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "建筑装饰",
+   "level": "L1",
+   "why": "双冷·资金净流出",
+   "trend": "downtrend",
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -1.29,
+   "flow_pct": 63.3,
+   "flow_streak": 0,
+   "news_count": 0,
+   "news_per_day": 0.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 1679.36,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 1709.5,
+    "ema60": 1776.63,
+    "hi60": 1969.0,
+    "lo60": 1601.66,
+    "range_pos": 21.2,
+    "dd_from_hi60": -14.7,
+    "vol_ratio_20": 0.77,
+    "vol_ratio_5": 0.87,
+    "chg_pct": 0.08,
+    "vol_price_state": "缩量上涨·动能衰减",
+    "vol_price_level": "warn",
+    "vol_price_diverge": false,
+    "flow_aligned": false,
+    "resistance": [
+     {
+      "price": 1709.5,
+      "src": "上方EMA20"
+     },
+     {
+      "price": 1741.98,
+      "src": "斐波38.2%"
+     },
+     {
+      "price": 1776.63,
+      "src": "上方EMA60"
+     }
+    ],
+    "support": [
+     {
+      "price": 1601.66,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "综合",
+   "level": "L1",
+   "why": "双冷·资金净流出",
+   "trend": "downtrend",
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -0.49,
+   "flow_pct": 66.7,
+   "flow_streak": 0,
+   "news_count": 2,
+   "news_per_day": 1.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 3048.52,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 0,
+    "ema_groups": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 3193.32,
+    "ema60": 3497.83,
+    "hi60": 4300.44,
+    "lo60": 2925.09,
+    "range_pos": 9.0,
+    "dd_from_hi60": -29.1,
+    "vol_ratio_20": 0.6,
+    "vol_ratio_5": 0.78,
+    "chg_pct": -1.48,
+    "vol_price_state": "缩量回调·洗盘观察",
+    "vol_price_level": "info",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 3193.32,
       "src": "上方EMA20"
      },
      {
@@ -2178,6 +2104,81 @@
     "support": [
      {
       "price": 2925.09,
+      "src": "近20日低点"
+     }
+    ]
+   }
+  },
+  {
+   "sector": "纺织服饰",
+   "level": "L1",
+   "why": "双冷·资金净流出",
+   "trend": "downtrend",
+   "verdict": "双冷",
+   "level_quad": "mute",
+   "flow_yi": -0.06,
+   "flow_pct": 70.0,
+   "flow_streak": 0,
+   "news_count": 0,
+   "news_per_day": 0.0,
+   "hot": false,
+   "tech": {
+    "as_of": "2026-12-24",
+    "close": 1447.18,
+    "vol_stale": false,
+    "vol_asof": "2026-12-24",
+    "ema_score": 1,
+    "ema_groups": [
+     false,
+     true,
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "ema_strong": false,
+    "ema_perfect": false,
+    "ma_bullish": false,
+    "above_ema20": false,
+    "ema20": 1450.66,
+    "ema60": 1462.66,
+    "hi60": 1549.1,
+    "lo60": 1324.44,
+    "range_pos": 54.6,
+    "dd_from_hi60": -6.6,
+    "vol_ratio_20": 0.61,
+    "vol_ratio_5": 0.85,
+    "chg_pct": -0.0,
+    "vol_price_state": "缩量回调·洗盘观察",
+    "vol_price_level": "info",
+    "vol_price_diverge": false,
+    "flow_aligned": true,
+    "resistance": [
+     {
+      "price": 1450.66,
+      "src": "上方EMA20"
+     },
+     {
+      "price": 1462.66,
+      "src": "上方EMA60"
+     },
+     {
+      "price": 1502.31,
+      "src": "近20日高点"
+     }
+    ],
+    "support": [
+     {
+      "price": 1436.77,
+      "src": "斐波50%"
+     },
+     {
+      "price": 1410.26,
+      "src": "斐波38.2%"
+     },
+     {
+      "price": 1324.44,
       "src": "近20日低点"
      }
     ]
