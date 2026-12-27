@@ -1,0 +1,15 @@
+数据侧修复 2026-12-28 07:41: 回滚 12-25 23:53「收盘后补抓」覆写坏件（本地提交，未推送）
+
+- 窗口 12-25(close) → 12-28；基准 data_date=2026-12-25，for_date=2026-12-28（span 3 / display 4 · missing 1=温度计 T-1 设计内）
+- 背景：12-25 23:53 云端「daily-review: 收盘后补抓 T 日行情+新闻池+宏观」b9d6bbb7 整包覆写好数据，随后 042a3ab5 / df00fe4d 以空新闻池重建衍生件，造成静默降级
+- 缺口与处置（按最后一次正确提交 454e5fa6 取回，root + deploy 双侧）：
+  · market.json.enc        us_kline 0 → 23（37 quotes · 12-25 22:02:01）
+  · daily_news_2026-12-25  total 0 → 293（生成 12-25 22:02）
+  · daily_macro_2026-12-25 降级 4496B → 6147B（cal 7 / 新闻 2 / stale 9 · 双写 0d35fb96）
+  · daily_review_news.enc  1535B 空 → 209127B（12-25 22:03）
+  · cross_analysis.enc     11657B（news_count 全 0 · 0/0/3/28）→ 17020B（0/1/3/27 · 电子 29 条 −106.17 亿 双冷）
+  · kr_stocks.json         fetched_at 恢复 12-25 19:30（数值未变）
+- 数据链体检（无需重抓）：news_latest 293 · window_latest 12-25→12-28 · sector_tech 31/31 kline_last 12-25 · sector_flow stale_days=0 · thermo 12-24（T-1）· vix 12-25（CBOE 14.82@12-24 · hist 260）· preopen_ext close_transition errors=0 · global_ext 4/4 · feed_review_latest 12-25 22:40
+- 门禁：em_http ok · check_market_json ✅（1 提醒 kr_stocks 12-24 休市）· check_macro_freshness 6/6 ✅ · check_touzid_panel 4/4 ✅（警告 2）· check_review_dates ✅
+- 资金维：sector_flow stale_days=0（12-25）；realtime 顶层 sectors=0（既有缺口，L3 主线/L4 过滤受限）
+- 本次为 07:41 早间触发（非 22:00）；未跑 update_data.sh（09:30 前禁全量抓取）；未推演、未推送，留给 22:15 档
