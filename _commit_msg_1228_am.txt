@@ -1,0 +1,13 @@
+数据准备 2026-12-28 早间：盘前数据刷新 + 研报流补全核查 + 窗口缺口修复（本地提交，未推送）
+
+- 数据日：基准 2026-12-25（周五）｜指引 2026-12-28（周一）｜窗口 12/25–12/28 跨周末 3 天
+- 研报流：水位线 00:09 vs 上游 07:32:41 → fetch 取回 1 去重 1（0 新）；--recheck-days 3 无漏 → 已补全；配额 0.08/200MB
+- 隔夜：us_kline 23/23 latest=2026-12-24（12-25 美股休市）无 null close；asia 首取 08:35（日经 60034.45 −0.35% / KOSPI 5189.47 −1.09%）；韩股 12-28 首取（SK 1,151,000 −2.29% / 三星 180,400 −1.80% @09:34）
+- 新闻：12-28 抓取 285 条（日期字段 2026-12-28）；滚动池 14 日 4032 条。⚠️ 12-26/12-27 周末无采集件 → 窗口 missing 1（跨周末信息缺）
+- 宏观：日历轨 8 指标 → 按既定做法回填「CPI 同比」登记行（3.7 / 2026-12-10 / 第16次）→ 6/6 ✅；双写一致
+- 资金流：2026-12-25 主力净流入 −424.65 亿（3 入 / 28 出 · daykline@push2test · stale_days=0，退出码 0）
+- 缺口补齐：market_thermometer 12-24 → 12-25（history 1310 · 破净率 12.31%）；vix_panel 12-25（CBOE 14.82@12-24，延时兜底 JSONDecodeError 保留 CSV）；valuation_band 12-25 原位
+- 加密：定向 seal 8 件（market / macro_latest / news_latest / news_window / thermometer / sector_flow / vix_panel / window_latest），root+deploy 双份同步；--unstage-plain 清 59 明文；--check ✅ 54 密文
+- 门禁：em_http ok=true（push2test 200）· market_json ✅（kr 跨日提醒）· macro 6/6 · touzid 4/4（警告 1：CBOE JSONDecodeError）· review_dates ✅（缺口 1 = 周末新闻）
+- 投喂：sync_feed 归档 0 条 / 索引 295 / 无待处理请求；mahoro 私有库体检通过
+- 说明：realtime.json 仍为 12-25 22:41:18 快照（L3.sectors 0 降级）；root↔deploy 明文件仅余 3 件历史存量

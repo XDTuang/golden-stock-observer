@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25 22:03",
-  "session": "close",
+  "generated_at": "2026-12-28 08:37",
+  "session": "preopen",
   "data_date": "2026-12-25",
   "for_date": "2026-12-28",
   "data_date_note": "",
@@ -26,10 +26,13 @@
     "exists": true,
     "gap_days": 3,
     "stale": false,
-    "bias": "中性",
-    "bias_score": 1,
+    "bias": "中性偏空",
+    "bias_score": -1,
     "t1_focus": [
-      "跟踪金钻起涨 4 只回踩确认"
+      "上证能否守 3,544（一级证伪线）并收复 3,568.09（前一级证伪线）",
+      "电子（−106.17 亿）/ 通信（−42.65 亿）资金能否收窄至 −30 亿以内或转正",
+      "国家队 ETF 连续第 16 日（+78.53 亿）之后第 17 日是否续流入",
+      "跌停能否由 140 家收敛至 ≤40、情绪分能否由 10 回到 ≥30"
     ],
     "risks": [
       "金钻命中多为红区黄柱（蓄势非启动），大盘转弱易集体哑火"
@@ -43,8 +46,8 @@
   },
   "market_state": {
     "date": "2026-12-25",
-    "run_date": "2026-12-25",
-    "preopen_partial": null,
+    "run_date": "2026-12-28",
+    "preopen_partial": true,
     "us_kline": true,
     "asia": true
   },
@@ -64,7 +67,7 @@
       "is_trading_day": false,
       "news": 0,
       "feeds": 0,
-      "reports": 0,
+      "reports": 1,
       "macro": false
     },
     {
@@ -80,19 +83,19 @@
       "date": "2026-12-28",
       "weekday": "周一",
       "is_trading_day": true,
-      "news": 0,
+      "news": 285,
       "feeds": 0,
-      "reports": 0,
-      "macro": false
+      "reports": 1,
+      "macro": true
     }
   ],
   "totals": {
-    "news": 293,
+    "news": 578,
     "feeds": 0,
-    "reports": 0,
+    "reports": 2,
     "covered_days": 4
   },
   "missing": [
-    "market_thermometer.json 数据日 2026-12-24 落后于基准日 2026-12-25"
+    "窗口内非交易日（12-26、12-27）新闻池全为 0 → 疑整池被覆盖，跨周末信息可能丢失"
   ]
 }
