@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-25 22:03:06",
- "mode": "close_transition",
- "mode_note": "收盘过渡版：A股收盘全量，美股未开盘沿用隔夜",
+ "generated_at": "2026-12-28 08:58:44",
+ "mode": "preopen",
+ "mode_note": "盘前版：美股 = 12/24 半日市收盘（12/25 圣诞休市；market.json us_kline / quotes），亚太 = 12/28 08:58 复取（market.json asia：日经 60,094.64 −0.25%、KOSPI 5,201.46 −0.86%、SK하이닉스 −1.95%、삼성전자 181,100 −1.42%）",
  "us_dst": false,
  "us_open_bj": "22:30",
  "us": {
@@ -233,15 +233,15 @@
  "asia": {
   "nikkei": {
    "name": "日经225",
-   "close": 60244.82,
-   "chg_pct": -0.61,
-   "date": "2026-12-25"
+   "close": 60094.64,
+   "chg_pct": -0.25,
+   "date": "2026-12-28"
   },
   "kospi": {
    "name": "首尔综合指数",
-   "close": 5246.43,
-   "chg_pct": 0.44,
-   "date": "2026-12-24"
+   "close": 5201.46,
+   "chg_pct": -0.86,
+   "date": "2026-12-28"
   }
  },
  "vix": {
@@ -250,32 +250,32 @@
   "note": "CBOE 日频·前一交易日收盘值"
  },
  "global_ext": {
-  "date": "2026-12-25",
+  "date": "2026-12-28",
   "items": {
    "btc": {
     "name": "BTC 比特币（现货）",
-    "price": 49734.2193,
-    "prev_close": 48636.3636,
-    "chg_pct": 2.26,
-    "src_date": "2026-12-25",
+    "price": 49081.9672,
+    "prev_close": 50268.4564,
+    "chg_pct": -2.36,
+    "src_date": "2026-12-28",
     "source": "新浪 fx_sbtcusd",
     "proxy": false
    },
    "usdjpy": {
     "name": "USD/JPY 美元日元",
-    "price": 161.87,
-    "prev_close": 161.91,
-    "chg_pct": -0.02,
-    "src_date": "2026-12-25",
+    "price": 161.93,
+    "prev_close": 161.89,
+    "chg_pct": 0.02,
+    "src_date": "2026-12-28",
     "source": "新浪 fx_susdjpy",
     "proxy": false
    },
    "dxy": {
     "name": "美元指数 DXY",
-    "price": 106.1178,
-    "prev_close": 106.1335,
+    "price": 106.1201,
+    "prev_close": 106.1301,
     "chg_pct": -0.01,
-    "src_date": "2026-12-25",
+    "src_date": "2026-12-28",
     "source": "新浪 DINIW",
     "proxy": false
    },
@@ -290,5 +290,6 @@
    }
   }
  },
- "errors": []
+ "errors": [],
+ "asia_note": "对齐 market.json asia（2026-12-28 08:58 复取）：日经 60,094.64（−0.25%）/ KOSPI 5,201.46（−0.86%）；SK하이닉스 1,155,000（−1.95%）/ 삼성전자 181,100（−1.42%）"
 }
